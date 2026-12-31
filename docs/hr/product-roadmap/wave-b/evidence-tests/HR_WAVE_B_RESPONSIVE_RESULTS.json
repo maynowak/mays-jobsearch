@@ -1,0 +1,5150 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OD-HR-WAVE-B-EVIDENCE-TEST-01",
+  "generatedAt": "2026-12-31T12:55:00Z",
+  "status": "PASS",
+  "testedProduct": {
+    "product": "Mays Jobsearch",
+    "previewVersion": "2.18.0",
+    "previewBranch": "feature/jm-hr-ux-search-navigation-01",
+    "previewCommitShort": "a88c2f7",
+    "footerObserved": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+    "footerVerified": true,
+    "previewUrl": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app/"
+  },
+  "environment": {
+    "browser": "Chromium 153.0.8010.12 / Playwright 1.63.0 (headless)",
+    "supplementFirefox": "Firefox 155.0 / Playwright headed",
+    "os": "Linux 7.0.0-44-generic Ubuntu 24.04 x86_64"
+  },
+  "totalCells": 12,
+  "viewportWidths": [
+    320,
+    390,
+    430,
+    768,
+    1024,
+    1440
+  ],
+  "languages": [
+    "de",
+    "en"
+  ],
+  "counts": {
+    "total": 12,
+    "PASS": 12,
+    "FAIL": 0,
+    "PARTIAL": 0,
+    "NOT_RUN": 0,
+    "BLOCKED": 0
+  },
+  "cells": [
+    {
+      "viewportWidth": 320,
+      "viewportHeight": 900,
+      "language": "de",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Übersicht",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Prozessmanagement",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Intelligenz",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Kommunikation",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Datenaustausch",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Einstellungen",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 Treffer · 1 Bereich",
+        "foundResults": 1,
+        "emptySummary": "0 Treffer · 0 Bereiche",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Schreibgeschützte Stellenbeschreibungs-Vorschau",
+        "heading": "Bearbeitbare Vorschau",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 320,
+        "innerWidth": 320
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 4566,
+          "scrollHeight": 5466,
+          "innerHeight": 900,
+          "rect": {
+            "x": 179.421875,
+            "y": 326,
+            "w": 115.578125,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 42,
+            "y": -2819.03125,
+            "w": 236,
+            "h": 3100.03125
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Nach oben"
+        },
+        "after": {
+          "scrollY": 34,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 179.421875,
+            "y": 326.703125,
+            "w": 115.578125,
+            "h": 46
+          },
+          "rr": {
+            "x": 42,
+            "y": -2233.546875,
+            "w": 236,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "statusAfterComplete": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AbgeschlossenAktivität wieder öffnenTool öffnen",
+        "statusAfterReset": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 320px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 320px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 320px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 320px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 320px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 320px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 320px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 Treffer · 1 Bereich\" (1) / empty=\"0 Treffer · 0 Bereiche\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Schreibgeschützte Stellenbeschreibungs-Vorschau\" / \"Bearbeitbare Vorschau\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 4566->34; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Demo zurücksetzen\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=/tmp/opencode/waveb-tests/screenshots/tb-320-de-overview.png",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 390,
+      "viewportHeight": 900,
+      "language": "de",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Übersicht",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Prozessmanagement",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Intelligenz",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Kommunikation",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Datenaustausch",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Einstellungen",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 Treffer · 1 Bereich",
+        "foundResults": 1,
+        "emptySummary": "0 Treffer · 0 Bereiche",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Schreibgeschützte Stellenbeschreibungs-Vorschau",
+        "heading": "Bearbeitbare Vorschau",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 390,
+        "innerWidth": 390
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 4053,
+          "scrollHeight": 4953,
+          "innerHeight": 900,
+          "rect": {
+            "x": 249.421875,
+            "y": 399.328125,
+            "w": 115.578125,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 42,
+            "y": -2397.625,
+            "w": 306,
+            "h": 2751.953125
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Nach oben"
+        },
+        "after": {
+          "scrollY": 30,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 249.421875,
+            "y": 399.546875,
+            "w": 115.578125,
+            "h": 46
+          },
+          "rr": {
+            "x": 42,
+            "y": -1930.546875,
+            "w": 306,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "statusAfterComplete": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AbgeschlossenAktivität wieder öffnenTool öffnen",
+        "statusAfterReset": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 390px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 390px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 390px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 390px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 390px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 390px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 390px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 Treffer · 1 Bereich\" (1) / empty=\"0 Treffer · 0 Bereiche\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Schreibgeschützte Stellenbeschreibungs-Vorschau\" / \"Bearbeitbare Vorschau\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 4053->30; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Demo zurücksetzen\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 430,
+      "viewportHeight": 900,
+      "language": "de",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Übersicht",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Prozessmanagement",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Intelligenz",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Kommunikation",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Datenaustausch",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Einstellungen",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 Treffer · 1 Bereich",
+        "foundResults": 1,
+        "emptySummary": "0 Treffer · 0 Bereiche",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Schreibgeschützte Stellenbeschreibungs-Vorschau",
+        "heading": "Bearbeitbare Vorschau",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 430,
+        "innerWidth": 430
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 3932,
+          "scrollHeight": 4832,
+          "innerHeight": 900,
+          "rect": {
+            "x": 288.515625,
+            "y": 399.125,
+            "w": 115.578125,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 42.90625,
+            "y": -2325.984375,
+            "w": 344.1875,
+            "h": 2680.109375
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Nach oben"
+        },
+        "after": {
+          "scrollY": 30,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 288.515625,
+            "y": 399.171875,
+            "w": 115.578125,
+            "h": 46
+          },
+          "rr": {
+            "x": 42.90625,
+            "y": -1802.765625,
+            "w": 344.1875,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "statusAfterComplete": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AbgeschlossenAktivität wieder öffnenTool öffnen",
+        "statusAfterReset": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 430px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 430px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 430px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 430px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 430px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 430px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 430px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 Treffer · 1 Bereich\" (1) / empty=\"0 Treffer · 0 Bereiche\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Schreibgeschützte Stellenbeschreibungs-Vorschau\" / \"Bearbeitbare Vorschau\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 3932->30; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Demo zurücksetzen\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 768,
+      "viewportHeight": 900,
+      "language": "de",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Übersicht",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Prozessmanagement",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Intelligenz",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Kommunikation",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Datenaustausch",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Einstellungen",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 Treffer · 1 Bereich",
+        "foundResults": 1,
+        "emptySummary": "0 Treffer · 0 Bereiche",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Schreibgeschützte Stellenbeschreibungs-Vorschau",
+        "heading": "Bearbeitbare Vorschau",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 768,
+        "innerWidth": 768
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 3395,
+          "scrollHeight": 4295,
+          "innerHeight": 900,
+          "rect": {
+            "x": 616.09375,
+            "y": 481,
+            "w": 115.578125,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 297.234375,
+            "y": -2132.4375,
+            "w": 402.71875,
+            "h": 2553.71875
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Nach oben"
+        },
+        "after": {
+          "scrollY": 49,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 616.09375,
+            "y": 481.109375,
+            "w": 115.578125,
+            "h": 46
+          },
+          "rr": {
+            "x": 534.46875,
+            "y": -2089.4375,
+            "w": 165.484375,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "statusAfterComplete": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AbgeschlossenAktivität wieder öffnenTool öffnen",
+        "statusAfterReset": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 768px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 768px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 768px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 768px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 768px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 768px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 768px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 Treffer · 1 Bereich\" (1) / empty=\"0 Treffer · 0 Bereiche\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Schreibgeschützte Stellenbeschreibungs-Vorschau\" / \"Bearbeitbare Vorschau\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 3395->49; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Demo zurücksetzen\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 1024,
+      "viewportHeight": 900,
+      "language": "de",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Übersicht",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Prozessmanagement",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Intelligenz",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Kommunikation",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Datenaustausch",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Einstellungen",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 Treffer · 1 Bereich",
+        "foundResults": 1,
+        "emptySummary": "0 Treffer · 0 Bereiche",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Schreibgeschützte Stellenbeschreibungs-Vorschau",
+        "heading": "Bearbeitbare Vorschau",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 1024,
+        "innerWidth": 1024
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 3202,
+          "scrollHeight": 4102,
+          "innerHeight": 900,
+          "rect": {
+            "x": 860.3125,
+            "y": 482.6875,
+            "w": 115.578125,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 333.828125,
+            "y": -2033.3125,
+            "w": 609.0625,
+            "h": 2455
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Nach oben"
+        },
+        "after": {
+          "scrollY": 52,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 860.3125,
+            "y": 482.546875,
+            "w": 115.578125,
+            "h": 46
+          },
+          "rr": {
+            "x": 777.40625,
+            "y": -1387.3125,
+            "w": 165.484375,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "statusAfterComplete": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AbgeschlossenAktivität wieder öffnenTool öffnen",
+        "statusAfterReset": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 1024px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 1024px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 1024px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 1024px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 1024px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 1024px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 1024px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 Treffer · 1 Bereich\" (1) / empty=\"0 Treffer · 0 Bereiche\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Schreibgeschützte Stellenbeschreibungs-Vorschau\" / \"Bearbeitbare Vorschau\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 3202->52; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Demo zurücksetzen\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "language": "de",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Übersicht",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Prozessmanagement",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR-Intelligenz",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Kommunikation",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Datenaustausch",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Einstellungen",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 Treffer · 1 Bereich",
+        "foundResults": 1,
+        "emptySummary": "0 Treffer · 0 Bereiche",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Schreibgeschützte Stellenbeschreibungs-Vorschau",
+        "heading": "Bearbeitbare Vorschau",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 3215,
+          "scrollHeight": 4115,
+          "innerHeight": 900,
+          "rect": {
+            "x": 1170.390625,
+            "y": 465.5625,
+            "w": 115.578125,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 495.8125,
+            "y": -2028.515625,
+            "w": 757.15625,
+            "h": 2433.078125
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Nach oben"
+        },
+        "after": {
+          "scrollY": 63,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 1170.390625,
+            "y": 465.1875,
+            "w": 115.578125,
+            "h": 46
+          },
+          "rr": {
+            "x": 1087.484375,
+            "y": -1276.515625,
+            "w": 165.484375,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "statusAfterComplete": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AbgeschlossenAktivität wieder öffnenTool öffnen",
+        "statusAfterReset": "Synthetische Stellenbeschreibung prüfen | Klarheit und Vollständigkeit im lokalen Editor prüfen. | AusstehendAls erledigt markierenTool öffnen",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 1440px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 1440px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 1440px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 1440px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 1440px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 1440px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 1440px/de: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 Treffer · 1 Bereich\" (1) / empty=\"0 Treffer · 0 Bereiche\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Schreibgeschützte Stellenbeschreibungs-Vorschau\" / \"Bearbeitbare Vorschau\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 3215->63; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Demo zurücksetzen\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=/tmp/opencode/waveb-tests/screenshots/tb-1440-de-overview.png",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 320,
+      "viewportHeight": 900,
+      "language": "en",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Overview",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Process Management",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Intelligence",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Communication",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Data Exchange",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Settings",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 match · 1 area",
+        "foundResults": 1,
+        "emptySummary": "0 matches · 0 areas",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Read-only job description preview",
+        "heading": "Editable preview",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 320,
+        "innerWidth": 320
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 4219,
+          "scrollHeight": 5119,
+          "innerHeight": 900,
+          "rect": {
+            "x": 174.28125,
+            "y": 399.984375,
+            "w": 120.71875,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 42,
+            "y": -2524.96875,
+            "w": 236,
+            "h": 2879.953125
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Back to top"
+        },
+        "after": {
+          "scrollY": 34,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 174.28125,
+            "y": 399.28125,
+            "w": 120.71875,
+            "h": 46
+          },
+          "rr": {
+            "x": 42,
+            "y": -2034.96875,
+            "w": 236,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "statusAfterComplete": "Review a synthetic job description | Check clarity and completeness in the local editor. | CompleteReopen activityOpen tool",
+        "statusAfterReset": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 320px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 320px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 320px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 320px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 320px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 320px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 320px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 match · 1 area\" (1) / empty=\"0 matches · 0 areas\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Read-only job description preview\" / \"Editable preview\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 4219->34; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Reset demo\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 390,
+      "viewportHeight": 900,
+      "language": "en",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Overview",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Process Management",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Intelligence",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Communication",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Data Exchange",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Settings",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 match · 1 area",
+        "foundResults": 1,
+        "emptySummary": "0 matches · 0 areas",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Read-only job description preview",
+        "heading": "Editable preview",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 390,
+        "innerWidth": 390
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 3907,
+          "scrollHeight": 4807,
+          "innerHeight": 900,
+          "rect": {
+            "x": 244.28125,
+            "y": 399.546875,
+            "w": 120.71875,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 42,
+            "y": -2301.40625,
+            "w": 306,
+            "h": 2655.953125
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Back to top"
+        },
+        "after": {
+          "scrollY": 30,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 244.28125,
+            "y": 399.515625,
+            "w": 120.71875,
+            "h": 46
+          },
+          "rr": {
+            "x": 42,
+            "y": -1696.34375,
+            "w": 306,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "statusAfterComplete": "Review a synthetic job description | Check clarity and completeness in the local editor. | CompleteReopen activityOpen tool",
+        "statusAfterReset": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 390px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 390px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 390px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 390px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 390px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 390px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 390px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 match · 1 area\" (1) / empty=\"0 matches · 0 areas\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Read-only job description preview\" / \"Editable preview\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 3907->30; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Reset demo\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=/tmp/opencode/waveb-tests/screenshots/tb-390-en-overview.png",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 430,
+      "viewportHeight": 900,
+      "language": "en",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Overview",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Process Management",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Intelligence",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Communication",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Data Exchange",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Settings",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 match · 1 area",
+        "foundResults": 1,
+        "emptySummary": "0 matches · 0 areas",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Read-only job description preview",
+        "heading": "Editable preview",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 430,
+        "innerWidth": 430
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 3766,
+          "scrollHeight": 4666,
+          "innerHeight": 900,
+          "rect": {
+            "x": 283.375,
+            "y": 400.03125,
+            "w": 120.71875,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 42.90625,
+            "y": -2193,
+            "w": 344.1875,
+            "h": 2548.03125
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Back to top"
+        },
+        "after": {
+          "scrollY": 30,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 283.375,
+            "y": 399.9375,
+            "w": 120.71875,
+            "h": 46
+          },
+          "rr": {
+            "x": 42.90625,
+            "y": -1647.921875,
+            "w": 344.1875,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "statusAfterComplete": "Review a synthetic job description | Check clarity and completeness in the local editor. | CompleteReopen activityOpen tool",
+        "statusAfterReset": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 430px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 430px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 430px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 430px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 430px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 430px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 430px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 match · 1 area\" (1) / empty=\"0 matches · 0 areas\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Read-only job description preview\" / \"Editable preview\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 3766->30; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Reset demo\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 768,
+      "viewportHeight": 900,
+      "language": "en",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Overview",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Process Management",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Intelligence",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Communication",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Data Exchange",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Settings",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 match · 1 area",
+        "foundResults": 1,
+        "emptySummary": "0 matches · 0 areas",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Read-only job description preview",
+        "heading": "Editable preview",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 768,
+        "innerWidth": 768
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 3343,
+          "scrollHeight": 4243,
+          "innerHeight": 900,
+          "rect": {
+            "x": 610.953125,
+            "y": 481,
+            "w": 120.71875,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 297.234375,
+            "y": -2080.4375,
+            "w": 402.71875,
+            "h": 2501.71875
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Back to top"
+        },
+        "after": {
+          "scrollY": 49,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 610.953125,
+            "y": 481.03125,
+            "w": 120.71875,
+            "h": 46
+          },
+          "rr": {
+            "x": 586.59375,
+            "y": -1971.4375,
+            "w": 113.359375,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "statusAfterComplete": "Review a synthetic job description | Check clarity and completeness in the local editor. | CompleteReopen activityOpen tool",
+        "statusAfterReset": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 768px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 768px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 768px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 768px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 768px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 768px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 768px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 match · 1 area\" (1) / empty=\"0 matches · 0 areas\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Read-only job description preview\" / \"Editable preview\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 3343->49; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Reset demo\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 1024,
+      "viewportHeight": 900,
+      "language": "en",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Overview",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Process Management",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Intelligence",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Communication",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Data Exchange",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Settings",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 match · 1 area",
+        "foundResults": 1,
+        "emptySummary": "0 matches · 0 areas",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Read-only job description preview",
+        "heading": "Editable preview",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 1024,
+        "innerWidth": 1024
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 3178,
+          "scrollHeight": 4078,
+          "innerHeight": 900,
+          "rect": {
+            "x": 855.171875,
+            "y": 482.6875,
+            "w": 120.71875,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 333.828125,
+            "y": -2009.3125,
+            "w": 609.0625,
+            "h": 2431
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Back to top"
+        },
+        "after": {
+          "scrollY": 52,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 855.171875,
+            "y": 482.390625,
+            "w": 120.71875,
+            "h": 46
+          },
+          "rr": {
+            "x": 829.53125,
+            "y": -1283.3125,
+            "w": 113.359375,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "statusAfterComplete": "Review a synthetic job description | Check clarity and completeness in the local editor. | CompleteReopen activityOpen tool",
+        "statusAfterReset": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 1024px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 1024px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 1024px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 1024px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 1024px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 1024px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 1024px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 match · 1 area\" (1) / empty=\"0 matches · 0 areas\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Read-only job description preview\" / \"Editable preview\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 3178->52; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Reset demo\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    },
+    {
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "language": "en",
+      "productSHA": "a88c2f7",
+      "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+      "footerVerified": true,
+      "navigation": {
+        "modules": [
+          {
+            "id": "overview",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Overview",
+            "selectValue": "overview",
+            "overflow": false
+          },
+          {
+            "id": "recruiting",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Recruiting",
+            "selectValue": "recruiting",
+            "overflow": false
+          },
+          {
+            "id": "processManagement",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Process Management",
+            "selectValue": "processManagement",
+            "overflow": false
+          },
+          {
+            "id": "hrIntelligence",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "HR Intelligence",
+            "selectValue": "hrIntelligence",
+            "overflow": false
+          },
+          {
+            "id": "communication",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Communication",
+            "selectValue": "communication",
+            "overflow": false
+          },
+          {
+            "id": "dataExchange",
+            "ok": true,
+            "moduleVisible": true,
+            "placeholderVisible": false,
+            "active": "Data Exchange",
+            "selectValue": "dataExchange",
+            "overflow": false
+          },
+          {
+            "id": "settings",
+            "ok": true,
+            "moduleVisible": false,
+            "placeholderVisible": true,
+            "active": "Settings",
+            "selectValue": "settings",
+            "overflow": false
+          }
+        ],
+        "ok": true
+      },
+      "search": {
+        "foundSummary": "1 match · 1 area",
+        "foundResults": 1,
+        "emptySummary": "0 matches · 0 areas",
+        "emptyResults": 0,
+        "emptyVisible": false,
+        "ok": true
+      },
+      "filters": {
+        "visible": true,
+        "areaFilterCount": 12,
+        "safetyFilterCount": 4,
+        "ok": true
+      },
+      "dialogs": {
+        "dialogOpen": true,
+        "dialogClosed": true,
+        "ok": true
+      },
+      "f05": {
+        "summary": "Read-only job description preview",
+        "heading": "Editable preview",
+        "previewControls": 0,
+        "sourceTitleEditable": true,
+        "previewContainsTitle": true,
+        "previewReadOnly": true,
+        "confirmation": {
+          "observed": true,
+          "opened": true,
+          "escapeClosed": true
+        }
+      },
+      "horizontalOverflow": {
+        "overflow": false,
+        "moduleOverflow": [],
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "focusVisibility": {
+        "activeTag": "BUTTON",
+        "activeText": "×",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "boxShadow": "none",
+        "ok": true
+      },
+      "backToTop": {
+        "before": {
+          "scrollY": 3191,
+          "scrollHeight": 4091,
+          "innerHeight": 900,
+          "rect": {
+            "x": 1165.25,
+            "y": 465.5625,
+            "w": 120.71875,
+            "h": 46
+          },
+          "previewRect": {
+            "x": 495.8125,
+            "y": -2004.515625,
+            "w": 757.15625,
+            "h": 2409.078125
+          },
+          "hitSelf": true,
+          "hitTag": "A",
+          "hitText": "Back to top"
+        },
+        "after": {
+          "scrollY": 63,
+          "activeTag": "BODY",
+          "activeId": ""
+        },
+        "movedToTop": true,
+        "ok": true,
+        "nearEdgeObservation": {
+          "br": {
+            "x": 1165.25,
+            "y": 465.1875,
+            "w": 120.71875,
+            "h": 46
+          },
+          "rr": {
+            "x": 1139.609375,
+            "y": -1174.515625,
+            "w": 113.359375,
+            "h": 44
+          },
+          "overlap": false,
+          "hitReset": null
+        }
+      },
+      "demoReset": {
+        "visible": true,
+        "statusBefore": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "statusAfterComplete": "Review a synthetic job description | Check clarity and completeness in the local editor. | CompleteReopen activityOpen tool",
+        "statusAfterReset": "Review a synthetic job description | Check clarity and completeness in the local editor. | PendingMark completeOpen tool",
+        "ok": true
+      },
+      "result": "PASS",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview reachable at 1440px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting reachable at 1440px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement reachable at 1440px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence reachable at 1440px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "communication reachable at 1440px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange reachable at 1440px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "settings reachable at 1440px/en: true"
+        },
+        {
+          "pass": true,
+          "detail": "horizontal overflow across modules=[]"
+        },
+        {
+          "pass": true,
+          "detail": "search found=\"1 match · 1 area\" (1) / empty=\"0 matches · 0 areas\" (0)"
+        },
+        {
+          "pass": true,
+          "detail": "filter panel visible=true; safety filters=4"
+        },
+        {
+          "pass": true,
+          "detail": "communication reset dialog open=true, escapeClosed=true"
+        },
+        {
+          "pass": true,
+          "detail": "F05 preview label=\"Read-only job description preview\" / \"Editable preview\", previewReadOnly=true, sourceEditable=true, confirmation={\"observed\":true,\"opened\":true,\"escapeClosed\":true}"
+        },
+        {
+          "pass": true,
+          "detail": "back-to-top scroll 3191->63; hitSelf=true; hitTag=A"
+        },
+        {
+          "pass": true,
+          "detail": "demo reset via \"Reset demo\": completeBadge=true pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "post-Tab focus=BUTTON:×; focusVisible=true; outline=3px solid"
+        }
+      ],
+      "evidence": "checks=15; failed=0; requests=8; screenshots=",
+      "limitations": [
+        "Headless Chromium/Playwright; kein manueller Screenreader; DE/EN je Zelle separat."
+      ]
+    }
+  ],
+  "backToTopExtra": {
+    "generatedAt": "2026-12-31T12:52:29.423Z",
+    "rows": [
+      {
+        "viewportWidth": 320,
+        "viewportHeight": 500,
+        "zoom": "100%",
+        "overview": [
+          {
+            "tag": "overview-top",
+            "scrollY": 0,
+            "scrollHeight": 4711,
+            "innerWidth": 320,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 179,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 179,
+              "right": 295
+            },
+            "resetRect": {
+              "x": 42,
+              "y": 1578,
+              "w": 236,
+              "h": 44,
+              "top": 1578,
+              "bottom": 1622,
+              "left": 42,
+              "right": 278
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "DIV",
+              "id": null,
+              "text": "Personalwesen (HR)Aktiver Arbeitsbereich",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-mid",
+            "scrollY": 2106,
+            "scrollHeight": 4711,
+            "innerWidth": 320,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 179,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 179,
+              "right": 295
+            },
+            "resetRect": {
+              "x": 42,
+              "y": -528,
+              "w": 236,
+              "h": 44,
+              "top": -528,
+              "bottom": -484,
+              "left": 42,
+              "right": 278
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "NAV",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-bottom",
+            "scrollY": 4211,
+            "scrollHeight": 4711,
+            "innerWidth": 320,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 179,
+              "y": -73,
+              "w": 116,
+              "h": 46,
+              "top": -73,
+              "bottom": -27,
+              "left": 179,
+              "right": 295
+            },
+            "resetRect": {
+              "x": 42,
+              "y": -2633,
+              "w": 236,
+              "h": 44,
+              "top": -2633,
+              "bottom": -2589,
+              "left": 42,
+              "right": 278
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "MAIN",
+              "id": null,
+              "text": "Demo-Modus - fiktives Profil−✕Demo-Modus",
+              "isBack": false,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "MAIN",
+              "id": null,
+              "text": "Demo-Modus - fiktives Profil−✕Demo-Modus",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": false,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          }
+        ],
+        "recruiting": [
+          {
+            "tag": "recruiting-top",
+            "scrollY": 0,
+            "scrollHeight": 4381,
+            "innerWidth": 320,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 179,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 179,
+              "right": 295
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 42,
+              "y": 1571,
+              "w": 236,
+              "h": 2192,
+              "top": 1571,
+              "bottom": 3763,
+              "left": 42,
+              "right": 278
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "recruiting-mid",
+            "scrollY": 1941,
+            "scrollHeight": 4381,
+            "innerWidth": 320,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 179,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 179,
+              "right": 295
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 42,
+              "y": -370,
+              "w": 236,
+              "h": 2192,
+              "top": -370,
+              "bottom": 1822,
+              "left": 42,
+              "right": 278
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": true
+          },
+          {
+            "tag": "recruiting-bottom",
+            "scrollY": 3881,
+            "scrollHeight": 4381,
+            "innerWidth": 320,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 179,
+              "y": -73,
+              "w": 116,
+              "h": 46,
+              "top": -73,
+              "bottom": -27,
+              "left": 179,
+              "right": 295
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 42,
+              "y": -2310,
+              "w": 236,
+              "h": 2192,
+              "top": -2310,
+              "bottom": -118,
+              "left": 42,
+              "right": 278
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "MAIN",
+              "id": null,
+              "text": "Demo-Modus - fiktives Profil−✕Demo-Modus",
+              "isBack": false,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "MAIN",
+              "id": null,
+              "text": "Demo-Modus - fiktives Profil−✕Demo-Modus",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": false,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          }
+        ],
+        "clickTest": {
+          "beforeClick": 3881,
+          "afterClick": 34,
+          "moved": true
+        },
+        "overlapObserved": false,
+        "blockedActionObserved": false
+      },
+      {
+        "viewportWidth": 390,
+        "viewportHeight": 500,
+        "zoom": "100%",
+        "overview": [
+          {
+            "tag": "overview-top",
+            "scrollY": 0,
+            "scrollHeight": 4356,
+            "innerWidth": 390,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 249,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 249,
+              "right": 365
+            },
+            "resetRect": {
+              "x": 42,
+              "y": 1526,
+              "w": 306,
+              "h": 44,
+              "top": 1526,
+              "bottom": 1570,
+              "left": 42,
+              "right": 348
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "DIV",
+              "id": null,
+              "text": "Personalwesen (HR)Aktiver Arbeitsbereich",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-mid",
+            "scrollY": 1928,
+            "scrollHeight": 4356,
+            "innerWidth": 390,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 249,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 249,
+              "right": 365
+            },
+            "resetRect": {
+              "x": 42,
+              "y": -402,
+              "w": 306,
+              "h": 44,
+              "top": -402,
+              "bottom": -358,
+              "left": 42,
+              "right": 348
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "NAV",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-bottom",
+            "scrollY": 3856,
+            "scrollHeight": 4356,
+            "innerWidth": 390,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 249,
+              "y": 0,
+              "w": 116,
+              "h": 46,
+              "top": 0,
+              "bottom": 46,
+              "left": 249,
+              "right": 365
+            },
+            "resetRect": {
+              "x": 42,
+              "y": -2330,
+              "w": 306,
+              "h": 44,
+              "top": -2330,
+              "bottom": -2286,
+              "left": 42,
+              "right": 348
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "DIV",
+              "id": null,
+              "text": "Personalwesen (HR)Aktiver Arbeitsbereich",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          }
+        ],
+        "recruiting": [
+          {
+            "tag": "recruiting-top",
+            "scrollY": 0,
+            "scrollHeight": 4067,
+            "innerWidth": 390,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 249,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 249,
+              "right": 365
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 42,
+              "y": 1506,
+              "w": 306,
+              "h": 2016,
+              "top": 1506,
+              "bottom": 3522,
+              "left": 42,
+              "right": 348
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "recruiting-mid",
+            "scrollY": 1784,
+            "scrollHeight": 4067,
+            "innerWidth": 390,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 249,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 249,
+              "right": 365
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 42,
+              "y": -278,
+              "w": 306,
+              "h": 2016,
+              "top": -278,
+              "bottom": 1738,
+              "left": 42,
+              "right": 348
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": true
+          },
+          {
+            "tag": "recruiting-bottom",
+            "scrollY": 3567,
+            "scrollHeight": 4067,
+            "innerWidth": 390,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 249,
+              "y": 0,
+              "w": 116,
+              "h": 46,
+              "top": 0,
+              "bottom": 46,
+              "left": 249,
+              "right": 365
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 42,
+              "y": -2061,
+              "w": 306,
+              "h": 2016,
+              "top": -2061,
+              "bottom": -45,
+              "left": 42,
+              "right": 348
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "MAIN",
+              "id": null,
+              "text": "Demo-Modus - fiktives Profil−✕Demo-Modus",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          }
+        ],
+        "clickTest": {
+          "beforeClick": 3567,
+          "afterClick": 30,
+          "moved": true
+        },
+        "overlapObserved": false,
+        "blockedActionObserved": false
+      },
+      {
+        "viewportWidth": 430,
+        "viewportHeight": 500,
+        "zoom": "100%",
+        "overview": [
+          {
+            "tag": "overview-top",
+            "scrollY": 0,
+            "scrollHeight": 4188,
+            "innerWidth": 430,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 289,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 289,
+              "right": 404
+            },
+            "resetRect": {
+              "x": 43,
+              "y": 1486,
+              "w": 344,
+              "h": 44,
+              "top": 1486,
+              "bottom": 1530,
+              "left": 43,
+              "right": 387
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "LABEL",
+              "id": null,
+              "text": "Lokale HR-Inhalte durchsuchen",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-mid",
+            "scrollY": 1844,
+            "scrollHeight": 4188,
+            "innerWidth": 430,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 289,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 289,
+              "right": 404
+            },
+            "resetRect": {
+              "x": 43,
+              "y": -358,
+              "w": 344,
+              "h": 44,
+              "top": -358,
+              "bottom": -314,
+              "left": 43,
+              "right": 387
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "NAV",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-bottom",
+            "scrollY": 3688,
+            "scrollHeight": 4188,
+            "innerWidth": 430,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 289,
+              "y": 0,
+              "w": 116,
+              "h": 46,
+              "top": 0,
+              "bottom": 46,
+              "left": 289,
+              "right": 404
+            },
+            "resetRect": {
+              "x": 43,
+              "y": -2202,
+              "w": 344,
+              "h": 44,
+              "top": -2202,
+              "bottom": -2158,
+              "left": 43,
+              "right": 387
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "DIV",
+              "id": null,
+              "text": "Personalwesen (HR)Aktiver Arbeitsbereich",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          }
+        ],
+        "recruiting": [
+          {
+            "tag": "recruiting-top",
+            "scrollY": 0,
+            "scrollHeight": 3970,
+            "innerWidth": 430,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 289,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 289,
+              "right": 404
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 43,
+              "y": 1456,
+              "w": 344,
+              "h": 1968,
+              "top": 1456,
+              "bottom": 3425,
+              "left": 43,
+              "right": 387
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "recruiting-mid",
+            "scrollY": 1735,
+            "scrollHeight": 3970,
+            "innerWidth": 430,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 289,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 289,
+              "right": 404
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 43,
+              "y": -279,
+              "w": 344,
+              "h": 1968,
+              "top": -279,
+              "bottom": 1690,
+              "left": 43,
+              "right": 387
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": true
+          },
+          {
+            "tag": "recruiting-bottom",
+            "scrollY": 3470,
+            "scrollHeight": 3970,
+            "innerWidth": 430,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 289,
+              "y": 0,
+              "w": 116,
+              "h": 46,
+              "top": 0,
+              "bottom": 46,
+              "left": 289,
+              "right": 404
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 43,
+              "y": -2014,
+              "w": 344,
+              "h": 1968,
+              "top": -2014,
+              "bottom": -45,
+              "left": 43,
+              "right": 387
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "MAIN",
+              "id": null,
+              "text": "Demo-Modus - fiktives Profil−✕Demo-Modus",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          }
+        ],
+        "clickTest": {
+          "beforeClick": 3470,
+          "afterClick": 30,
+          "moved": true
+        },
+        "overlapObserved": false,
+        "blockedActionObserved": false
+      },
+      {
+        "viewportWidth": 768,
+        "viewportHeight": 500,
+        "zoom": "100%",
+        "overview": [
+          {
+            "tag": "overview-top",
+            "scrollY": 0,
+            "scrollHeight": 3993,
+            "innerWidth": 768,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 616,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 616,
+              "right": 732
+            },
+            "resetRect": {
+              "x": 534,
+              "y": 1003,
+              "w": 165,
+              "h": 44,
+              "top": 1003,
+              "bottom": 1047,
+              "left": 534,
+              "right": 700
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "DIV",
+              "id": null,
+              "text": "Lokale HR-Inhalte durchsuchen🔎Die Suche",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-mid",
+            "scrollY": 1747,
+            "scrollHeight": 3993,
+            "innerWidth": 768,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 616,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 616,
+              "right": 732
+            },
+            "resetRect": {
+              "x": 534,
+              "y": -744,
+              "w": 165,
+              "h": 44,
+              "top": -744,
+              "bottom": -700,
+              "left": 534,
+              "right": 700
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "NAV",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-bottom",
+            "scrollY": 3493,
+            "scrollHeight": 3993,
+            "innerWidth": 768,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 616,
+              "y": 81,
+              "w": 116,
+              "h": 46,
+              "top": 81,
+              "bottom": 127,
+              "left": 616,
+              "right": 732
+            },
+            "resetRect": {
+              "x": 534,
+              "y": -2490,
+              "w": 165,
+              "h": 44,
+              "top": -2490,
+              "bottom": -2446,
+              "left": 534,
+              "right": 700
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "BUTTON",
+              "id": null,
+              "text": "Anforderungsanalyse öffnen",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          }
+        ],
+        "recruiting": [
+          {
+            "tag": "recruiting-top",
+            "scrollY": 0,
+            "scrollHeight": 3472,
+            "innerWidth": 768,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 616,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 616,
+              "right": 732
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 297,
+              "y": 1103,
+              "w": 403,
+              "h": 1890,
+              "top": 1103,
+              "bottom": 2993,
+              "left": 297,
+              "right": 700
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "recruiting-mid",
+            "scrollY": 1486,
+            "scrollHeight": 3472,
+            "innerWidth": 768,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 616,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 616,
+              "right": 732
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 297,
+              "y": -383,
+              "w": 403,
+              "h": 1890,
+              "top": -383,
+              "bottom": 1507,
+              "left": 297,
+              "right": 700
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job Matcher",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": true
+          },
+          {
+            "tag": "recruiting-bottom",
+            "scrollY": 2972,
+            "scrollHeight": 3472,
+            "innerWidth": 768,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 616,
+              "y": 81,
+              "w": 116,
+              "h": 46,
+              "top": 81,
+              "bottom": 127,
+              "left": 616,
+              "right": 732
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 297,
+              "y": -1869,
+              "w": 403,
+              "h": 1890,
+              "top": -1869,
+              "bottom": 21,
+              "left": 297,
+              "right": 700
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "MAIN",
+              "id": null,
+              "text": "Demo-Modus - fiktives Profil−✕Demo-Modus",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": true
+          }
+        ],
+        "clickTest": {
+          "beforeClick": 2972,
+          "afterClick": 49,
+          "moved": true
+        },
+        "overlapObserved": false,
+        "blockedActionObserved": false
+      },
+      {
+        "viewportWidth": 1024,
+        "viewportHeight": 500,
+        "zoom": "100%",
+        "overview": [
+          {
+            "tag": "overview-top",
+            "scrollY": 0,
+            "scrollHeight": 3197,
+            "innerWidth": 1024,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 860,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 860,
+              "right": 976
+            },
+            "resetRect": {
+              "x": 777,
+              "y": 909,
+              "w": 165,
+              "h": 44,
+              "top": 909,
+              "bottom": 953,
+              "left": 777,
+              "right": 943
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "LABEL",
+              "id": null,
+              "text": "Lokale HR-Inhalte durchsuchen",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-mid",
+            "scrollY": 1349,
+            "scrollHeight": 3197,
+            "innerWidth": 1024,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 860,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 860,
+              "right": 976
+            },
+            "resetRect": {
+              "x": 777,
+              "y": -440,
+              "w": 165,
+              "h": 44,
+              "top": -440,
+              "bottom": -396,
+              "left": 777,
+              "right": 943
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "DIV",
+              "id": null,
+              "text": "SucheBenachrichtigungenHilfeAnmelden",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-bottom",
+            "scrollY": 2697,
+            "scrollHeight": 3197,
+            "innerWidth": 1024,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 860,
+              "y": 82,
+              "w": 116,
+              "h": 46,
+              "top": 82,
+              "bottom": 128,
+              "left": 860,
+              "right": 976
+            },
+            "resetRect": {
+              "x": 777,
+              "y": -1788,
+              "w": 165,
+              "h": 44,
+              "top": -1788,
+              "bottom": -1744,
+              "left": 777,
+              "right": 943
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "BUTTON",
+              "id": null,
+              "text": "Anforderungsanalyse öffnen",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          }
+        ],
+        "recruiting": [
+          {
+            "tag": "recruiting-top",
+            "scrollY": 0,
+            "scrollHeight": 3327,
+            "innerWidth": 1024,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 860,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 860,
+              "right": 976
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 334,
+              "y": 1009,
+              "w": 609,
+              "h": 1839,
+              "top": 1009,
+              "bottom": 2848,
+              "left": 334,
+              "right": 943
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job MatcherENDESucheBenachrichtigu",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "recruiting-mid",
+            "scrollY": 1414,
+            "scrollHeight": 3327,
+            "innerWidth": 1024,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 860,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 860,
+              "right": 976
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 334,
+              "y": -405,
+              "w": 609,
+              "h": 1839,
+              "top": -405,
+              "bottom": 1434,
+              "left": 334,
+              "right": 943
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job MatcherENDESucheBenachrichtigu",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": true
+          },
+          {
+            "tag": "recruiting-bottom",
+            "scrollY": 2827,
+            "scrollHeight": 3327,
+            "innerWidth": 1024,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 860,
+              "y": 82,
+              "w": 116,
+              "h": 46,
+              "top": 82,
+              "bottom": 128,
+              "left": 860,
+              "right": 976
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 334,
+              "y": -1818,
+              "w": 609,
+              "h": 1839,
+              "top": -1818,
+              "bottom": 21,
+              "left": 334,
+              "right": 943
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "MAIN",
+              "id": null,
+              "text": "Demo-Modus - fiktives Profil−✕Demo-Modus",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": true
+          }
+        ],
+        "clickTest": {
+          "beforeClick": 2827,
+          "afterClick": 52,
+          "moved": true
+        },
+        "overlapObserved": false,
+        "blockedActionObserved": false
+      },
+      {
+        "viewportWidth": 1440,
+        "viewportHeight": 500,
+        "zoom": "100%",
+        "overview": [
+          {
+            "tag": "overview-top",
+            "scrollY": 0,
+            "scrollHeight": 3103,
+            "innerWidth": 1440,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 1170,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 1170,
+              "right": 1286
+            },
+            "resetRect": {
+              "x": 1087,
+              "y": 927,
+              "w": 165,
+              "h": 44,
+              "top": 927,
+              "bottom": 971,
+              "left": 1087,
+              "right": 1253
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "SECTION",
+              "id": null,
+              "text": "Lokale HR-Inhalte durchsuchen🔎Die Suche",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-mid",
+            "scrollY": 1302,
+            "scrollHeight": 3103,
+            "innerWidth": 1440,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 1170,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 1170,
+              "right": 1286
+            },
+            "resetRect": {
+              "x": 1087,
+              "y": -375,
+              "w": 165,
+              "h": 44,
+              "top": -375,
+              "bottom": -331,
+              "left": 1087,
+              "right": 1253
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "BUTTON",
+              "id": null,
+              "text": "Hilfe",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "overview-bottom",
+            "scrollY": 2603,
+            "scrollHeight": 3103,
+            "innerWidth": 1440,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 1170,
+              "y": 66,
+              "w": 116,
+              "h": 46,
+              "top": 66,
+              "bottom": 112,
+              "left": 1170,
+              "right": 1286
+            },
+            "resetRect": {
+              "x": 1087,
+              "y": -1676,
+              "w": 165,
+              "h": 44,
+              "top": -1676,
+              "bottom": -1632,
+              "left": 1087,
+              "right": 1253
+            },
+            "previewRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "BUTTON",
+              "id": null,
+              "text": "Anforderungsanalyse öffnen",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          }
+        ],
+        "recruiting": [
+          {
+            "tag": "recruiting-top",
+            "scrollY": 0,
+            "scrollHeight": 3340,
+            "innerWidth": 1440,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 1170,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 1170,
+              "right": 1286
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 496,
+              "y": 1027,
+              "w": 757,
+              "h": 1817,
+              "top": 1027,
+              "bottom": 2844,
+              "left": 496,
+              "right": 1253
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job MatcherENDESucheBenachrichtigu",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": false
+          },
+          {
+            "tag": "recruiting-mid",
+            "scrollY": 1420,
+            "scrollHeight": 3340,
+            "innerWidth": 1440,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 1170,
+              "y": 438,
+              "w": 116,
+              "h": 46,
+              "top": 438,
+              "bottom": 484,
+              "left": 1170,
+              "right": 1286
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 496,
+              "y": -393,
+              "w": 757,
+              "h": 1817,
+              "top": -393,
+              "bottom": 1424,
+              "left": 496,
+              "right": 1253
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "HEADER",
+              "id": null,
+              "text": "May’s Job MatcherENDESucheBenachrichtigu",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": true
+          },
+          {
+            "tag": "recruiting-bottom",
+            "scrollY": 2840,
+            "scrollHeight": 3340,
+            "innerWidth": 1440,
+            "innerHeight": 500,
+            "backRect": {
+              "x": 1170,
+              "y": 65,
+              "w": 116,
+              "h": 46,
+              "top": 65,
+              "bottom": 111,
+              "left": 1170,
+              "right": 1286
+            },
+            "resetRect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "previewRect": {
+              "x": 496,
+              "y": -1813,
+              "w": 757,
+              "h": 1817,
+              "top": -1813,
+              "bottom": 4,
+              "left": 496,
+              "right": 1253
+            },
+            "overlapBackReset": false,
+            "hitBack": {
+              "tag": "A",
+              "id": null,
+              "text": "Nach oben",
+              "isBack": true,
+              "isReset": false
+            },
+            "hitReset": {
+              "tag": "MAIN",
+              "id": null,
+              "text": "Demo-Modus - fiktives Profil−✕Demo-Modus",
+              "isBack": false,
+              "isReset": false
+            },
+            "backVisibleInViewport": true,
+            "resetVisibleInViewport": false,
+            "previewVisibleInViewport": true
+          }
+        ],
+        "clickTest": {
+          "beforeClick": 2840,
+          "afterClick": 63,
+          "moved": true
+        },
+        "overlapObserved": false,
+        "blockedActionObserved": false
+      },
+      {
+        "viewportWidth": 720,
+        "viewportHeight": 500,
+        "zoomProxy": "200% (effective CSS 720px)",
+        "positions": [
+          {
+            "tag": "top",
+            "scrollY": 0,
+            "overflow": false,
+            "backVisible": true,
+            "backHit": true
+          },
+          {
+            "tag": "mid",
+            "scrollY": 1511,
+            "overflow": false,
+            "backVisible": true,
+            "backHit": true
+          },
+          {
+            "tag": "bottom",
+            "scrollY": 3021,
+            "overflow": false,
+            "backVisible": true,
+            "backHit": true
+          }
+        ],
+        "limitation": "Effektiver CSS-Viewport als Reflow-Proxy; kein Browser-Chrome-Zoom in Headless-Playwright."
+      },
+      {
+        "viewportWidth": 360,
+        "viewportHeight": 500,
+        "zoomProxy": "400% (effective CSS 360px)",
+        "positions": [
+          {
+            "tag": "top",
+            "scrollY": 0,
+            "overflow": false,
+            "backVisible": true,
+            "backHit": true
+          },
+          {
+            "tag": "mid",
+            "scrollY": 1844,
+            "overflow": false,
+            "backVisible": true,
+            "backHit": true
+          },
+          {
+            "tag": "bottom",
+            "scrollY": 3688,
+            "overflow": false,
+            "backVisible": false,
+            "backHit": false
+          }
+        ],
+        "limitation": "Effektiver CSS-Viewport als Reflow-Proxy; kein Browser-Chrome-Zoom in Headless-Playwright."
+      }
+    ],
+    "conclusion": {
+      "backToTopDefect": "NOT_REPRODUCED",
+      "newTestExecutionAuthorizedUnderThisTask": true
+    },
+    "screenshots": [
+      {
+        "file": "/tmp/opencode/waveb-tests/screenshots/backtotop-1440x500-recruiting-bottom.png",
+        "viewport": "1440x500",
+        "language": "de",
+        "context": "recruiting bottom"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "evidenceId": "WB-IMG-001",
+      "file": "screenshots/a11y-06-readonly-objective-focus.png",
+      "testId": "WB-A11Y-06",
+      "product": "Mays Jobsearch",
+      "productSHA": "a88c2f7",
+      "browser": "Chromium 153.0.8010.12 / Playwright 1.63.0",
+      "viewport": "1440x1000",
+      "language": "de",
+      "timestamp": "2026-12-31T13:43:00+01:00",
+      "expected": "Schreibgeschützter Interviewziel-Treffer geöffnet; Fokusverhalten dokumentiert",
+      "observed": "Interviewziel sichtbar und temporär markiert; Tastaturfokus blieb auf dem Suchtreffer-Button; Frage-Summary-Fokus separat positiv beobachtet",
+      "findingReference": "WB-EV-FOCUS-01",
+      "sha256": "5e3275fdd2001c22c1a794700d235370388f027426f84220b51dfc74f1716369"
+    },
+    {
+      "evidenceId": "WB-IMG-002",
+      "file": "screenshots/tb-320-de-overview.png",
+      "testId": "TB-320-DE",
+      "product": "Mays Jobsearch",
+      "productSHA": "a88c2f7",
+      "browser": "Chromium 153.0.8010.12 / Playwright 1.63.0",
+      "viewport": "320x900",
+      "language": "de",
+      "timestamp": "2026-12-31T13:45:00+01:00",
+      "expected": "Mobile HR-Übersicht bei 320 px DE ohne horizontalen Overflow; sichtbare Navigation",
+      "observed": "HR-Shell/Übersicht sichtbar, kein horizontaler Overflow, 44-px-Ziele und Demo-Reset in Zelle geprüft",
+      "findingReference": "TB 320 DE",
+      "sha256": "298a78f06a7e4b8ab92f8e41f6beb7a861e3b9b500e919557c9ac86edb047f27"
+    },
+    {
+      "evidenceId": "WB-IMG-003",
+      "file": "screenshots/backtotop-1440x500-recruiting-bottom.png",
+      "testId": "WB-B3-EXTRA",
+      "product": "Mays Jobsearch",
+      "productSHA": "a88c2f7",
+      "browser": "Chromium 153.0.8010.12 / Playwright 1.63.0",
+      "viewport": "1440x500",
+      "language": "de",
+      "timestamp": "2026-12-31T13:52:00+01:00",
+      "expected": "Back-to-Top in langer Recruiting-Ansicht am unteren Scrollende; Position am Rand beobachten",
+      "observed": "Back-to-Top sichtbar und bedienbar; keine Überdeckung/blockierte Aktion in den getesteten Bedingungen reproduziert",
+      "findingReference": "WAF-03 / WB-02",
+      "sha256": "5fee3036da87e7fb262141a4bf14a9d74eef6838aa467bb904b243440abaa417"
+    }
+  ],
+  "limits": [
+    "Headless Chromium/Playwright; DE/EN je Zelle; kein physisches Mobilgerät.",
+    "Zoom 200%/400% als effektiver CSS-Viewport-Reflow-Proxy, kein Browser-Chrome-Zoom.",
+    "F05 bleibt bekannte Bezeichnungsabweichung; keine Änderung."
+  ]
+}

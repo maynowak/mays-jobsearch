@@ -1,0 +1,1248 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OD-HR-WAVE-B-EVIDENCE-TEST-01",
+  "generatedAt": "2026-12-31T12:55:00Z",
+  "status": "PASS",
+  "testedProduct": {
+    "product": "Mays Jobsearch",
+    "previewVersion": "2.18.0",
+    "previewBranch": "feature/jm-hr-ux-search-navigation-01",
+    "previewCommitShort": "a88c2f7",
+    "footerObserved": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+    "footerVerified": true,
+    "previewUrl": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app/"
+  },
+  "environment": {
+    "browser": "Chromium 153.0.8010.12 / Playwright 1.63.0 (headless, clean context, no extensions)",
+    "supplementFirefox": "Firefox 155.0 / Playwright headed",
+    "networkRecording": "Playwright request/response metadata only (method/origin/path/status/resourceType); keine Bodies/Cookies/Tokens",
+    "storageRecording": "Playwright page storage snapshots + instrumented setItem/removeItem/clear keys/lengths; keine Werte",
+    "offlineSimulation": "Playwright context.setOffline"
+  },
+  "totalExpected": 10,
+  "counts": {
+    "total": 10,
+    "PASS": 10,
+    "FAIL": 0,
+    "PARTIAL": 0,
+    "NOT_RUN": 0,
+    "BLOCKED": 0
+  },
+  "results": [
+    {
+      "testId": "WB-NET-01",
+      "executedAt": "2026-12-31T12:50:23.835Z",
+      "status": "PASS",
+      "stepsExecuted": [
+        "Profilseite /profil in frischem Chromium-Kontext geladen",
+        "Netzwerkrequests/Responses/Storage/Konsole vor HR-Aktionen erfasst",
+        "Basisrequests von HR-Aktionen getrennt"
+      ],
+      "expected": "Nur bekannte App-/Auth-/Infrastruktur-Basisrequests; keine neue HR-Datenübertragung; Baseline dokumentiert.",
+      "observed": {
+        "totalRequests": 8,
+        "uniqueRequests": [
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "sameOrigin": true,
+            "path": "/profil",
+            "resourceType": "document",
+            "statuses": [
+              200
+            ]
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "sameOrigin": true,
+            "path": "/assets/main-BzHz7gio.js",
+            "resourceType": "script",
+            "statuses": [
+              200
+            ]
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "sameOrigin": true,
+            "path": "/assets/main-BjV-82Wg.css",
+            "resourceType": "stylesheet",
+            "statuses": [
+              200
+            ]
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "sameOrigin": true,
+            "path": "/assets/jm-profile-globe-CwFftMgV.webp",
+            "resourceType": "image",
+            "statuses": [
+              200
+            ]
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "sameOrigin": true,
+            "path": "/assets/jm-profile-dual-left-CuEVzqWh.webp",
+            "resourceType": "image",
+            "statuses": [
+              200
+            ]
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "sameOrigin": true,
+            "path": "/assets/jm-profile-waves-BuZ4DJg_.webp",
+            "resourceType": "image",
+            "statuses": [
+              200
+            ]
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "sameOrigin": true,
+            "path": "/assets/jm-profile-dual-right-coy9HDKs.webp",
+            "resourceType": "image",
+            "statuses": [
+              200
+            ]
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "sameOrigin": true,
+            "path": "/api/models",
+            "resourceType": "fetch",
+            "statuses": [
+              200
+            ]
+          }
+        ],
+        "origins": [
+          "https://mays-jobsearch-imxq558ti-maymilly.vercel.app"
+        ],
+        "foreignRequests": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailures": []
+      },
+      "evidence": "baselineRequests=8; unique=GET /profil -> 200, GET /assets/main-BzHz7gio.js -> 200, GET /assets/main-BjV-82Wg.css -> 200, GET /assets/jm-profile-globe-CwFftMgV.webp -> 200, GET /assets/jm-profile-dual-left-CuEVzqWh.webp -> 200, GET /assets/jm-profile-waves-BuZ4DJg_.webp -> 200, GET /assets/jm-profile-dual-right-coy9HDKs.webp -> 200, GET /api/models -> 200",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "baseline requests=8"
+        },
+        {
+          "pass": true,
+          "detail": "foreign baseline requests=0"
+        },
+        {
+          "pass": true,
+          "detail": "baseline failed=0, pageErrors=0"
+        }
+      ],
+      "limitations": [
+        "Keine Request-Bodies/Cookies/Tokens gespeichert; nur Methode/Origin/Pfad/Status."
+      ]
+    },
+    {
+      "testId": "WB-NET-02",
+      "executedAt": "2026-12-31T12:50:25.911Z",
+      "status": "PASS",
+      "stepsExecuted": [
+        "HR über Einstellungen gestartet",
+        "Netzwerkdelta beim HR-Eintritt erfasst",
+        "HR->Career per Zurück-zu-Karriere",
+        "Career->HR zurückgewechselt",
+        "Sichtbarkeit/inert je Modus erfasst"
+      ],
+      "expected": "Keine neuen HR-Backend-/Persistenz-Requests; Career/HR isoliert; lokale Datensichtbarkeit getrennt.",
+      "observed": {
+        "afterHrEntryRequests": {
+          "count": 0,
+          "unique": [],
+          "offsets": []
+        },
+        "workspaceIsolation": {
+          "afterHr": {
+            "hrShellPresent": true,
+            "careerPresent": true,
+            "hostMode": "HR",
+            "hrVisible": true,
+            "careerVisible": false,
+            "careerHidden": true,
+            "careerInert": true,
+            "hrHidden": false,
+            "hrInert": false
+          },
+          "afterCareer": {
+            "hrShellPresent": true,
+            "careerPresent": true,
+            "hostMode": "CAREER",
+            "hrVisible": false,
+            "careerVisible": true,
+            "careerHidden": false,
+            "careerInert": false,
+            "hrHidden": true,
+            "hrInert": true
+          },
+          "returnedHr": {
+            "hrShellPresent": true,
+            "careerPresent": true,
+            "hostMode": "HR",
+            "hrVisible": true,
+            "careerVisible": false,
+            "careerHidden": true,
+            "careerInert": true,
+            "hrHidden": false,
+            "hrInert": false
+          },
+          "backToCareerClicked": true,
+          "requestsDuringReturn": {
+            "count": 0,
+            "unique": [],
+            "offsets": []
+          }
+        },
+        "storageAfterHrEntry": {
+          "localStorage": {
+            "mj-lang": {
+              "length": 2,
+              "containsSynthetic": false
+            },
+            "mj-may-help-open": {
+              "length": 5,
+              "containsSynthetic": false
+            },
+            "tour-01a-banner-expanded": {
+              "length": 4,
+              "containsSynthetic": false
+            }
+          },
+          "sessionStorage": {
+            "mj-demo-mode-open": {
+              "length": 4,
+              "containsSynthetic": false
+            }
+          },
+          "cookieNames": [],
+          "writes": [
+            {
+              "storage": "sessionStorage",
+              "action": "set",
+              "key": "mj-demo-mode-open",
+              "length": 4,
+              "t": 1798721422147
+            },
+            {
+              "storage": "localStorage",
+              "action": "remove",
+              "key": "mj-demo-mode-open",
+              "t": 1798721422147
+            },
+            {
+              "storage": "localStorage",
+              "action": "set",
+              "key": "tour-01a-banner-expanded",
+              "length": 4,
+              "t": 1798721422275
+            },
+            {
+              "storage": "localStorage",
+              "action": "set",
+              "key": "mj-may-help-open",
+              "length": 5,
+              "t": 1798721422287
+            },
+            {
+              "storage": "localStorage",
+              "action": "set",
+              "key": "mj-lang",
+              "length": 2,
+              "t": 1798721422294
+            },
+            {
+              "storage": "sessionStorage",
+              "action": "remove",
+              "key": "mays.session-recovery.v1:guest",
+              "t": 1798721422447
+            }
+          ]
+        }
+      },
+      "evidence": "newRequests=0; wsOk=true; requestsDuringReturn=0",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "new HR-entry requests (non-image/font)=0: []"
+        },
+        {
+          "pass": true,
+          "detail": "workspace isolation HR->Career->HR: {\"afterHr\":{\"hrShellPresent\":true,\"careerPresent\":true,\"hostMode\":\"HR\",\"hrVisible\":true,\"careerVisible\":false,\"careerHidden\":true,\"careerInert\":true,\"hrHidden\":false,\"hrInert\":false},\"afterCareer\":{\"hrShellPresent\":true,\"careerPresent\":true,\"hostMode\":\"CAREER\",\"hrVisible\":false,\"careerVisible\":true,\"careerHidden\":false,\"careerInert\":false,\"hrHidden\":true,\"hrInert\":true},\"returnedHr\":{\"hrShellPresent\":true,\"careerPresent\":true,\"hostMode\":\"HR\",\"hrVisible\":true,\"careerVisible\":false,\"careerHidden\":true,\"careerInert\":true,\"hrHidden\":false,\"hrInert\":false}}"
+        },
+        {
+          "pass": true,
+          "detail": "network requests during HR->Career=0"
+        }
+      ],
+      "limitations": [
+        "Nur Appearance/Basisassets und dokumentierte UI-DOM geprüft; keine geheimen Header/Cookies gespeichert."
+      ]
+    },
+    {
+      "testId": "WB-NET-03",
+      "executedAt": "2026-12-31T12:50:26.341Z",
+      "status": "PASS",
+      "stepsExecuted": [
+        "HR-Suche Onboarding in lokaler UI ausgeführt",
+        "Ergebnisliste/Zielnavigation geprüft",
+        "Netzwerk-/Konsolen-/Storage-Delta beobachtet"
+      ],
+      "expected": "Read-only lokale Suche; keine neuen externen Requests; keine Speicherung.",
+      "observed": {
+        "search": {
+          "value": "Onboarding",
+          "summary": "1 Treffer · 1 Bereich",
+          "summaryTag": "SPAN",
+          "summaryLive": null,
+          "summaryRole": null,
+          "results": [
+            {
+              "id": "overview:process:process-onboarding",
+              "area": "overview",
+              "safety": "NONE",
+              "text": "Onboarding neuer Mitarbeitender3 Beispielschritte Ausstehend",
+              "marks": [
+                "Onboarding"
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "area": "overview",
+              "count": "1",
+              "open": true
+            }
+          ],
+          "resultsVisible": true,
+          "emptyVisible": false,
+          "activeElement": {
+            "tag": "INPUT",
+            "id": "hr-search-input",
+            "searchResult": null,
+            "searchInput": true
+          }
+        },
+        "requestDelta": {
+          "count": 0,
+          "unique": [],
+          "offsets": []
+        }
+      },
+      "evidence": "summary=\"1 Treffer · 1 Bereich\"; results=1; requests=0",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "search summary=\"1 Treffer · 1 Bereich\" results=1"
+        },
+        {
+          "pass": true,
+          "detail": "requests during search=0: []"
+        },
+        {
+          "pass": true,
+          "detail": "pageErrors total=0"
+        }
+      ],
+      "limitations": [
+        "Keine Request-Bodies; Netzwerk nur Playwright-Request-Events."
+      ]
+    },
+    {
+      "testId": "WB-NET-04",
+      "executedAt": "2026-12-31T12:50:29.341Z",
+      "status": "PASS",
+      "stepsExecuted": [
+        "Synthetische Stellen-/Anforderungsdaten gefüllt",
+        "Deterministische Anforderungsanalyse ausgeführt",
+        "Interviewplan regeneriert",
+        "Netzwerk/Konsole beobachtet"
+      ],
+      "expected": "Deterministische lokale Analyse; kein externer AI-/API-Aufruf; keine Datenübertragung.",
+      "observed": {
+        "analysis": {
+          "freshness": "current",
+          "questions": 6,
+          "warnings": 1
+        },
+        "requestDelta": {
+          "count": 0,
+          "unique": [],
+          "offsets": []
+        }
+      },
+      "evidence": "freshness=current; questions=6; warnings=1; requests=0",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "requirements freshness=current; questions=6; warnings=1"
+        },
+        {
+          "pass": true,
+          "detail": "requests during synthetic data + deterministic analysis=0: []"
+        },
+        {
+          "pass": true,
+          "detail": "no external AI request observed"
+        }
+      ],
+      "limitations": [
+        "Keine API-/AI-Freigabe; keine externen Dienste aufgerufen."
+      ]
+    },
+    {
+      "testId": "WB-NET-05",
+      "executedAt": "2026-12-31T12:50:30.297Z",
+      "status": "PASS",
+      "stepsExecuted": [
+        "Übersicht/HR-Overview geöffnet",
+        "Aktivität als erledigt markiert",
+        "Demo-Reset ausgelöst",
+        "Netzwerkdelta beobachtet"
+      ],
+      "expected": "Nur lokaler UI-/In-Memory-Zustand; kein Backend-/Persistenz-Request.",
+      "observed": {
+        "requestDelta": {
+          "count": 0,
+          "unique": [],
+          "offsets": []
+        }
+      },
+      "evidence": "statusToggle=true; requests=0",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "demo reset state: complete=true, pendingAfterReset=true"
+        },
+        {
+          "pass": true,
+          "detail": "requests during demo reset=0: []"
+        }
+      ],
+      "limitations": [
+        "Nur lokale synthetische Demo-Daten."
+      ]
+    },
+    {
+      "testId": "WB-NET-06",
+      "executedAt": "2026-12-31T12:50:30.300Z",
+      "status": "PASS",
+      "stepsExecuted": [
+        "Session-Storage vor HR-Aktionen erfasst",
+        "Nach Suche/Analyse/Demo-Reset erneut erfasst",
+        "Storage-Writes über Instrumentierung beobachtet"
+      ],
+      "expected": "Keine HR-Daten-/Zustands-Persistenz in Session-Storage durch Target-A-Funktionen; ggf. bestehende App-Schlüssel dokumentieren.",
+      "observed": {
+        "before": {
+          "mj-demo-mode-open": {
+            "length": 4,
+            "containsSynthetic": false
+          }
+        },
+        "after": {
+          "mj-demo-mode-open": {
+            "length": 4,
+            "containsSynthetic": false
+          }
+        },
+        "writes": [
+          {
+            "storage": "sessionStorage",
+            "action": "set",
+            "key": "mj-demo-mode-open",
+            "length": 4,
+            "t": 1798721422147
+          },
+          {
+            "storage": "sessionStorage",
+            "action": "remove",
+            "key": "mays.session-recovery.v1:guest",
+            "t": 1798721422447
+          }
+        ],
+        "classification": "mj-demo-mode-open = bestehendes Demo-/Session-Flag; mays.session-recovery.v1:guest = bestehende Gast-Session-Recovery-Bereinigung; keine HR-Daten/Synthetic-Inhalte"
+      },
+      "evidence": "syntheticKeys=0; writes=2; expectedAppKeys={\"mj-demo-mode-open\":1,\"mays.session-recovery.v1:guest\":1}; newKeys=0",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "sessionStorage containsSynthetic keys=[]"
+        },
+        {
+          "pass": true,
+          "detail": "sessionStorage writes=2; expected app/demo keys={\"mj-demo-mode-open\":1,\"mays.session-recovery.v1:guest\":1}; unexpected=[]"
+        },
+        {
+          "pass": true,
+          "detail": "sessionStorage newKeys=[]; changed=[]"
+        }
+      ],
+      "limitations": [
+        "Werte nicht im Bericht; nur Schlüssel/Länge und Synthetic-Marker; bestehende App-/Demo-Schlüssel separat als erwartetes Verhalten klassifiziert."
+      ]
+    },
+    {
+      "testId": "WB-NET-07",
+      "executedAt": "2026-12-31T12:50:30.301Z",
+      "status": "PASS",
+      "stepsExecuted": [
+        "Local-Storage vor HR-Aktionen erfasst",
+        "Nach HR-Aktionen erneut erfasst",
+        "Storage-Writes beobachtet und bekannte Sprach-/Demo-Schlüssel separat klassifiziert"
+      ],
+      "expected": "Keine HR-Daten-/Zustands-Persistenz in Local-Storage; Sprach-/Demo-Präferenzen separat als erwartetes Verhalten klassifiziert.",
+      "observed": {
+        "before": {
+          "mj-lang": {
+            "length": 2,
+            "containsSynthetic": false
+          },
+          "mj-may-help-open": {
+            "length": 5,
+            "containsSynthetic": false
+          },
+          "tour-01a-banner-expanded": {
+            "length": 4,
+            "containsSynthetic": false
+          }
+        },
+        "after": {
+          "mj-lang": {
+            "length": 2,
+            "containsSynthetic": false
+          },
+          "mj-may-help-open": {
+            "length": 5,
+            "containsSynthetic": false
+          },
+          "tour-01a-banner-expanded": {
+            "length": 4,
+            "containsSynthetic": false
+          }
+        },
+        "writes": [
+          {
+            "storage": "localStorage",
+            "action": "remove",
+            "key": "mj-demo-mode-open",
+            "t": 1798721422147
+          },
+          {
+            "storage": "localStorage",
+            "action": "set",
+            "key": "tour-01a-banner-expanded",
+            "length": 4,
+            "t": 1798721422275
+          },
+          {
+            "storage": "localStorage",
+            "action": "set",
+            "key": "mj-may-help-open",
+            "length": 5,
+            "t": 1798721422287
+          },
+          {
+            "storage": "localStorage",
+            "action": "set",
+            "key": "mj-lang",
+            "length": 2,
+            "t": 1798721422294
+          }
+        ],
+        "classification": "mj-lang = Sprachpräferenz; mj-demo-mode-open = Demo-Flag; tour-01a-banner-expanded = bestehendes UI-Banner; mj-may-help-open = bestehende May-Hilfe-Präferenz; keine HR-Daten/Synthetic-Inhalte"
+      },
+      "evidence": "syntheticKeys=0; unexpectedWrites=0; classifiedAppWrites={\"mj-demo-mode-open\":1,\"tour-01a-banner-expanded\":1,\"mj-may-help-open\":1,\"mj-lang\":1}",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "localStorage containsSynthetic keys=[]"
+        },
+        {
+          "pass": true,
+          "detail": "localStorage writes outside classified app preference keys=0: []; all writes=[{\"storage\":\"localStorage\",\"action\":\"remove\",\"key\":\"mj-demo-mode-open\",\"t\":1798721422147},{\"storage\":\"localStorage\",\"action\":\"set\",\"key\":\"tour-01a-banner-expanded\",\"length\":4,\"t\":1798721422275},{\"storage\":\"localStorage\",\"action\":\"set\",\"key\":\"mj-may-help-open\",\"length\":5,\"t\":1798721422287},{\"storage\":\"localStorage\",\"action\":\"set\",\"key\":\"mj-lang\",\"length\":2,\"t\":1798721422294}]"
+        },
+        {
+          "pass": true,
+          "detail": "localStorage newKeys=[]; changed=[]"
+        }
+      ],
+      "limitations": [
+        "Werte nicht im Bericht; nur Schlüssel/Länge und Synthetic-Marker; erwartete Sprach-/Demo-/Hilfe-/Banner-Schlüssel separat als App-Verhalten klassifiziert."
+      ]
+    },
+    {
+      "testId": "WB-NET-08",
+      "executedAt": "2026-12-31T12:50:32.130Z",
+      "status": "PASS",
+      "stepsExecuted": [
+        "Seite nach HR-Aktionen neu geladen",
+        "Storage-Snapshot erneut erfasst",
+        "HR-Draft/In-Memory-Zustand geprüft"
+      ],
+      "expected": "Keine dauerhafte HR-Datenspeicherung; lokale In-Memory-Entwürfe gehen verloren/bleiben sitzungsgebunden.",
+      "observed": {
+        "afterReloadStorage": {
+          "localStorage": {
+            "mj-demo-mode-open": {
+              "length": 4,
+              "containsSynthetic": false
+            },
+            "mj-lang": {
+              "length": 2,
+              "containsSynthetic": false
+            },
+            "mj-may-help-open": {
+              "length": 5,
+              "containsSynthetic": false
+            },
+            "tour-01a-banner-expanded": {
+              "length": 4,
+              "containsSynthetic": false
+            }
+          },
+          "sessionStorage": {
+            "mj-demo-mode-open": {
+              "length": 4,
+              "containsSynthetic": false
+            }
+          },
+          "cookieNames": [],
+          "writes": [
+            {
+              "storage": "localStorage",
+              "action": "set",
+              "key": "tour-01a-banner-expanded",
+              "length": 4,
+              "t": 1798721430545
+            },
+            {
+              "storage": "localStorage",
+              "action": "set",
+              "key": "mj-may-help-open",
+              "length": 5,
+              "t": 1798721430553
+            },
+            {
+              "storage": "localStorage",
+              "action": "set",
+              "key": "mj-lang",
+              "length": 2,
+              "t": 1798721430554
+            },
+            {
+              "storage": "sessionStorage",
+              "action": "remove",
+              "key": "mays.session-recovery.v1:guest",
+              "t": 1798721430672
+            }
+          ]
+        },
+        "hrVisibleAfterReload": false,
+        "draftEmptyAfterReload": true
+      },
+      "evidence": "syntheticAfter=0; draftEmptyAfterReload=true",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "after reload synthetic storage keys=[]"
+        },
+        {
+          "pass": true,
+          "detail": "HR job title empty after reload (not persisted): true"
+        },
+        {
+          "pass": true,
+          "detail": "body before HR re-entry contains synthetic title=false"
+        }
+      ],
+      "limitations": [
+        "Reload im selben Kontext; kein Cross-Browser-Neustart."
+      ]
+    },
+    {
+      "testId": "WB-NET-09",
+      "executedAt": "2026-12-31T12:50:32.130Z",
+      "status": "PASS",
+      "stepsExecuted": [
+        "Alle Playwright-Request-Events der Sitzung auf Origin/Pfad geprüft",
+        "Basis-API /api/models von externen Aufrufen getrennt"
+      ],
+      "expected": "Keine externen Requests/AI-Dienste; Target A lokal.",
+      "observed": {
+        "allRequests": {
+          "totalRequests": 16,
+          "uniqueRequests": [
+            {
+              "method": "GET",
+              "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+              "sameOrigin": true,
+              "path": "/profil",
+              "resourceType": "document",
+              "statuses": [
+                200
+              ]
+            },
+            {
+              "method": "GET",
+              "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+              "sameOrigin": true,
+              "path": "/assets/main-BzHz7gio.js",
+              "resourceType": "script",
+              "statuses": [
+                200,
+                304
+              ]
+            },
+            {
+              "method": "GET",
+              "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+              "sameOrigin": true,
+              "path": "/assets/main-BjV-82Wg.css",
+              "resourceType": "stylesheet",
+              "statuses": [
+                200,
+                304
+              ]
+            },
+            {
+              "method": "GET",
+              "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+              "sameOrigin": true,
+              "path": "/assets/jm-profile-globe-CwFftMgV.webp",
+              "resourceType": "image",
+              "statuses": [
+                200,
+                304
+              ]
+            },
+            {
+              "method": "GET",
+              "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+              "sameOrigin": true,
+              "path": "/assets/jm-profile-dual-left-CuEVzqWh.webp",
+              "resourceType": "image",
+              "statuses": [
+                200
+              ]
+            },
+            {
+              "method": "GET",
+              "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+              "sameOrigin": true,
+              "path": "/assets/jm-profile-waves-BuZ4DJg_.webp",
+              "resourceType": "image",
+              "statuses": [
+                200
+              ]
+            },
+            {
+              "method": "GET",
+              "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+              "sameOrigin": true,
+              "path": "/assets/jm-profile-dual-right-coy9HDKs.webp",
+              "resourceType": "image",
+              "statuses": [
+                200
+              ]
+            },
+            {
+              "method": "GET",
+              "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+              "sameOrigin": true,
+              "path": "/api/models",
+              "resourceType": "fetch",
+              "statuses": [
+                200
+              ]
+            }
+          ],
+          "origins": [
+            "https://mays-jobsearch-imxq558ti-maymilly.vercel.app"
+          ],
+          "foreignRequests": [],
+          "consoleErrors": [],
+          "pageErrors": [],
+          "requestFailures": []
+        }
+      },
+      "evidence": "totalRequests=16; foreign=0; origins=[\"https://mays-jobsearch-imxq558ti-maymilly.vercel.app\"]",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "foreign requests=0: []"
+        },
+        {
+          "pass": true,
+          "detail": "origins=[\"https://mays-jobsearch-imxq558ti-maymilly.vercel.app\"]"
+        },
+        {
+          "pass": true,
+          "detail": "no external AI/API request in session"
+        }
+      ],
+      "limitations": [
+        "Keine Request-Bodies/Cookies/Tokens gespeichert."
+      ]
+    },
+    {
+      "testId": "WB-NET-10",
+      "executedAt": "2026-12-31T12:50:32.645Z",
+      "status": "PASS",
+      "stepsExecuted": [
+        "Kontext offline geschaltet",
+        "Lokale HR-Suche ausgeführt",
+        "Request-Fehler/Konsolenfehler/Retries beobachtet",
+        "Kontext wieder online"
+      ],
+      "expected": "Kein unkontrollierter Retry externer HR-/AI-Aufrufe; lokale Suche/Fehlermeldung verständlich; keine zusätzlichen Kosten.",
+      "observed": {
+        "offlineError": null,
+        "searchOffline": {
+          "value": "Onboarding",
+          "summary": "1 Treffer · 1 Bereich",
+          "summaryTag": "SPAN",
+          "summaryLive": null,
+          "summaryRole": null,
+          "results": [
+            {
+              "id": "overview:process:process-onboarding",
+              "area": "overview",
+              "safety": "NONE",
+              "text": "Onboarding neuer Mitarbeitender3 Beispielschritte Ausstehend",
+              "marks": [
+                "Onboarding"
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "area": "overview",
+              "count": "1",
+              "open": true
+            }
+          ],
+          "resultsVisible": true,
+          "emptyVisible": false,
+          "activeElement": {
+            "tag": "INPUT",
+            "id": "hr-search-input",
+            "searchResult": null,
+            "searchInput": true
+          }
+        },
+        "failuresDuring": [],
+        "errorsDuring": [],
+        "lastRequests": [
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "path": "/assets/jm-profile-globe-CwFftMgV.webp",
+            "resourceType": "image"
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "path": "/assets/jm-profile-dual-left-CuEVzqWh.webp",
+            "resourceType": "image"
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "path": "/assets/jm-profile-waves-BuZ4DJg_.webp",
+            "resourceType": "image"
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "path": "/assets/jm-profile-dual-right-coy9HDKs.webp",
+            "resourceType": "image"
+          },
+          {
+            "method": "GET",
+            "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+            "path": "/api/models",
+            "resourceType": "fetch"
+          }
+        ]
+      },
+      "evidence": "offlineSearch=true; failures=0; consoleErrors=0",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "offline search error=null; summary=\"1 Treffer · 1 Bereich\""
+        },
+        {
+          "pass": true,
+          "detail": "request failures while offline=0: []"
+        },
+        {
+          "pass": true,
+          "detail": "console errors while offline=0: []"
+        }
+      ],
+      "limitations": [
+        "Offline-Simulation via Playwright context.setOffline; keine echten Produktionsfehler provoziert."
+      ]
+    }
+  ],
+  "baselineRequests": {
+    "totalRequests": 16,
+    "uniqueRequests": [
+      {
+        "method": "GET",
+        "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+        "sameOrigin": true,
+        "path": "/profil",
+        "resourceType": "document",
+        "statuses": [
+          200
+        ]
+      },
+      {
+        "method": "GET",
+        "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+        "sameOrigin": true,
+        "path": "/assets/main-BzHz7gio.js",
+        "resourceType": "script",
+        "statuses": [
+          200,
+          304
+        ]
+      },
+      {
+        "method": "GET",
+        "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+        "sameOrigin": true,
+        "path": "/assets/main-BjV-82Wg.css",
+        "resourceType": "stylesheet",
+        "statuses": [
+          200,
+          304
+        ]
+      },
+      {
+        "method": "GET",
+        "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+        "sameOrigin": true,
+        "path": "/assets/jm-profile-globe-CwFftMgV.webp",
+        "resourceType": "image",
+        "statuses": [
+          200,
+          304
+        ]
+      },
+      {
+        "method": "GET",
+        "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+        "sameOrigin": true,
+        "path": "/assets/jm-profile-dual-left-CuEVzqWh.webp",
+        "resourceType": "image",
+        "statuses": [
+          200
+        ]
+      },
+      {
+        "method": "GET",
+        "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+        "sameOrigin": true,
+        "path": "/assets/jm-profile-waves-BuZ4DJg_.webp",
+        "resourceType": "image",
+        "statuses": [
+          200
+        ]
+      },
+      {
+        "method": "GET",
+        "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+        "sameOrigin": true,
+        "path": "/assets/jm-profile-dual-right-coy9HDKs.webp",
+        "resourceType": "image",
+        "statuses": [
+          200
+        ]
+      },
+      {
+        "method": "GET",
+        "origin": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+        "sameOrigin": true,
+        "path": "/api/models",
+        "resourceType": "fetch",
+        "statuses": [
+          200
+        ]
+      }
+    ],
+    "origins": [
+      "https://mays-jobsearch-imxq558ti-maymilly.vercel.app"
+    ],
+    "foreignRequests": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailures": []
+  },
+  "workspaceIsolation": {
+    "afterHr": {
+      "hrShellPresent": true,
+      "careerPresent": true,
+      "hostMode": "HR",
+      "hrVisible": true,
+      "careerVisible": false,
+      "careerHidden": true,
+      "careerInert": true,
+      "hrHidden": false,
+      "hrInert": false
+    },
+    "afterCareer": {
+      "hrShellPresent": true,
+      "careerPresent": true,
+      "hostMode": "CAREER",
+      "hrVisible": false,
+      "careerVisible": true,
+      "careerHidden": false,
+      "careerInert": false,
+      "hrHidden": true,
+      "hrInert": true
+    },
+    "returnedHr": {
+      "hrShellPresent": true,
+      "careerPresent": true,
+      "hostMode": "HR",
+      "hrVisible": true,
+      "careerVisible": false,
+      "careerHidden": true,
+      "careerInert": true,
+      "hrHidden": false,
+      "hrInert": false
+    },
+    "backToCareerClicked": true,
+    "requestsDuringReturn": {
+      "count": 0,
+      "unique": [],
+      "offsets": []
+    }
+  },
+  "baselineStorage": {
+    "localStorage": {
+      "mj-lang": {
+        "length": 2,
+        "containsSynthetic": false
+      },
+      "mj-may-help-open": {
+        "length": 5,
+        "containsSynthetic": false
+      },
+      "tour-01a-banner-expanded": {
+        "length": 4,
+        "containsSynthetic": false
+      }
+    },
+    "sessionStorage": {
+      "mj-demo-mode-open": {
+        "length": 4,
+        "containsSynthetic": false
+      }
+    },
+    "cookieNames": [],
+    "writes": [
+      {
+        "storage": "sessionStorage",
+        "action": "set",
+        "key": "mj-demo-mode-open",
+        "length": 4,
+        "t": 1798721422147
+      },
+      {
+        "storage": "localStorage",
+        "action": "remove",
+        "key": "mj-demo-mode-open",
+        "t": 1798721422147
+      },
+      {
+        "storage": "localStorage",
+        "action": "set",
+        "key": "tour-01a-banner-expanded",
+        "length": 4,
+        "t": 1798721422275
+      },
+      {
+        "storage": "localStorage",
+        "action": "set",
+        "key": "mj-may-help-open",
+        "length": 5,
+        "t": 1798721422287
+      },
+      {
+        "storage": "localStorage",
+        "action": "set",
+        "key": "mj-lang",
+        "length": 2,
+        "t": 1798721422294
+      },
+      {
+        "storage": "sessionStorage",
+        "action": "remove",
+        "key": "mays.session-recovery.v1:guest",
+        "t": 1798721422447
+      }
+    ]
+  },
+  "afterActionsStorage": {
+    "localStorage": {
+      "mj-lang": {
+        "length": 2,
+        "containsSynthetic": false
+      },
+      "mj-may-help-open": {
+        "length": 5,
+        "containsSynthetic": false
+      },
+      "tour-01a-banner-expanded": {
+        "length": 4,
+        "containsSynthetic": false
+      }
+    },
+    "sessionStorage": {
+      "mj-demo-mode-open": {
+        "length": 4,
+        "containsSynthetic": false
+      }
+    },
+    "cookieNames": [],
+    "writes": [
+      {
+        "storage": "sessionStorage",
+        "action": "set",
+        "key": "mj-demo-mode-open",
+        "length": 4,
+        "t": 1798721422147
+      },
+      {
+        "storage": "localStorage",
+        "action": "remove",
+        "key": "mj-demo-mode-open",
+        "t": 1798721422147
+      },
+      {
+        "storage": "localStorage",
+        "action": "set",
+        "key": "tour-01a-banner-expanded",
+        "length": 4,
+        "t": 1798721422275
+      },
+      {
+        "storage": "localStorage",
+        "action": "set",
+        "key": "mj-may-help-open",
+        "length": 5,
+        "t": 1798721422287
+      },
+      {
+        "storage": "localStorage",
+        "action": "set",
+        "key": "mj-lang",
+        "length": 2,
+        "t": 1798721422294
+      },
+      {
+        "storage": "sessionStorage",
+        "action": "remove",
+        "key": "mays.session-recovery.v1:guest",
+        "t": 1798721422447
+      }
+    ]
+  },
+  "consoleB4": {
+    "exactMessage": "Error sending browser metadata to extension: [object Object]",
+    "occurrencesInCleanChromiumContext": 0,
+    "classification": "NOT_REPRODUCED",
+    "applicationDefectConfirmed": false,
+    "rootCauseVerified": false
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "firefoxSupplement": {
+    "browser": "Firefox (Playwright headless)",
+    "browserVersion": "155.0",
+    "footerVerified": true,
+    "hrLoaded": true,
+    "search": {
+      "summary": "1 Treffer · 1 Bereich",
+      "results": 1
+    },
+    "f05": {
+      "summary": "Schreibgeschützte Stellenbeschreibungs-Vorschau",
+      "heading": "Bearbeitbare Vorschau",
+      "controls": 0,
+      "sourceEditable": true
+    },
+    "focusObjective": {
+      "targetVisible": true,
+      "targetHit": "true",
+      "activeTag": "BUTTON",
+      "activeId": "",
+      "activeIsResult": true
+    },
+    "consoleB4Occurrences": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestsSummary": {
+      "total": 14,
+      "foreign": 3,
+      "origins": [
+        "https://mays-jobsearch-imxq558ti-maymilly.vercel.app",
+        "https://vercel.live"
+      ],
+      "unique": [
+        "GET /profil 200",
+        "GET /assets/main-BzHz7gio.js 200",
+        "GET /assets/main-BjV-82Wg.css 200",
+        "GET /_next-live/feedback/feedback.js 200",
+        "GET /_next-live/feedback/feedback.html 200",
+        "GET /.well-known/vercel/jwe 204",
+        "POST /login/validate 200",
+        "GET /assets/jm-profile-globe-CwFftMgV.webp 200",
+        "GET /assets/jm-profile-dual-left-CuEVzqWh.webp 200",
+        "GET /assets/jm-profile-waves-BuZ4DJg_.webp 200",
+        "GET /assets/jm-profile-dual-right-coy9HDKs.webp 200",
+        "GET /api/models 200",
+        "HEAD /profil 204",
+        "GET /favicon.svg 200"
+      ]
+    },
+    "storageKeys": {
+      "localStorage": [
+        "mj-lang",
+        "mj-may-help-open",
+        "tour-01a-banner-expanded"
+      ],
+      "sessionStorage": [
+        "__vtkb-hide-key",
+        "mj-demo-mode-open",
+        "vc-dt-src",
+        "vc-mfe-session-cleared"
+      ]
+    },
+    "observation": "Firefox-Zusatzlauf beobachtete 3 Foreign-Request-Events der Origin https://vercel.live (Vercel-Preview-Toolbar/Infrastruktur); keine HR-Daten, keine externe AI; Chromium-Kampagne hatte 0 Foreign-Requests. Keine Produktdefekt-Behauptung."
+  },
+  "limits": [
+    "Keine Request-Bodies/Cookies/Tokens gespeichert.",
+    "Chromium-TC 10/10 PASS; Firefox-Zusatzlauf nur Identität/HR-Smoke/Speicherbeobachtung, keine vollständige TC-Matrix.",
+    "Firefox-Preview-Toolbar-Requests als Umgebungsbeobachtung, nicht als Produkt-Backend klassifiziert."
+  ]
+}

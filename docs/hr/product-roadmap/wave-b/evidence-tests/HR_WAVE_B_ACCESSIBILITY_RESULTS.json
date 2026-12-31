@@ -1,0 +1,1758 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OD-HR-WAVE-B-EVIDENCE-TEST-01",
+  "generatedAt": "2026-12-31T12:55:00Z",
+  "status": "PARTIAL",
+  "testedProduct": {
+    "product": "Mays Jobsearch",
+    "previewVersion": "2.18.0",
+    "previewBranch": "feature/jm-hr-ux-search-navigation-01",
+    "previewCommitShort": "a88c2f7",
+    "previewCommitFullExpected": "a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef",
+    "footerObserved": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+    "footerVerified": true,
+    "previewUrl": "https://mays-jobsearch-imxq558ti-maymilly.vercel.app/"
+  },
+  "environment": {
+    "browser": "Chromium 153.0.8010.12 / Playwright 1.63.0 (headless)",
+    "supplementFirefox": "Firefox 155.0 / Playwright headed",
+    "screenreader": "Orca 46.1 + Firefox 155.0 (headed, AT-SPI2 2.52.0, speech-dispatcher)",
+    "os": "Linux 7.0.0-44-generic Ubuntu 24.04 x86_64"
+  },
+  "totalExpected": 16,
+  "counts": {
+    "total": 16,
+    "PASS": 0,
+    "FAIL": 0,
+    "PARTIAL": 16,
+    "NOT_RUN": 0,
+    "BLOCKED": 0
+  },
+  "keyboardVisualResultCounts": {
+    "PASS": 14,
+    "PARTIAL": 2,
+    "FAIL": 0
+  },
+  "screenreaderEnvironment": {
+    "environment": {
+      "screenreader": "Orca 46.1",
+      "browser": "Firefox 155.0 (Playwright Firefox, headed; GNOME_ACCESSIBILITY=1)",
+      "os": "Linux 7.0.0-44-generic Ubuntu 24.04 x86_64",
+      "atspi": "AT-SPI2 2.52.0",
+      "speech": "speech-dispatcher",
+      "captureMethod": "orca --debug-file; SPEECH OUTPUT / SPEECH DISPATCHER lines; keine menschliche Audio-Rückhörung, keine synthetischen Ansagen",
+      "profile": "isoliertes Orca-Pref-Verzeichnis /tmp/opencode/waveb-tests/orca-prefs"
+    },
+    "status": "SMOKE_OBSERVED_FULL_16_CASE_MANUAL_PLAN_NOT_COMPLETED",
+    "observedSpeechOutputs": [
+      "Seite hat 21 Orientierungspunkte, 15 Überschriften, 22 nicht besuchte Verweise.",
+      "Lokale HR-Inhalte durchsuchen entry HR durchsuchen …",
+      "1 Treffer · 1 Bereich",
+      "Onboarding neuer Mitarbeitender 3 Beispielschritte Ausstehend push button.",
+      "HR-Bereichsfilter ein- oder ausblenden eingeklappt push button.",
+      "ausgeklappt",
+      "BLOCK toggle button nicht gedrückt.",
+      "gedrückt",
+      "Keine Treffer im lokalen HR-Workspace."
+    ],
+    "mappedObservations": {
+      "WB-A11Y-07": [
+        "1 Treffer · 1 Bereich",
+        "Onboarding neuer Mitarbeitender 3 Beispielschritte Ausstehend push button.",
+        "Keine Treffer im lokalen HR-Workspace."
+      ],
+      "WB-A11Y-08": [
+        "BLOCK toggle button nicht gedrückt.",
+        "gedrückt",
+        "Keine Treffer im lokalen HR-Workspace."
+      ],
+      "WB-A11Y-09": [
+        "Seite hat 21 Orientierungspunkte, 15 Überschriften, 22 nicht besuchte Verweise."
+      ],
+      "WB-A11Y-03": [
+        "HR-Bereichsfilter ein- oder ausblenden eingeklappt push button.",
+        "ausgeklappt"
+      ]
+    },
+    "limitations": [
+      "Keine vollständige 16-Fall-Screenreader-Matrix; keine menschliche Audio-Rückhörung; keine WCAG-Konformitätsbehauptung."
+    ]
+  },
+  "results": [
+    {
+      "testId": "WB-A11Y-01",
+      "executedAt": "2026-12-31T12:43:11.191Z",
+      "durationMs": 5978,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "HR geladen",
+        "7 Modul-Navigationsbuttons nacheinander per focus()+Enter aktiviert",
+        "Sichtbarkeit/inert des Zielmoduls geprüft",
+        "sichtbare tabbable Kontrollen gezählt"
+      ],
+      "expected": "Alle HR-Module per Tastatur erreichbar; sichtbarer Fokus; keine Falle in verdeckten Bereichen.",
+      "observed": {
+        "footer": {
+          "footer": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7",
+          "verified": true,
+          "expected": "Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7"
+        },
+        "observed": [
+          {
+            "id": "overview",
+            "focusedBefore": {
+              "tag": "BUTTON",
+              "id": null,
+              "attrs": {
+                "type": "button",
+                "class": "ui-dashboard-navigation__button",
+                "aria-current": "page"
+              },
+              "focusVisible": false,
+              "outlineStyle": "none",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(7, 89, 133)",
+              "boxShadow": "none",
+              "text": "HR-Übersicht✓"
+            },
+            "active": {
+              "moduleVisible": true,
+              "placeholderVisible": false,
+              "activeNav": "HR-Übersicht✓"
+            }
+          },
+          {
+            "id": "recruiting",
+            "focusedBefore": {
+              "tag": "BUTTON",
+              "id": null,
+              "attrs": {
+                "type": "button",
+                "class": "ui-dashboard-navigation__button"
+              },
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+              "boxShadow": "none",
+              "text": "Recruiting"
+            },
+            "active": {
+              "moduleVisible": true,
+              "placeholderVisible": false,
+              "activeNav": "Recruiting✓"
+            }
+          },
+          {
+            "id": "processManagement",
+            "focusedBefore": {
+              "tag": "BUTTON",
+              "id": null,
+              "attrs": {
+                "type": "button",
+                "class": "ui-dashboard-navigation__button"
+              },
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+              "boxShadow": "none",
+              "text": "Prozessmanagement"
+            },
+            "active": {
+              "moduleVisible": true,
+              "placeholderVisible": false,
+              "activeNav": "Prozessmanagement✓"
+            }
+          },
+          {
+            "id": "hrIntelligence",
+            "focusedBefore": {
+              "tag": "BUTTON",
+              "id": null,
+              "attrs": {
+                "type": "button",
+                "class": "ui-dashboard-navigation__button"
+              },
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+              "boxShadow": "none",
+              "text": "HR-Intelligenz"
+            },
+            "active": {
+              "moduleVisible": true,
+              "placeholderVisible": false,
+              "activeNav": "HR-Intelligenz✓"
+            }
+          },
+          {
+            "id": "communication",
+            "focusedBefore": {
+              "tag": "BUTTON",
+              "id": null,
+              "attrs": {
+                "type": "button",
+                "class": "ui-dashboard-navigation__button"
+              },
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+              "boxShadow": "none",
+              "text": "Kommunikation"
+            },
+            "active": {
+              "moduleVisible": true,
+              "placeholderVisible": false,
+              "activeNav": "Kommunikation✓"
+            }
+          },
+          {
+            "id": "dataExchange",
+            "focusedBefore": {
+              "tag": "BUTTON",
+              "id": null,
+              "attrs": {
+                "type": "button",
+                "class": "ui-dashboard-navigation__button"
+              },
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+              "boxShadow": "none",
+              "text": "Datenaustausch"
+            },
+            "active": {
+              "moduleVisible": true,
+              "placeholderVisible": false,
+              "activeNav": "Datenaustausch✓"
+            }
+          },
+          {
+            "id": "settings",
+            "focusedBefore": {
+              "tag": "BUTTON",
+              "id": null,
+              "attrs": {
+                "type": "button",
+                "class": "ui-dashboard-navigation__button"
+              },
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+              "boxShadow": "none",
+              "text": "Einstellungen"
+            },
+            "active": {
+              "moduleVisible": false,
+              "placeholderVisible": true,
+              "activeNav": "Einstellungen✓"
+            }
+          }
+        ],
+        "tabbables": 46
+      },
+      "evidence": "footer=Version 2.18.0 · preview · feature/jm-hr-ux-search-navigation-01 · a88c2f7; 7 module activated via Enter",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "overview: keyboard Enter -> visible=true; focusedBefore=BUTTON:HR-Übersicht✓"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting: keyboard Enter -> visible=true; focusedBefore=BUTTON:Recruiting"
+        },
+        {
+          "pass": true,
+          "detail": "processManagement: keyboard Enter -> visible=true; focusedBefore=BUTTON:Prozessmanagement"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence: keyboard Enter -> visible=true; focusedBefore=BUTTON:HR-Intelligenz"
+        },
+        {
+          "pass": true,
+          "detail": "communication: keyboard Enter -> visible=true; focusedBefore=BUTTON:Kommunikation"
+        },
+        {
+          "pass": true,
+          "detail": "dataExchange: keyboard Enter -> visible=true; focusedBefore=BUTTON:Datenaustausch"
+        },
+        {
+          "pass": true,
+          "detail": "settings: keyboard Enter -> visible=true; focusedBefore=BUTTON:Einstellungen"
+        },
+        {
+          "pass": true,
+          "detail": "visible tabbable controls=46"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt (manueller Orca-/NVDA-Lauf nicht verfügbar/ausgeführt)."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-02",
+      "executedAt": "2026-12-31T12:43:14.205Z",
+      "durationMs": 3013,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "Suchfeld fokussiert",
+        "8× Tab",
+        "4× Shift+Tab",
+        "Fokusindikator/Focus-visible je Schritt erfasst"
+      ],
+      "expected": "Logische Tab-/Shift+Tab-Reihenfolge; sichtbarer Fokus; keine Falle.",
+      "observed": {
+        "forward": [
+          {
+            "step": "Tab1",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "hr-search__chip hr-search__filter-toggle",
+              "aria-expanded": "false",
+              "aria-controls": "hr-search-area-filters",
+              "aria-label": "HR-Bereichsfilter ein- oder ausblenden",
+              "data-hr-search-filter-toggle": "true"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(15, 118, 110)",
+            "boxShadow": "none",
+            "text": "Bereiche: Alle Bereiche▾"
+          },
+          {
+            "step": "Tab2",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "hr-search__chip",
+              "aria-pressed": "true",
+              "data-hr-search-safety-filter": "all"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(15, 118, 110)",
+            "boxShadow": "none",
+            "text": "Alle Safety"
+          },
+          {
+            "step": "Tab3",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "hr-search__chip",
+              "aria-pressed": "false",
+              "data-hr-search-safety-filter": "BLOCK"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(15, 118, 110)",
+            "boxShadow": "none",
+            "text": "BLOCK"
+          },
+          {
+            "step": "Tab4",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "hr-search__chip",
+              "aria-pressed": "false",
+              "data-hr-search-safety-filter": "REVIEW"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(15, 118, 110)",
+            "boxShadow": "none",
+            "text": "REVIEW"
+          },
+          {
+            "step": "Tab5",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "hr-search__chip",
+              "aria-pressed": "false",
+              "data-hr-search-safety-filter": "ALLOW"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(15, 118, 110)",
+            "boxShadow": "none",
+            "text": "ALLOW"
+          },
+          {
+            "step": "Tab6",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "ui-dashboard-navigation__button",
+              "aria-current": "page"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+            "boxShadow": "none",
+            "text": "HR-Übersicht✓"
+          },
+          {
+            "step": "Tab7",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "ui-dashboard-navigation__button"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+            "boxShadow": "none",
+            "text": "Recruiting"
+          },
+          {
+            "step": "Tab8",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "ui-dashboard-navigation__button"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+            "boxShadow": "none",
+            "text": "Prozessmanagement"
+          }
+        ],
+        "reverse": [
+          {
+            "step": "Shift+Tab1",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "ui-dashboard-navigation__button"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+            "boxShadow": "none",
+            "text": "Recruiting"
+          },
+          {
+            "step": "Shift+Tab2",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "ui-dashboard-navigation__button",
+              "aria-current": "page"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "color(srgb 0.0705882 0.381373 0.373529)",
+            "boxShadow": "none",
+            "text": "HR-Übersicht✓"
+          },
+          {
+            "step": "Shift+Tab3",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "hr-search__chip",
+              "aria-pressed": "false",
+              "data-hr-search-safety-filter": "ALLOW"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(15, 118, 110)",
+            "boxShadow": "none",
+            "text": "ALLOW"
+          },
+          {
+            "step": "Shift+Tab4",
+            "tag": "BUTTON",
+            "id": null,
+            "attrs": {
+              "type": "button",
+              "class": "hr-search__chip",
+              "aria-pressed": "false",
+              "data-hr-search-safety-filter": "REVIEW"
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(15, 118, 110)",
+            "boxShadow": "none",
+            "text": "REVIEW"
+          }
+        ],
+        "moved": true,
+        "allIndicator": true
+      },
+      "evidence": "uniqueFocus=8; indicator=12/12",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "Tab sequence moved through 8 distinct controls in 8 steps"
+        },
+        {
+          "pass": true,
+          "detail": "focus indicator/focus-visible present on 12/12 steps"
+        },
+        {
+          "pass": true,
+          "detail": "Shift+Tab retraced the preceding forward sequence: Recruiting <- HR-Übersicht✓ <- ALLOW <- REVIEW"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-03",
+      "executedAt": "2026-12-31T12:43:17.039Z",
+      "durationMs": 2834,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "Filter-Toggle per Enter",
+        "Safety-Filter BLOCK per Space",
+        "Recruiting-Nav per Enter",
+        "Zustände/aria-pressed geprüft"
+      ],
+      "expected": "Buttons mit Enter/Space aktivierbar; sichtbarer Zustand; keine reine Mausabhängigkeit.",
+      "observed": {
+        "filtersVisible": true,
+        "blockPressed": "true",
+        "recruitingVisible": true
+      },
+      "evidence": "filterToggleEnter=true; blockSpacePressed=true; navEnter=true",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "Enter on filter toggle -> area filters visible=true"
+        },
+        {
+          "pass": true,
+          "detail": "Space on BLOCK safety filter -> aria-pressed=true"
+        },
+        {
+          "pass": true,
+          "detail": "Enter on module nav Recruiting -> visible=true"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-04",
+      "executedAt": "2026-12-31T12:43:19.677Z",
+      "durationMs": 2637,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "Kommunikationsmodul geöffnet",
+        "Vorlage lokal bearbeitet",
+        "Reset-Dialog per Enter geöffnet",
+        "Initialfokus + 4× Tab + Escape + Fokusrückgabe geprüft"
+      ],
+      "expected": "Dialog semantisch beschriftet, Fokus im Dialog, Tab bleibt im modal, Escape schließt, Fokus zurück zum Auslöser.",
+      "observed": {
+        "dialogInfo": {
+          "role": "alertdialog",
+          "ariaModal": "true",
+          "labelledBy": "hr-communication-reset-title",
+          "activeInDialog": true,
+          "activeTag": "BUTTON",
+          "activeText": "Diese Vorlage zurücksetzen",
+          "dialogContainsFocusable": 2
+        },
+        "trap": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "after": {
+          "tag": "BUTTON",
+          "id": null,
+          "attrs": {
+            "type": "button",
+            "data-hr-communication-reset": "true"
+          },
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(15, 118, 110)",
+          "boxShadow": "none",
+          "text": "Vorlage zurücksetzen"
+        },
+        "returnedToTrigger": true
+      },
+      "evidence": "{\"activeInDialog\":true,\"trap\":true,\"returnedToTrigger\":true}",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "dialog role=alertdialog aria-modal=true"
+        },
+        {
+          "pass": true,
+          "detail": "initial focus in dialog=true (BUTTON: Diese Vorlage zurücksetzen)"
+        },
+        {
+          "pass": true,
+          "detail": "Tab stays inside dialog on 4/4 steps"
+        },
+        {
+          "pass": true,
+          "detail": "Escape closed dialog and returned focus to reset trigger=true"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-05",
+      "executedAt": "2026-12-31T12:43:26.112Z",
+      "durationMs": 6435,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "Synthetische HR-Daten erzeugt",
+        "Suche TypeScript",
+        "Ergebnis jobDescription:field:requiredQualifications per Enter aktiviert",
+        "Fokus/Ziel/Selektion geprüft"
+      ],
+      "expected": "Editierbarer Treffer führt zu sichtbarem Zielfeld mit Fokus und nachvollziehbarer Auswahl.",
+      "observed": {
+        "searchSummary": "4 Treffer · 3 Bereiche",
+        "active": {
+          "tag": "TEXTAREA",
+          "id": "hr-search-job-field-requiredQualifications",
+          "attrs": {
+            "id": "hr-search-job-field-requiredQualifications",
+            "data-hr-search-hit": "true"
+          },
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(15, 118, 110)",
+          "boxShadow": "none",
+          "text": "TypeScript\nClear communication\nNo disabilities"
+        },
+        "state": {
+          "activeId": "hr-search-job-field-requiredQualifications",
+          "fieldValue": "TypeScript\nClear communication\nNo disabilities",
+          "selectionStart": 0,
+          "selectionEnd": 10,
+          "moduleVisible": true,
+          "hit": "true",
+          "fieldInViewport": true
+        }
+      },
+      "evidence": "target=hr-search-job-field-requiredQualifications; active=hr-search-job-field-requiredQualifications; moduleVisible=true; selection=0-10",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "editable search result present for TypeScript"
+        },
+        {
+          "pass": true,
+          "detail": "recruiting module visible=true"
+        },
+        {
+          "pass": true,
+          "detail": "activeElement after Enter=hr-search-job-field-requiredQualifications"
+        },
+        {
+          "pass": true,
+          "detail": "field value contains TypeScript and selection=0-10"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-06",
+      "executedAt": "2026-12-31T12:43:33.417Z",
+      "durationMs": 7304,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PARTIAL",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "focusFinding": {
+        "findingId": "WB-EV-FOCUS-01",
+        "objective": {
+          "targetExists": true,
+          "targetVisible": true,
+          "targetHit": "true",
+          "moduleVisible": true,
+          "activeTag": "BUTTON",
+          "activeId": "",
+          "activeIsResult": true,
+          "activeSearchResult": "interview:objective",
+          "activeInsideTarget": false,
+          "targetRectTop": 684.890625
+        },
+        "question": {
+          "resultId": "interview:question:interview-question-technical-requiredQualifications-1",
+          "activeTag": "SUMMARY",
+          "activeId": "hr-search-interview-summary-interview-question-technical-requiredQualifications-1",
+          "activeIsSummary": true,
+          "activeIsResult": false,
+          "activeInsideInterviewQuestion": true
+        },
+        "observedClassification": "USABILITY_IMPROVEMENT_CANDIDATE / OBSERVED_BEHAVIOR_WITHOUT_CONFIRMED_FAILURE",
+        "implementationAuthorized": false
+      },
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "Synthetische HR-Daten erzeugt",
+        "Suche Interviewziel",
+        "Lesetreffer interview:objective per Enter geöffnet",
+        "Fokus/DOM/Sichtbarkeit erfasst",
+        "zusätzlich Interviewfrage-Treffer (falls vorhanden) geprüft"
+      ],
+      "expected": "Schreibgeschützter Zielabschnitt geöffnet und für Tastatur/Screenreader nachvollziehbar orientiert; Fokus nicht in verdecktem Bereich; Muster dokumentiert.",
+      "observed": {
+        "objective": {
+          "targetExists": true,
+          "targetVisible": true,
+          "targetHit": "true",
+          "moduleVisible": true,
+          "activeTag": "BUTTON",
+          "activeId": "",
+          "activeIsResult": true,
+          "activeSearchResult": "interview:objective",
+          "activeInsideTarget": false,
+          "targetRectTop": 684.890625
+        },
+        "question": {
+          "resultId": "interview:question:interview-question-technical-requiredQualifications-1",
+          "activeTag": "SUMMARY",
+          "activeId": "hr-search-interview-summary-interview-question-technical-requiredQualifications-1",
+          "activeIsSummary": true,
+          "activeIsResult": false,
+          "activeInsideInterviewQuestion": true
+        }
+      },
+      "evidence": "objective targetVisible=true; activeIsResult=true; activeId=; question={\"resultId\":\"interview:question:interview-question-technical-requiredQualifications-1\",\"activeTag\":\"SUMMARY\",\"activeId\":\"hr-search-interview-summary-interview-question-technical-requiredQualifications-1\",\"activeIsSummary\":true,\"activeIsResult\":false,\"activeInsideInterviewQuestion\":true}; screenshot=/tmp/opencode/waveb-tests/screenshots/a11y-06-readonly-objective-focus.png",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "objective target opened/visible=true"
+        },
+        {
+          "pass": true,
+          "detail": "hrIntelligence visible=true"
+        },
+        {
+          "pass": true,
+          "detail": "temporary search highlight on objective=true"
+        },
+        {
+          "pass": true,
+          "detail": "focus remains on search result after read-only objective navigation (interview:objective)"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt; daher keine abschließende Screenreader-/WCAG-Bewertung.",
+        "Der Fokus bleibt beim Lesetreffer interview:objective auf dem Suchtreffer; als Kandidat WB-EV-FOCUS-01 dokumentiert, kein automatischer Defektabschluss."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-07",
+      "executedAt": "2026-12-31T12:43:39.233Z",
+      "durationMs": 5815,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "Synthetische HR-Daten erzeugt",
+        "Suche WaveB -> Summary/Gruppen/Ergebnisse erfasst",
+        "Suche xyzzy-waveb-927 -> Nulltreffer erfasst",
+        "DOM-Attribute für Status-/Live-Bereiche erfasst"
+      ],
+      "expected": "Ergebniszahl/Gruppen/Filter/Zustandsänderungen verständlich; Fokus nachvollziehbar; keine irreführende Aktualität.",
+      "observed": {
+        "waveB": {
+          "value": "WaveB",
+          "summary": "2 Treffer · 2 Bereiche",
+          "summaryTag": "SPAN",
+          "summaryLive": null,
+          "summaryRole": null,
+          "results": [
+            {
+              "id": "jobDescription:field:title",
+              "area": "jobDescription",
+              "safety": "NONE",
+              "text": "Stellentitel · WaveB Synthetic HR SpecialistWaveB Synthetic HR Specialist",
+              "marks": [
+                "WaveB",
+                "WaveB"
+              ]
+            },
+            {
+              "id": "interview:objective",
+              "area": "interview",
+              "safety": "NONE",
+              "text": "InterviewzielStrukturierter Interviewleitfaden für WaveB Synthetic HR Specialist: fachliche Kompetenzen, Berufserfahrung und Zusammenarbeit einhei…",
+              "marks": [
+                "WaveB"
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "area": "jobDescription",
+              "count": "1",
+              "open": true
+            },
+            {
+              "area": "interview",
+              "count": "1",
+              "open": true
+            }
+          ],
+          "resultsVisible": true,
+          "emptyVisible": false,
+          "activeElement": {
+            "tag": "INPUT",
+            "id": "hr-search-input",
+            "searchResult": null,
+            "searchInput": true
+          }
+        },
+        "noResult": {
+          "value": "xyzzy-waveb-927",
+          "summary": "0 Treffer · 0 Bereiche",
+          "summaryTag": "SPAN",
+          "summaryLive": null,
+          "summaryRole": null,
+          "results": [],
+          "groups": [],
+          "resultsVisible": true,
+          "emptyVisible": false,
+          "activeElement": {
+            "tag": "INPUT",
+            "id": "hr-search-input",
+            "searchResult": null,
+            "searchInput": true
+          }
+        },
+        "summaryTag": "SPAN",
+        "summaryLive": null,
+        "summaryRole": null
+      },
+      "evidence": "summary=\"2 Treffer · 2 Bereiche\" groups=2 results=2; noResult=\"0 Treffer · 0 Bereiche\"",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "WaveB summary=\"2 Treffer · 2 Bereiche\" results=2"
+        },
+        {
+          "pass": true,
+          "detail": "grouped results=[{\"area\":\"jobDescription\",\"count\":\"1\",\"open\":true},{\"area\":\"interview\",\"count\":\"1\",\"open\":true}]"
+        },
+        {
+          "pass": true,
+          "detail": "no-result summary=\"0 Treffer · 0 Bereiche\" results=0 emptyVisible=false"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt; DOM-Live-Attribute nur dokumentiert, keine Ansage behauptet."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-08",
+      "executedAt": "2026-12-31T12:43:45.536Z",
+      "durationMs": 6303,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "Synthetische Anforderung inkl. sensibler Formulierung erzeugt",
+        "Suche No disabilities",
+        "BLOCK-Filter per Space aktiviert",
+        "Ergebnisse/ARIA-Zustand geprüft"
+      ],
+      "expected": "Safety-/Block-/Review-Zustände sichtbar/verständlich; Filter wirkt; keine rein farbliche Bedeutung; keine Rechtskonformitätsbehauptung.",
+      "observed": {
+        "beforeSummary": "3 Treffer · 2 Bereiche",
+        "filteredSummary": "2 Treffer · 1 Bereich",
+        "safety": {
+          "results": [
+            {
+              "id": "requirements:safety:requiredQualifications-3",
+              "safety": "BLOCK"
+            },
+            {
+              "id": "requirements:requirement:requiredQualifications-3",
+              "safety": "BLOCK"
+            }
+          ],
+          "blockButtonPressed": "true",
+          "warningTextPresent": true
+        }
+      },
+      "evidence": "before=3 Treffer · 2 Bereiche; filtered=2 Treffer · 1 Bereich; blockPressed=true",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "BLOCK result present before filter=2"
+        },
+        {
+          "pass": true,
+          "detail": "after Space BLOCK filter results=2, all BLOCK=true"
+        },
+        {
+          "pass": true,
+          "detail": "aria-pressed=true"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt; Statusansagen nicht verifiziert."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-09",
+      "executedAt": "2026-12-31T12:43:47.750Z",
+      "durationMs": 2213,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "HR-Übersicht geladen",
+        "Landmarks/Überschriften/Suchlabel/DOM-Sprache erfasst"
+      ],
+      "expected": "Überschriftenhierarchie/Landmarks sinnvoll; Lesereihenfolge logisch; keine fehlenden/doppelten Hauptüberschriften.",
+      "observed": {
+        "title": "May's Job Matcher",
+        "lang": "de",
+        "h1": [
+          "Profil",
+          "Personalwesen (HR)"
+        ],
+        "h2": [
+          "Profilnavigation",
+          "Navigieren",
+          "Arbeitsbereich",
+          "Mein Konto",
+          "Datenschutz & Datenspeicherung",
+          "Bereichsnavigation",
+          "Bereichsnavigation",
+          "HR-Übersicht",
+          "Beispielhafte offene Stellen",
+          "Beispielhafte HR-Prozesse",
+          "Ausstehende Aktivitäten",
+          "Stellenbeschreibungs-Editor"
+        ],
+        "h3": [
+          "Deine Einwilligungen",
+          "Kontolöschung",
+          "Speicherkategorien",
+          "Bewerbungsspeicherung",
+          "Externe KI-Verarbeitung",
+          "Erforderliche Kontodaten",
+          "Sitzungsbezogene Browser-Daten",
+          "Geplante dauerhafte RIS-Speicherung",
+          "Widerruf, Export und Löschung",
+          "Datenkontrolle",
+          "HR-Übersicht",
+          "People Partner",
+          "Recruiting-Leitung",
+          "Learning Partner"
+        ],
+        "mainCount": 3,
+        "navCount": 9,
+        "navLabels": [
+          "Hauptnavigation",
+          "Navigieren",
+          "Einwilligungsbereiche",
+          "Bereichsnavigation",
+          "Direktzugriff auf HR-Module",
+          "HR-Toolverknüpfungen",
+          "New-Work-Befunde nach Status filtern",
+          "Produktseiten",
+          "Rechtliche Links"
+        ],
+        "searchLabel": "Lokale HR-Inhalte durchsuchen",
+        "skipLink": true
+      },
+      "evidence": "h1=2; h2=12; main=3; nav=9; searchLabel=\"Lokale HR-Inhalte durchsuchen\"",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "h1 count=2: Profil / Personalwesen (HR)"
+        },
+        {
+          "pass": true,
+          "detail": "main=3, nav=9"
+        },
+        {
+          "pass": true,
+          "detail": "h2=12, h3=14"
+        },
+        {
+          "pass": true,
+          "detail": "html lang=de"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt; tatsächliche Lesereihenfolge nicht per Screenreader verifiziert."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-10",
+      "executedAt": "2026-12-31T12:43:50.260Z",
+      "durationMs": 2511,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "Recruiting-Editor geöffnet",
+        "sichtbare Formularfelder/Labels/Fieldsets erfasst"
+      ],
+      "expected": "Jedes Feld hat verständliche Beschriftung; Gruppen/Fehler werden vermittelt; keine rein farbliche Information.",
+      "observed": {
+        "controls": [
+          {
+            "tag": "INPUT",
+            "id": "hr-search-job-field-title",
+            "type": null,
+            "label": "Stellentitel",
+            "labelled": true
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "hr-search-job-field-originalDescription",
+            "type": null,
+            "label": "Originalbeschreibung",
+            "labelled": true
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "hr-search-job-field-responsibilities",
+            "type": null,
+            "label": "Aufgaben und Verantwortlichkeiten",
+            "labelled": true
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "hr-search-job-field-requiredQualifications",
+            "type": null,
+            "label": "Erforderliche Qualifikationen",
+            "labelled": true
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "hr-search-job-field-optionalQualifications",
+            "type": null,
+            "label": "Optionale Qualifikationen",
+            "labelled": true
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "hr-search-job-field-employmentConditions",
+            "type": null,
+            "label": "Beschäftigungsbedingungen",
+            "labelled": true
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "hr-search-job-field-benefits",
+            "type": null,
+            "label": "Vorteile",
+            "labelled": true
+          }
+        ],
+        "fieldsets": [
+          {
+            "legend": "Arbeitsbereich",
+            "controls": 2
+          },
+          {
+            "legend": "HR-Workspace-Layout",
+            "controls": 2
+          },
+          {
+            "legend": "Schritt 1",
+            "controls": 7
+          },
+          {
+            "legend": "Schritt 2",
+            "controls": 7
+          },
+          {
+            "legend": "Schritt 3",
+            "controls": 7
+          },
+          {
+            "legend": "Schritt 4",
+            "controls": 7
+          },
+          {
+            "legend": "Schritt 1",
+            "controls": 10
+          },
+          {
+            "legend": "Schritt 2",
+            "controls": 10
+          },
+          {
+            "legend": "Schritt 3",
+            "controls": 10
+          },
+          {
+            "legend": "Schritt 4",
+            "controls": 10
+          },
+          {
+            "legend": "Interviewanfrage prüfen",
+            "controls": 7
+          },
+          {
+            "legend": "Verfügbarkeiten koordinieren",
+            "controls": 7
+          },
+          {
+            "legend": "Interviewrunde bestätigen",
+            "controls": 7
+          },
+          {
+            "legend": "Interviewbestätigung senden",
+            "controls": 7
+          }
+        ]
+      },
+      "evidence": "visibleControls=7; unlabeled=0; fieldsets=14",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "visible form controls=7"
+        },
+        {
+          "pass": true,
+          "detail": "unlabeled controls=0: []"
+        },
+        {
+          "pass": true,
+          "detail": "fieldsets=[{\"legend\":\"Arbeitsbereich\",\"controls\":2},{\"legend\":\"HR-Workspace-Layout\",\"controls\":2},{\"legend\":\"Schritt 1\",\"controls\":7},{\"legend\":\"Schritt 2\",\"controls\":7},{\"legend\":\"Schritt 3\",\"controls\":7},{\"legend\":\"Schritt 4\",\"controls\":7},{\"legend\":\"Schritt 1\",\"controls\":10},{\"legend\":\"Schritt 2\",\"controls\":10},{\"legend\":\"Schritt 3\",\"controls\":10},{\"legend\":\"Schritt 4\",\"controls\":10},{\"legend\":\"Interviewanfrage prüfen\",\"controls\":7},{\"legend\":\"Verfügbarkeiten koordinieren\",\"controls\":7},{\"legend\":\"Interviewrunde bestätigen\",\"controls\":7},{\"legend\":\"Interviewbestätigung senden\",\"controls\":7}]"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-11",
+      "executedAt": "2026-12-31T12:43:57.427Z",
+      "durationMs": 7166,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "Synthetische Daten + Analyse erzeugt",
+        "Quellfeld bearbeitet -> Freshness geprüft",
+        "Kommunikationsvorlage Platzhalter geleert -> Validierung/Copy deaktiviert geprüft"
+      ],
+      "expected": "Fehler-/Statusmeldungen verständlich zugeordnet; Stale-Zustand nicht irreführend; Korrektur/Fokus nachvollziehbar.",
+      "observed": {
+        "stale": {
+          "freshness": "stale",
+          "freshnessText": "Der Entwurf wurde geändert. Führe die Analyse erneut aus, um die Ergebnisse zu aktualisieren.Die angezeigten Anforderungsbefunde stammen aus einem älteren Quellentwurf. Sie können erst nach der Aktualisierung übernommen oder als geprüft markiert werden.Aktuelle Quelle neu analysieren",
+          "live": [
+            {
+              "tag": "P",
+              "role": null,
+              "live": "polite",
+              "text": "✓Aktueller Bereich: Einstellungen"
+            },
+            {
+              "tag": "P",
+              "role": "status",
+              "live": null,
+              "text": "Identität für eine dauerhafte Einwilligung nicht verifiziert. Es kann keine Einwilligung zugeordnet werden."
+            },
+            {
+              "tag": "P",
+              "role": "status",
+              "live": "polite",
+              "text": ""
+            },
+            {
+              "tag": "P",
+              "role": null,
+              "live": "polite",
+              "text": "✓Aktueller Bereich: Recruiting"
+            },
+            {
+              "tag": "DIV",
+              "role": "status",
+              "live": null,
+              "text": "Der Entwurf wurde geändert. Führe die Analyse erneut aus, um die Ergebnisse zu aktualisieren.Die angezeigten Anforderung"
+            },
+            {
+              "tag": "SECTION",
+              "role": null,
+              "live": "polite",
+              "text": "VorlagenprüfungAlle verwendeten Platzhalter haben Werte. Der Entwurf kann lokal kopiert werden."
+            }
+          ]
+        },
+        "communication": {
+          "placeholderName": "candidateName",
+          "validation": "false",
+          "validationText": "VorlagenprüfungBitte einen Wert für „Name der Bewerberin/des Bewerbers“ eintragen.Die ungelöste Vorlagenvariable „candidateName“ ist noch in der Vorschau enthalten.",
+          "errors": "Bitte einen Wert für „Name der Bewerberin/des Bewerbers“ eintragen.Die ungelöste Vorlagenvariable „candidateName“ ist noch in der Vorschau enthalten.",
+          "errorRole": "alert",
+          "copyDisabled": true,
+          "live": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "✓Aktueller Bereich: Einstellungen"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Identität für eine dauerhafte Einwilligung nicht verifiziert. Es kann keine Einwilligung zugeordnet "
+            },
+            {
+              "role": "status",
+              "live": "polite",
+              "text": ""
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "✓Aktueller Bereich: Kommunikation"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Der Entwurf wurde geändert. Führe die Analyse erneut aus, um die Ergebnisse zu aktualisieren.Die ang"
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "VorlagenprüfungBitte einen Wert für „Name der Bewerberin/des Bewerbers“ eintragen.Die ungelöste Vorl"
+            },
+            {
+              "role": "alert",
+              "live": null,
+              "text": "Bitte einen Wert für „Name der Bewerberin/des Bewerbers“ eintragen.Die ungelöste Vorlagenvariable „c"
+            }
+          ]
+        }
+      },
+      "evidence": "freshness=stale; communicationReady=false; copyDisabled=true; errorRole=alert",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "requirements freshness after source edit=stale (Der Entwurf wurde geändert. Führe die Analyse erneut aus, um die Ergebnisse zu aktualisieren.Die angezeigten Anforderungsbefunde stammen aus einem älteren Quellentwurf. Sie können erst nach der Aktualisierung übernommen oder als geprüft markiert werden.Aktuelle Quelle neu analysieren)"
+        },
+        {
+          "pass": true,
+          "detail": "communication ready=false; copyDisabled=true; errorText=\"Bitte einen Wert für „Name der Bewerberin/des Bewerbers“ eintragen.Die ungelöste\""
+        },
+        {
+          "pass": true,
+          "detail": "validation message visible=true; role=alert"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt; Live-Ansagen nicht verifiziert."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-12",
+      "executedAt": "2026-12-31T12:44:00.273Z",
+      "durationMs": 2846,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "HR in Zielsprache geladen",
+        "Labels/Placeholder/Modulnavigation per Tastatur geprüft",
+        "falschsprachige Strings/lange Labels geprüft"
+      ],
+      "expected": "Beschriftungen/Ansagen konsistent und verständlich; lange Labels nicht abgeschnitten; keine Sprachwechsel-Artefakte.",
+      "observed": {
+        "heading": "Personalwesen (HR)",
+        "placeholder": "HR durchsuchen …",
+        "wrongLang": false,
+        "longLabels": []
+      },
+      "evidence": "heading=\"Personalwesen (HR)\"; placeholder=\"HR durchsuchen …\"; wrongLang=false; clippedLabels=0",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "HR heading=\"Personalwesen (HR)\" expected=\"Personalwesen (HR)\""
+        },
+        {
+          "pass": true,
+          "detail": "search placeholder=\"HR durchsuchen …\""
+        },
+        {
+          "pass": true,
+          "detail": "nav recruiting label=\"Recruiting\" visible=true moduleVisible=true"
+        },
+        {
+          "pass": true,
+          "detail": "nav hrIntelligence label=\"HR-Intelligenz\" visible=true moduleVisible=true"
+        },
+        {
+          "pass": true,
+          "detail": "nav communication label=\"Kommunikation\" visible=true moduleVisible=true"
+        },
+        {
+          "pass": true,
+          "detail": "wrong-language strings present=false"
+        },
+        {
+          "pass": true,
+          "detail": "clipped nav/quick labels=[]"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-13",
+      "executedAt": "2026-12-31T12:44:03.413Z",
+      "durationMs": 3140,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; EN",
+      "stepsExecuted": [
+        "HR in Zielsprache geladen",
+        "Labels/Placeholder/Modulnavigation per Tastatur geprüft",
+        "falschsprachige Strings/lange Labels geprüft"
+      ],
+      "expected": "Beschriftungen/Ansagen konsistent und verständlich; lange Labels nicht abgeschnitten; keine Sprachwechsel-Artefakte.",
+      "observed": {
+        "heading": "Human Resources (HR)",
+        "placeholder": "Search HR …",
+        "wrongLang": false,
+        "longLabels": []
+      },
+      "evidence": "heading=\"Human Resources (HR)\"; placeholder=\"Search HR …\"; wrongLang=false; clippedLabels=0",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "HR heading=\"Human Resources (HR)\" expected=\"Human Resources (HR)\""
+        },
+        {
+          "pass": true,
+          "detail": "search placeholder=\"Search HR …\""
+        },
+        {
+          "pass": true,
+          "detail": "nav recruiting label=\"Recruiting\" visible=true moduleVisible=true"
+        },
+        {
+          "pass": true,
+          "detail": "nav hrIntelligence label=\"HR Intelligence\" visible=true moduleVisible=true"
+        },
+        {
+          "pass": true,
+          "detail": "nav communication label=\"Communication\" visible=true moduleVisible=true"
+        },
+        {
+          "pass": true,
+          "detail": "wrong-language strings present=false"
+        },
+        {
+          "pass": true,
+          "detail": "clipped nav/quick labels=[]"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-14",
+      "executedAt": "2026-12-31T12:44:08.292Z",
+      "durationMs": 4879,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 320x900 DE + 390x900 EN",
+      "stepsExecuted": [
+        "Mobile Breiten 320/390 in DE/EN geladen",
+        "Mobile Section-Auswahl bedient",
+        "Overflow/44-px-Ziele erfasst"
+      ],
+      "expected": "Mobile Navigation/Auswahl zugänglich und bedienbar; 44-px-Ziele; kein Overflow/keine Überdeckung; Fokus nachvollziehbar.",
+      "observed": [
+        {
+          "width": 320,
+          "lang": "de",
+          "selectVisible": true,
+          "recruitingVisible": true,
+          "layout": {
+            "overflow": false,
+            "small": []
+          },
+          "navLabels": {
+            "overview": "HR-Übersicht",
+            "recruiting": "Recruiting",
+            "processManagement": "Prozessmanagement",
+            "hrIntelligence": "HR-Intelligenz",
+            "communication": "Kommunikation",
+            "dataExchange": "Datenaustausch",
+            "settings": "Einstellungen"
+          }
+        },
+        {
+          "width": 390,
+          "lang": "en",
+          "selectVisible": true,
+          "recruitingVisible": true,
+          "layout": {
+            "overflow": false,
+            "small": []
+          },
+          "navLabels": {
+            "overview": "HR Overview",
+            "recruiting": "Recruiting",
+            "processManagement": "Process Management",
+            "hrIntelligence": "HR Intelligence",
+            "communication": "Communication",
+            "dataExchange": "Data Exchange",
+            "settings": "Settings"
+          }
+        }
+      ],
+      "evidence": "checks=8; failed=0",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "320px/de: mobile section select visible=true"
+        },
+        {
+          "pass": true,
+          "detail": "320px/de: mobile section select -> recruiting visible=true"
+        },
+        {
+          "pass": true,
+          "detail": "320px/de: horizontalOverflow=false"
+        },
+        {
+          "pass": true,
+          "detail": "320px/de: controls below 44px=0 []"
+        },
+        {
+          "pass": true,
+          "detail": "390px/en: mobile section select visible=true"
+        },
+        {
+          "pass": true,
+          "detail": "390px/en: mobile section select -> recruiting visible=true"
+        },
+        {
+          "pass": true,
+          "detail": "390px/en: horizontalOverflow=false"
+        },
+        {
+          "pass": true,
+          "detail": "390px/en: controls below 44px=0 []"
+        }
+      ],
+      "limitations": [
+        "Screenreader-Schritt nicht durchgeführt; mobile Sichtprüfung über Playwright-Viewport, kein physisches Gerät."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-15",
+      "executedAt": "2026-12-31T12:44:12.848Z",
+      "durationMs": 4556,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PARTIAL",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; effektive CSS-Viewports 720x900 / 360x900 (Proxy für 200 %/400 % Reflow)",
+      "stepsExecuted": [
+        "Effektive 200%-/400%-Reflow-Breiten geladen",
+        "Overflow/Sichtbarkeit/Fokus geprüft"
+      ],
+      "expected": "Inhalte/Aktionen bleiben bei Zoom/Reflow ohne Verlust erreichbar; kein unnötiger horizontaler Overflow; Fokus sichtbar.",
+      "observed": [
+        {
+          "method": "effective CSS viewport reflow proxy (not browser chrome zoom)",
+          "width": 720,
+          "height": 900,
+          "layout": {
+            "innerWidth": 720,
+            "scrollWidth": 720,
+            "overflow": false,
+            "headingVisible": true,
+            "searchInputVisible": true,
+            "navSelectVisible": true
+          },
+          "focus": {
+            "tag": "INPUT",
+            "id": "hr-search-input",
+            "attrs": {
+              "id": "hr-search-input",
+              "class": "hr-search__input",
+              "placeholder": "HR durchsuchen …",
+              "autocomplete": "off",
+              "spellcheck": "false",
+              "aria-controls": "hr-search-results",
+              "aria-expanded": "false",
+              "data-hr-search-input": "true",
+              "type": "search",
+              "value": ""
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(15, 118, 110)",
+            "boxShadow": "none",
+            "text": ""
+          }
+        },
+        {
+          "method": "effective CSS viewport reflow proxy (not browser chrome zoom)",
+          "width": 360,
+          "height": 900,
+          "layout": {
+            "innerWidth": 360,
+            "scrollWidth": 360,
+            "overflow": false,
+            "headingVisible": true,
+            "searchInputVisible": true,
+            "navSelectVisible": true
+          },
+          "focus": {
+            "tag": "INPUT",
+            "id": "hr-search-input",
+            "attrs": {
+              "id": "hr-search-input",
+              "class": "hr-search__input",
+              "placeholder": "HR durchsuchen …",
+              "autocomplete": "off",
+              "spellcheck": "false",
+              "aria-controls": "hr-search-results",
+              "aria-expanded": "false",
+              "data-hr-search-input": "true",
+              "type": "search",
+              "value": ""
+            },
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(15, 118, 110)",
+            "boxShadow": "none",
+            "text": ""
+          }
+        }
+      ],
+      "evidence": "[{\"width\":720,\"overflow\":false,\"heading\":true,\"search\":true},{\"width\":360,\"overflow\":false,\"heading\":true,\"search\":true}]",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "effective CSS width 720px: overflow=false, heading=true, search=true, navSelect=true"
+        },
+        {
+          "pass": true,
+          "detail": "effective width 720px: focus on search=INPUT:hr-search-input"
+        },
+        {
+          "pass": true,
+          "detail": "effective CSS width 360px: overflow=false, heading=true, search=true, navSelect=true"
+        },
+        {
+          "pass": true,
+          "detail": "effective width 360px: focus on search=INPUT:hr-search-input"
+        }
+      ],
+      "limitations": [
+        "Kein echter Browser-Chrome-Zoom (Ctrl+plus) in headless Playwright; effektive CSS-Viewport-Reduktion als Reflow-Proxy dokumentiert.",
+        "Screenreader-Schritt nicht durchgeführt."
+      ]
+    },
+    {
+      "testId": "WB-A11Y-16",
+      "executedAt": "2026-12-31T12:44:15.233Z",
+      "durationMs": 2385,
+      "status": "PARTIAL",
+      "overallStatus": "PARTIAL",
+      "keyboardResult": "PASS",
+      "screenreaderResult": "BLOCKED_ENVIRONMENT",
+      "environment": "Chromium headless / Playwright; 1440x1000; DE",
+      "stepsExecuted": [
+        "Kontrastwerte aus computed styles gemessen",
+        "Fokusindikator am Suchfeld erfasst",
+        "Badge-/Statusproben erfasst"
+      ],
+      "expected": "Fokusindikator klar sichtbar; Zustände nicht nur farblich; Kontrastwerte gemessen (nicht geschätzt); keine WCAG-Behauptung.",
+      "observed": {
+        "pairs": [
+          {
+            "label": "HR heading",
+            "fg": "rgb(27, 35, 51)",
+            "bg": "rgb(255, 255, 255)",
+            "ratio": 15.73
+          },
+          {
+            "label": "search input text",
+            "fg": "rgb(27, 35, 51)",
+            "bg": "rgb(255, 253, 249)",
+            "ratio": 15.49
+          },
+          {
+            "label": "search label",
+            "fg": "rgb(27, 35, 51)",
+            "bg": "rgb(255, 255, 255)",
+            "ratio": 15.73
+          },
+          {
+            "label": "active nav button",
+            "fg": "rgb(7, 89, 133)",
+            "bg": "rgb(255, 255, 255)",
+            "ratio": 7.56
+          },
+          {
+            "label": "safety filter button",
+            "fg": "rgb(27, 35, 51)",
+            "bg": "rgb(255, 255, 255)",
+            "ratio": 15.73
+          }
+        ],
+        "focus": {
+          "outlineWidth": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(15, 118, 110)",
+          "boxShadow": "none"
+        },
+        "badges": [
+          {
+            "text": "Aktiver Arbeitsbereich",
+            "aria": null
+          },
+          {
+            "text": "Lokale Alpha · synthetische Daten",
+            "aria": null
+          },
+          {
+            "text": "Offen",
+            "aria": null
+          },
+          {
+            "text": "In Prüfung",
+            "aria": null
+          },
+          {
+            "text": "Entwurf",
+            "aria": null
+          }
+        ],
+        "safetyFilterHasAriaPressed": true
+      },
+      "evidence": "pairs=HR heading:15.73; search input text:15.49; search label:15.73; active nav button:7.56; safety filter button:15.73; focus={\"outlineWidth\":\"3px\",\"outlineStyle\":\"solid\",\"outlineColor\":\"rgb(15, 118, 110)\",\"boxShadow\":\"none\"}",
+      "checks": [
+        {
+          "pass": true,
+          "detail": "measured text/background pairs=5: HR heading=15.73, search input text=15.49, search label=15.73, active nav button=7.56, safety filter button=15.73"
+        },
+        {
+          "pass": true,
+          "detail": "focus style on search input={\"outlineWidth\":\"3px\",\"outlineStyle\":\"solid\",\"outlineColor\":\"rgb(15, 118, 110)\",\"boxShadow\":\"none\"}"
+        },
+        {
+          "pass": true,
+          "detail": "badge/status samples=[{\"text\":\"Aktiver Arbeitsbereich\",\"aria\":null},{\"text\":\"Lokale Alpha · synthetische Daten\",\"aria\":null},{\"text\":\"Offen\",\"aria\":null},{\"text\":\"In Prüfung\",\"aria\":null},{\"text\":\"Entwurf\",\"aria\":null}]; safety filter aria-pressed=true"
+        }
+      ],
+      "limitations": [
+        "Keine vollständige WCAG-Konformitätsprüfung; Werte nur Stichprobe der gemessenen Elemente.",
+        "Screenreader-Schritt nicht durchgeführt."
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "evidenceId": "WB-IMG-001",
+      "file": "screenshots/a11y-06-readonly-objective-focus.png",
+      "testId": "WB-A11Y-06",
+      "product": "Mays Jobsearch",
+      "productSHA": "a88c2f7",
+      "browser": "Chromium 153.0.8010.12 / Playwright 1.63.0",
+      "viewport": "1440x1000",
+      "language": "de",
+      "timestamp": "2026-12-31T13:43:00+01:00",
+      "expected": "Schreibgeschützter Interviewziel-Treffer geöffnet; Fokusverhalten dokumentiert",
+      "observed": "Interviewziel sichtbar und temporär markiert; Tastaturfokus blieb auf dem Suchtreffer-Button; Frage-Summary-Fokus separat positiv beobachtet",
+      "findingReference": "WB-EV-FOCUS-01",
+      "sha256": "5e3275fdd2001c22c1a794700d235370388f027426f84220b51dfc74f1716369"
+    }
+  ],
+  "limits": [
+    "Alle 16 Fälle: Tastatur-/Fokus-/Visuell-Prüfungen ausgeführt; vollständige manuelle Screenreader-Schritte je Fall nicht abgeschlossen -> PARTIAL.",
+    "Keine WCAG-Konformitätsbehauptung; keine simulierten Ansagen."
+  ]
+}

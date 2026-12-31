@@ -78,4 +78,6 @@ INTEGRATION: 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe
 
 - [`../browser-evidence/HR_WAVE_B_BROWSER_RECONCILIATION_REPORT.md`](../browser-evidence/HR_WAVE_B_BROWSER_RECONCILIATION_REPORT.md) — unabhängige Browser-Evidenz-Reconciliation (2026-12-31)
 
+- [`../evidence-tests/HR_WAVE_B_TEST_EXECUTION_SUMMARY.md`](../evidence-tests/HR_WAVE_B_TEST_EXECUTION_SUMMARY.md) — kontrollierte Testausführung (TA 16 PARTIAL / TB 12 PASS / TC 10 PASS; 2026-12-31)
+
 **Next Action:** `OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE`. **Keine automatische Implementierung; STOP nach lokalem signiertem Docs-only-Checkpoint; kein Push.**

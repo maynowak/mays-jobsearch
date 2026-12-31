@@ -18,6 +18,8 @@
 
 > **Unabhängige Browser-Evidenz (2026-12-31, nachgelagert):** Der Browserbericht [`browser-evidence/HR_WAVE_B_BROWSER_SOURCE_REGISTER.md`](browser-evidence/HR_WAVE_B_BROWSER_SOURCE_REGISTER.md) (10 S.; Preview `a88c2f7`) wurde als nachgelagerte Stichprobe eingeordnet: 12 Browser-Tests (5 `PASS_STICHPROBE`, 5 `PARTIAL`, 2 `NOT_RUN`), 4 Befunde, 16 konservative Zuordnungszeilen. **Diese Akzeptanzvorschlagsmatrix und ihre zwölf Kriterien bleiben unverändert**; `OFFICIAL_AC_STATUS: 12 / 0 PASS / 0 FAIL / 12 NOT_STARTED`. Details: [`browser-evidence/HR_WAVE_B_ACCEPTANCE_EVIDENCE_MAPPING.md`](browser-evidence/HR_WAVE_B_ACCEPTANCE_EVIDENCE_MAPPING.md) · [`browser-evidence/HR_WAVE_B_BROWSER_RECONCILIATION_REPORT.md`](browser-evidence/HR_WAVE_B_BROWSER_RECONCILIATION_REPORT.md).
 
+> **Ausgeführte Testkampagne (2026-12-31, nachgelagert):** Autorisierte Tests gegen die Preview `a88c2f7` ergaben TA **16 PARTIAL** (Tastatur/Fokus/Visuell ausgeführt; vollständige Screenreader-Matrix offen), TB **12/12 PASS** und TC **10/10 PASS** (Chromium; Firefox-Supplement). Die zwölf Kriterien und `OFFICIAL_WAVE_B_AC: 12 / 0 PASS / 0 FAIL / 12 NOT_STARTED` bleiben unverändert; keine formale Abnahme. Details: [`evidence-tests/HR_WAVE_B_TEST_EXECUTION_REPORT.md`](evidence-tests/HR_WAVE_B_TEST_EXECUTION_REPORT.md) · [`evidence-tests/HR_WAVE_B_ACCEPTANCE_EVIDENCE_UPDATE.md`](evidence-tests/HR_WAVE_B_ACCEPTANCE_EVIDENCE_UPDATE.md).
+
 ## 1. Vorgeschlagene Akzeptanzkriterien
 
 | acceptanceId | requirement | currentEvidence | missingEvidence | verificationMethod | priority | ownerDecisionRequired | implementationAuthorized |

@@ -103,3 +103,5 @@ Die unabhängige Desktop-Browser-Stichprobe vom 31.12.2026 wurde vollständig al
 | Tests/Builds | keine Browser-/Produkt-/Screenreader-/Build-Ausführung; bestehende Validatoren read-only PASS |
 
 **Next Action:** `OWNER_REVIEW_OF_WAVE_B_BROWSER_EVIDENCE_AND_TEST_AUTHORIZATION`. Keine Implementierung, kein Push/Merge/Release/Deployment; **STOP** nach lokalem signiertem Docs-only-Checkpoint.
+
+> **Ausgeführte Testkampagne (2026-12-31, nachgelagert):** Die autorisierte Testausführung liegt unter [`../evidence-tests/`](../evidence-tests/); Kurzstatus: TA 16 PARTIAL (Tastatur/Fokus/Visuell ausgeführt; vollständige Screenreader-Matrix offen), TB 12/12 PASS, TC 10/10 PASS; F05 weiter `LOW/OPEN`; `WB-EV-FOCUS-01` reproduziert und `PROPOSED_PENDING_REVIEW`; Back-to-Top/Demo-Reset `OBSERVED_NOT_REPRODUCED`; `WB-EV-CONSOLE-01` in sauberem Profil `NOT_REPRODUCED`. Formale WB-AC 12 / 0 PASS / 0 FAIL / 12 NOT_STARTED; keine automatische Abnahme. Siehe [`../evidence-tests/HR_WAVE_B_TEST_EXECUTION_REPORT.md`](../evidence-tests/HR_WAVE_B_TEST_EXECUTION_REPORT.md).

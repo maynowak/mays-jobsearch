@@ -19,6 +19,8 @@
 
 > **Unabhängige Browser-Evidenz (2026-12-31, nachgelagert):** Der Browserbericht liefert nur eine begrenzte Desktop-Stichprobe (12 Tests: 5/5/2; 4 Befunde; 16 Zuordnungszeilen) und ändert `evidence_complete: false` nicht: manueller Screenreader, systematische Viewports, Zoom/Kontrast und instrumentierte Netzwerk-/Storage-Prüfung bleiben `NOT_RUN`. `WAVE_B_IMPLEMENTATION_AUTHORIZATION: NOT_GRANTED` / `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED` unverändert; offizielle WB-AC `12 / 0 PASS / 0 FAIL / 12 NOT_STARTED`. Details: [`../browser-evidence/HR_WAVE_B_EVIDENCE_GAP_REGISTER.md`](../browser-evidence/HR_WAVE_B_EVIDENCE_GAP_REGISTER.md) · [`../browser-evidence/HR_WAVE_B_BROWSER_RECONCILIATION_REPORT.md`](../browser-evidence/HR_WAVE_B_BROWSER_RECONCILIATION_REPORT.md).
 
+> **Ausgeführte Testkampagne (2026-12-31, nachgelagert):** [`../evidence-tests/HR_WAVE_B_TEST_EXECUTION_REPORT.md`](../evidence-tests/HR_WAVE_B_TEST_EXECUTION_REPORT.md) · [`../evidence-tests/HR_WAVE_B_OWNER_TEST_REVIEW.md`](../evidence-tests/HR_WAVE_B_OWNER_TEST_REVIEW.md). TB 12/12 PASS, TC 10/10 PASS, TA 16 PARTIAL; `evidence_complete: false` bleibt wegen nicht vollständiger 16-Fall-Screenreader-Matrix/Browser-Zoom/Contrast; `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`; formale Acceptance `NOT_STARTED`; keine Produktänderung.
+
 ## 1. Readiness-Bewertung
 
 ```yaml
