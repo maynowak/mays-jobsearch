@@ -3,12 +3,13 @@
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
-| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` |
+| Phase | `GOVERNANCE_RECONCILIATION` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` |
 | Datum | 2026-12-31 |
 | Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
 | Maschinenlesbar | [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json) |
-| Entscheidungsstatus | **3 `APPROVED`** (`OD-HR-01`, `OD-HR-05`, `OD-HR-12`); **9 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`) |
+| Entscheidungsstatus (12 Produktentscheidungen) | **3 `APPROVED`** (`OD-HR-01`, `OD-HR-05`, `OD-HR-12`); **9 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`) |
+| Separate Wave-A-Abnahme | **`OD-HR-WAVE-A-ACCEPTANCE-01` — `ACCEPT_WAVE_A` / `APPROVED` (2026-12-31)**; nicht Teil der 12 Produktentscheidungen; `WAVE_A: OWNER_ACCEPTED` |
 
 > **Verbindlichkeit:** Dieses Dokument dokumentiert Fragen, Optionen, Empfehlungen und die drei ausdrücklich erteilten Owner-Freigaben. Alle anderen Entscheidungen sind weiterhin offen; keine Zustimmung wird impliziert.
 
@@ -49,7 +50,38 @@ OD-HR-12:
   additional_ai_billing: false
 ```
 
-**Ausdrücklich weiter offen (`PENDING_OWNER`):** `OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`. Es gibt keine weiteren Genehmigungen.
+**Ausdrücklich weiter offen (`PENDING_OWNER`):** `OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`. Es gibt keine weiteren Genehmigungen der 12 Produktentscheidungen.
+
+## 1.2 Separate Wave-A-Abnahmeentscheidung (Governance Reconciliation)
+
+| Feld | Wert |
+| --- | --- |
+| `decisionId` | `OD-HR-WAVE-A-ACCEPTANCE-01` |
+| `decisionType` | `WAVE_ACCEPTANCE` |
+| `decision` | `ACCEPT_WAVE_A` |
+| `status` | `APPROVED` |
+| `decisionDate` | `2026-12-31` |
+| `scope.productTarget` | `A_LOCAL_HR_ASSISTANT` |
+| `scope.dataModel` | `IN_MEMORY_ONLY` |
+| `scope.aiModel` | `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` |
+| `scope.wave` | `A` |
+| `scope.acceptanceType` | `PRODUCT_SPECIFICATION` |
+| `evidence.acceptanceCriteriaTotal` | 18 |
+| `evidence.acceptanceCriteriaPassed` | 18 |
+| `evidence.acceptanceCriteriaFailed` | 0 |
+| `evidence.acceptanceCriteriaNotVerified` | 0 |
+| `evidence.blockingFindings` | 0 |
+| `authorization.documentationReconciliation` | `true` |
+| `authorization.productImplementation` | `false` |
+| `authorization.waveBImplementation` | `false` |
+| `authorization.gitPush` | `false` |
+| `authorization.merge` | `false` |
+| `authorization.release` | `false` |
+| `authorization.deployment` | `false` |
+
+**Owner-Evidenz:** Owner-Direktive `OD-HR-WAVE-A-ACCEPTANCE-01 — Wave A Owner Acceptance — Governance Reconciliation`: `OWNER_DECISION: ACCEPT_WAVE_A`, `OWNER_DECISION_STATUS: APPROVED`, `OWNER_DECISION_DATE: 2026-12-31`, `PRODUCT_TARGET: A_LOCAL_HR_ASSISTANT`, `DATA_MODEL: IN_MEMORY_ONLY`, `AI_MODEL: EXISTING_DETERMINISTIC_ANALYSIS_ONLY`, `EXPECTED_WAVE_A_STATUS: OWNER_ACCEPTED`.
+
+**Abgrenzung:** Diese separate Abnahme bestätigt die Wave-A-Produktdefinition (`WAVE_A: OWNER_ACCEPTED`); sie ändert **nicht** die 12 Produktentscheidungen, schließt **keine** Findings/Residuals, autorisiert **keine** Produktimplementierung/Wave B–F und berührt **nicht** R05, Main oder Release. Die Findings bleiben unverändert offen.
 
 ## 2. Bestehende, nicht zu überschreibende Entscheidungen und Gates
 
@@ -66,7 +98,9 @@ Diese Roadmap ersetzt keine bestehenden Governance-Entscheidungen; sie referenzi
 3. **Unabhängig davon, aber vor jedem Release:** `OD-HR-08` (MOCEF/Export), `OD-HR-09` (Version/Release-Fahrzeug), `OD-HR-10` (R05-Reviewperson), `OD-HR-11` (Integration/Main/Production).
 4. **Nur falls B/C gewünscht:** `OD-HR-02`, `OD-HR-03`.
 
-## 4. Entscheidungsprotokoll (leer, nicht ausgefüllt)
+## 4. Entscheidungsprotokoll der 12 Produktentscheidungen
+
+> Separate Wave-A-Abnahme `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) ist in Abschnitt 1.2 dokumentiert und nicht Teil dieser 12 Produktentscheidungen.
 
 | ID | Owner-Entscheidung | Datum | Begründung / Scope | Status nach Entscheidung |
 | --- | --- | --- | --- | --- |

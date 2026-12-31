@@ -3,11 +3,11 @@
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
-| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` |
+| Phase | `GOVERNANCE_RECONCILIATION` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` |
 | Datum | 2026-12-31 |
 | Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
-| Zielbild A | `APPROVED` — `A_LOCAL_HR_ASSISTANT` (OD-HR-01/05/12); Wave-A-Spezifikation pending Owner-Validierung |
+| Zielbild A | `APPROVED` — `A_LOCAL_HR_ASSISTANT` (OD-HR-01/05/12); Wave A **`OWNER_ACCEPTED`** (`OD-HR-WAVE-A-ACCEPTANCE-01`, 2026-12-31) |
 | Zielbild B | `OPTIONAL_NOT_AUTHORIZED` |
 | Zielbild C | `FUTURE_OPTION_NOT_AUTHORIZED` |
 | Matrixquelle | [`HR_FEATURE_INVENTORY.json`](HR_FEATURE_INVENTORY.json) — unveränderte Feature-Klassifikation |
@@ -16,9 +16,9 @@
 
 ## 1. Executive Summary
 
-Der HR-Arbeitsbereich ist ein breiter, lokal geprüfter Funktionsstand (24 inventarisierte Einträge; 14 implementiert und getestet, 2 teilweise, 1 lokal-demo-only, 1 Platzhalter, 3 dokumentiert-only, 3 nicht implementiert). **Zielbild A ist durch OD-HR-01/05/12 bestätigt**; die verbindliche Wave-A-Spezifikation liegt in [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md) und wartet auf Owner-Review. Die verbleibenden Hauptlücken für **Zielbild A** sind:
+Der HR-Arbeitsbereich ist ein breiter, lokal geprüfter Funktionsstand (24 inventarisierte Einträge; 14 implementiert und getestet, 2 teilweise, 1 lokal-demo-only, 1 Platzhalter, 3 dokumentiert-only, 3 nicht implementiert). **Zielbild A ist durch OD-HR-01/05/12 bestätigt**; die verbindliche Wave-A-Spezifikation liegt in [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md) und ist durch `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) **OWNER_ACCEPTED**. Die verbleibenden Hauptlücken für **Zielbild A** sind:
 
-1. fachliche Owner-Validierung der Wave-A-Deliverables; `OD-HR-04` (Settings-Platzhalter) und weitere Entscheidungen bleiben offen,
+1. `OD-HR-04` (Settings-Platzhalter) und weitere offene Produktentscheidungen; Findings/Residuals bleiben unverändert offen,
 2. bewusst fehlende Persistenz/Exportfunktion sowie fehlende HR-interne Einstellungen (Platzhalter) im bestätigten Scope,
 3. offene Qualitäts-/Evidenzpunkte (F05 LOW, Back-to-Top/Demo-Reset nicht reproduziert, manueller Screenreader-Test ausstehend),
 4. fehlende Freigabe-/Release-Gates (R05, unabhängiges Review, Wave B–F nicht autorisiert, main/Production), die nicht durch Feature-Tests ersetzt werden dürfen.
@@ -60,7 +60,7 @@ Die vollständige Feldmatrix mit `Feature-ID`, `HR-Modul`, `Ist-Funktion`, `Prod
 
 ### 3.1 Produktlücken (kein Fehler, sondern fehlende Produktentscheidung oder bewusster Scope)
 
-1. **Target A ist bestätigt, Wave-A-Deliverables sind noch nicht fachlich validiert.** Zielbild A (`A_LOCAL_HR_ASSISTANT`), In-Memory (`IN_MEMORY_ONLY_FOR_TARGET_A`) und deterministische Analyse (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) sind durch `OD-HR-01/05/12` **APPROVED**; die Spezifikation wartet auf Owner-Review.
+1. **Target A ist bestätigt; Wave A ist angenommen.** Zielbild A (`A_LOCAL_HR_ASSISTANT`), In-Memory (`IN_MEMORY_ONLY_FOR_TARGET_A`) und deterministische Analyse (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) sind durch `OD-HR-01/05/12` **APPROVED**; Wave A ist durch `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) **OWNER_ACCEPTED**; Findings/Residuals bleiben offen.
 2. **HR-Settings-Platzhalter.** Der Bereich Einstellungen ist absichtlich leer; ob er in Target A bleibt oder später gefüllt wird, ist offen (`OD-HR-04`).
 3. **Bewusst keine Persistenz.** Target A verliert Entwürfe bei Reload/Unmount; das ist durch `OD-HR-05` bestätigte Designentscheidung, kein Defekt, muss aber klar kommuniziert werden.
 4. **Datenexport nicht aktiv.** Data Workspace ist nur Vorschau; Export/Import/Apply/Redaktion/Konfliktlösung fehlen (`OD-HR-08` offen).
@@ -88,7 +88,7 @@ Die vollständige Feldmatrix mit `Feature-ID`, `HR-Modul`, `Ist-Funktion`, `Prod
 
 | ID | Entscheidung | Status | Empfehlung |
 | --- | --- | --- | --- |
-| `OD-HR-01` | Target A Local HR Assistant bestätigen | `APPROVED` (2026-12-31) | `A_LOCAL_HR_ASSISTANT`; Wave A als Spezifikation erstellt, Owner-Validierung ausstehend |
+| `OD-HR-01` | Target A Local HR Assistant bestätigen | `APPROVED` (2026-12-31) | `A_LOCAL_HR_ASSISTANT`; Wave A durch separate `OD-HR-WAVE-A-ACCEPTANCE-01` `OWNER_ACCEPTED` (2026-12-31) |
 | `OD-HR-02` | Target B Team Workspace weiterverfolgen | `PENDING_OWNER` | Vorläufig zurückstellen; optional dokumentieren |
 | `OD-HR-03` | Target C Recruiting/ATS | `PENDING_OWNER` | Als nicht autorisierte Langfristoption bestätigen |
 | `OD-HR-04` | HR-Settings-Platzhalter | `PENDING_OWNER` | Platzhalter belassen und Text klären |
@@ -107,7 +107,7 @@ Vollständige Optionen/Empfehlungen/Blockierwirkungen: [`HR_OWNER_DECISIONS.json
 
 | Reihenfolge | Vorhaben | Zugehörige Gaps/Entscheidungen | Prio | Aufwand | Wave |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Zielbild A/In-Memory/deterministische Analyse bestätigt; Wave-A-Spezifikation erstellt; Owner-Validierung der Deliverables ausstehend (OD-HR-04 offen) | OD-HR-01/05/12 APPROVED; OD-HR-04 PENDING_OWNER | P0 | S | A |
+| 1 | Zielbild A/In-Memory/deterministische Analyse bestätigt; Wave-A-Spezifikation erstellt und durch Owner angenommen (`WAVE_A: OWNER_ACCEPTED`); Findings/Residuals und OD-HR-04 weiter offen | OD-HR-01/05/12 APPROVED; OD-HR-WAVE-A-ACCEPTANCE-01 APPROVED; OD-HR-04 PENDING_OWNER | P0 | S | A |
 | 2 | F05 und Back-to-Top/Demo-Reset gezielt prüfen; manuelle A11y-Prüfung ergänzen | UX-HR-01/02/03 | P1/P2 | S | B |
 | 3 | Einstellungen-Text/Demo-Reset-Abgrenzung klären; keine unnötige Feature-Erweiterung | OD-HR-04/07 | P2 | S | B |
 | 4 | R05-/Review-/Integrations-/Versionsgate vorbereiten und separat entscheiden | OD-HR-09/10/11 | P0 | S | C |

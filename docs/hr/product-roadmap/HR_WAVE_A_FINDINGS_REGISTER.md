@@ -9,9 +9,9 @@
 | Acceptance-Matrix | [`HR_WAVE_A_ACCEPTANCE_MATRIX.json`](HR_WAVE_A_ACCEPTANCE_MATRIX.json) |
 | Acceptance Report | [`HR_WAVE_A_ACCEPTANCE_REPORT.md`](HR_WAVE_A_ACCEPTANCE_REPORT.md) |
 | Blockierende Findings | **0** |
-| Owner-Acceptance | **`PENDING_OWNER`** |
+| Owner-Acceptance | **`OWNER_ACCEPTED`** — `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31); Findings bleiben unverändert |
 
-> **Bewertung:** Das Register enthält ausschließlich dokumentierte Beobachtungen, bereits bestehende Residuals und Grenzen; es werden **keine neuen Sicherheits-/Produktbefunde** behauptet und keine UX-/Produktkorrektur implementiert. Keines der Findings ändert die Bewertung der 18 Akzeptanzkriterien: **18 PASS / 0 FAIL / 0 NOT_VERIFIED**.
+> **Bewertung:** Das Register enthält ausschließlich dokumentierte Beobachtungen, bereits bestehende Residuals und Grenzen; es werden **keine neuen Sicherheits-/Produktbefunde** behauptet und keine UX-/Produktkorrektur implementiert. Keines der Findings ändert die Bewertung der 18 Akzeptanzkriterien: **18 PASS / 0 FAIL / 0 NOT_VERIFIED**. Die Wave-A-Abnahme schließt **kein** Finding automatisch; F05, Back-to-Top/Demo-Reset und manueller Screenreader bleiben unverändert offen.
 
 ## Findings
 
@@ -39,7 +39,8 @@ OPEN_RESIDUALS:
 - BACK_TO_TOP_DEMO_RESET OBSERVED_NOT_REPRODUCED (OD-HR-07, Wave B)
 - MANUAL_SCREENREADER NOT_RUN (Wave B)
 OPEN_OWNER_DECISIONS: 9 PENDING_OWNER (OD-HR-02/03/04/06/07/08/09/10/11)
-OWNER_ACCEPTANCE: PENDING_OWNER
+OWNER_ACCEPTANCE: OWNER_ACCEPTED (OD-HR-WAVE-A-ACCEPTANCE-01, ACCEPT_WAVE_A, APPROVED, 2026-12-31)
+FINDINGS_STATUS_UNCHANGED: true
 ```
 
 **Keine Produkt-/UX-Korrektur, keine Testausführung, kein Push, Merge, Release oder Deployment durch dieses Register.**

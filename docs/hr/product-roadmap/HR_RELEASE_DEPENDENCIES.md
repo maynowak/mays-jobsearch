@@ -2,9 +2,9 @@
 
 | Feld | Wert |
 | --- | --- |
-| Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
-| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` |
+| Task ID | `M-HR-PRODUCT-ROADMAP-01` (Reconciliation: `OD-HR-WAVE-A-ACCEPTANCE-01`) |
+| Phase | `GOVERNANCE_RECONCILIATION` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` |
 | Datum | 2026-12-31 |
 | Aktueller Dokumentations-Worktree | `docs/m-hr-product-roadmap-01` (lokal, kein Push) |
 | Verifizierte Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
@@ -53,7 +53,7 @@
 ```text
 [Discovery M-HR-PRODUCT-ROADMAP-01]  (dieses Paket, nur Doku)
           │
-          ├─→ G1 Target A Owner-Entscheidung (OD-HR-01/05/12)                  [APPROVED; Wave-A-Deliverables pending Owner-Validierung]
+          ├─→ G1 Target A Owner-Entscheidung (OD-HR-01/05/12)                  [APPROVED; WAVE_A OWNER_ACCEPTED via OD-HR-WAVE-A-ACCEPTANCE-01]
           ├─→ G2 Wave B Qualitätsprüfung (F05, Back-to-Top/Demo-Reset, A11y)   [NOT_AUTHORIZED]
           │
           └─→ G3 R05 (unabhängige Reviewerperson; 42 Fälle; Ziel 368672c9)     [WAITING_FOR_OWNER]
@@ -71,7 +71,7 @@ Kein Gate wird durch dieses Dokument als bestanden erklärt. Feature-Tests und P
 | Gate | Erforderliche Evidenz / Entscheidung | Status | Verantwortlich |
 | --- | --- | --- | --- |
 | G0 Discovery/Planung | Roadmap-Paket konsistent, Quelle/Evidenz verlinkt, keine Produktänderung | lokal validiert (siehe Executive Summary) | Commander |
-| G1 Produktziel A | OD-HR-01/05/12 **APPROVED** (`A_LOCAL_HR_ASSISTANT`, `IN_MEMORY_ONLY_FOR_TARGET_A`, `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); Wave-A-Spezifikation erstellt, Owner-Validierung der Deliverables ausstehend; OD-HR-04/06/07 weiter offen | `APPROVED / WAVE_A_PENDING_OWNER_VALIDATION` | Owner |
+| G1 Produktziel A | OD-HR-01/05/12 **APPROVED** (`A_LOCAL_HR_ASSISTANT`, `IN_MEMORY_ONLY_FOR_TARGET_A`, `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); Wave A durch separate `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) **OWNER_ACCEPTED** (18/18 PASS); Findings/Residuals und OD-HR-04/06/07 weiter offen | `APPROVED / WAVE_A OWNER_ACCEPTED` | Owner |
 | G2 Qualitätsgate | Wave B: F05, Back-to-Top/Demo-Reset, manuelle A11y/Keyboard, Evidenz konsolidiert; Korrekturen nur separat | `PLANNED_NOT_AUTHORIZED` | Owner/QA |
 | G3 R05 | Unabhängige Reviewperson benannt; 42 Fälle tatsächlich geprüft; Findings/Report; Owner-Akzeptanz; Ziel unverändert | `WAITING_FOR_OWNER` (0/42, UNASSIGNED) | Owner/Reviewer |
 | G4 Unabhängige Reviews | PR-/Integrationsreview, offene Findings geklärt; Abgrenzung HR-Suche/UX zu R05-Ziel geklärt | offen | Owner/Review |
@@ -106,11 +106,12 @@ Sofort stoppen und eskalieren bei: unerwarteten Produktcodeänderungen; unautori
 ## 8. Aktueller Statusblock
 
 ```text
-TASK_ID: M-HR-PRODUCT-ROADMAP-01
-EXECUTION_MODE: CONTROLLED_DOCUMENTATION_ONLY
-PHASE: OWNER_DECISIONS_AND_WAVE_A
+TASK_ID: M-HR-PRODUCT-ROADMAP-01 (Reconciliation: OD-HR-WAVE-A-ACCEPTANCE-01)
+EXECUTION_MODE: CONTROLLED_DOCUMENTATION_RECONCILIATION
+PHASE: GOVERNANCE_RECONCILIATION
 OWNER_DECISIONS_APPROVED: OD-HR-01, OD-HR-05, OD-HR-12
-WAVE_A: PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION
+OWNER_DECISION: OD-HR-WAVE-A-ACCEPTANCE-01 — ACCEPT_WAVE_A — APPROVED (2026-12-31)
+WAVE_A: OWNER_ACCEPTED
 BASELINE_FEATURE_HEAD: a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef
 MAIN_STATUS: UNCHANGED (5ad627eaaf4287553759372afe8165bd567e2f36, 2.17.5)
 INTEGRATION_STATUS: UNCHANGED (9a72dab7cf1d6d97aa27ae81b2999e137009cbbe, 2.18.0)
@@ -121,5 +122,5 @@ MAIN_MERGE: NOT_AUTHORIZED
 PRODUCTION_DEPLOYMENT: NOT_AUTHORIZED
 TAG: NOT_AUTHORIZED
 PUSH_STATUS: NOT_AUTHORIZED
-NEXT_ACTION: OWNER_REVIEW_OF_HR_PRODUCT_ROADMAP
+NEXT_ACTION: OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION
 ```

@@ -2,10 +2,10 @@
 
 | Feld | Wert |
 | --- | --- |
-| Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
+| Task ID | `M-HR-PRODUCT-ROADMAP-01` (Reconciliation: `OD-HR-WAVE-A-ACCEPTANCE-01`) |
+| Phase | `GOVERNANCE_RECONCILIATION` |
 | Mission | `HR_PRODUCT_STRATEGY_AND_ROADMAP` |
-| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` (vorherige Discovery-Baseline bleibt Evidenz) |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` (vorherige Discovery-/Acceptance-Baseline bleibt Evidenz) |
 | Commander / tatsächliches Modell | `opencode-go/deepseek-v4.1-flash` (DeepSeek V4.1 Flash) |
 | Tatsächliche Ausführungsform | Sequenzielle Dokumentation/Validierung durch den Commander; **keine** Subagenten/Managed Task-/Mission-Loops gestartet; `ALLOW_EXTRA_BILLING=false`, keine Zusatzkosten |
 | Datum | 2026-12-31 |
@@ -16,7 +16,8 @@
 | Analyse-/AI-Modell Target A | `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` (`OD-HR-12`; `external_ai_calls: false`, `additional_ai_billing: false`) |
 | Produktziel B | `OPTIONAL` / `NOT_AUTHORIZED` |
 | Produktziel C | `FUTURE_OPTION` / `NOT_AUTHORIZED` |
-| Wave A | `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION` — [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md) |
+| Owner-Acceptance | **`OWNER_ACCEPTED`** — separates `OD-HR-WAVE-A-ACCEPTANCE-01`, `ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31 |
+| Wave A | **`OWNER_ACCEPTED`** — [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md); 18/18 PASS, 0 FAIL, 0 NOT_VERIFIED, 0 blocking findings |
 | Wave B–F | `PLANNED_NOT_AUTHORIZED` |
 | Produktcodeänderungen | Keine |
 | RIS-/AWS-/Terraform-Änderungen | Keine |
@@ -25,9 +26,9 @@
 
 ## 1. Kurzfazit
 
-Der HR-Arbeitsbereich ist ein umfangreicher, lokal geprüfter **Local HR Assistant**-Prototyp, aber **kein Production-Produkt**: `main`/Production (2.17.5) enthält keinen HR-Arbeitsbereich; der Entwicklungsstand liegt auf Feature-/Integrationsbranches mit Preview-Version `2.18.0`, ohne R05-Abnahme, ohne Merge und ohne Production-Deployment. Der Owner hat **Zielbild A (`A_LOCAL_HR_ASSISTANT`), In-Memory-only (`IN_MEMORY_ONLY_FOR_TARGET_A`) und die bestehende deterministische Analyse ohne externe AI (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) ausdrücklich genehmigt** (OD-HR-01/05/12, 2026-12-31). Die verbindliche Wave-A-Produktspezifikation ist erstellt und wartet auf Owner-Validierung. Zielbild B (Team Workspace) und C (Recruiting/ATS) bleiben vollständig unautorisierte Planungs- bzw. Langfristoptionen.
+Der HR-Arbeitsbereich ist ein umfangreicher, lokal geprüfter **Local HR Assistant**-Prototyp, aber **kein Production-Produkt**: `main`/Production (2.17.5) enthält keinen HR-Arbeitsbereich; der Entwicklungsstand liegt auf Feature-/Integrationsbranches mit Preview-Version `2.18.0`, ohne R05-Abnahme, ohne Merge und ohne Production-Deployment. Der Owner hat **Zielbild A (`A_LOCAL_HR_ASSISTANT`), In-Memory-only (`IN_MEMORY_ONLY_FOR_TARGET_A`) und die bestehende deterministische Analyse ohne externe AI (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) ausdrücklich genehmigt** (OD-HR-01/05/12, 2026-12-31). Die verbindliche Wave-A-Produktspezifikation ist erstellt und durch die separate Owner-Entscheidung **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)** angenommen: **`WAVE_A: OWNER_ACCEPTED`**; Findings/Residuals bleiben unverändert offen. Zielbild B (Team Workspace) und C (Recruiting/ATS) bleiben vollständig unautorisierte Planungs- bzw. Langfristoptionen.
 
-**Kernempfehlung:** Wave-A-Deliverables durch den Owner validieren; danach ausschließlich separat autorisierte Wave B (gezielte Qualitäts-/A11y-Prüfung, kein Fix ohne reproduzierten Befund) und Wave C (Release-Vorbereitung ohne R05-Ausführung/vorzeitige Freigabe) erwägen. Keine Implementierung ohne neue Freigabe.
+**Kernempfehlung:** Wave A ist angenommen (`OWNER_ACCEPTED`); keine Implementierung ohne neue Freigabe. Danach ausschließlich separat autorisierte Wave B (gezielte Qualitäts-/A11y-Prüfung, kein Fix ohne reproduzierten Befund) und Wave C (Release-Vorbereitung ohne R05-Ausführung/vorzeitige Freigabe) erwägen; als nächstes `OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION`.
 
 ## 2. Inventar und Ist-Klassifikation
 
@@ -63,7 +64,7 @@ Bestehende Preview-Evidenz: Layout L01–L18 **18/18 je Preview**, Suche UX01–
 
 | Wave | Ziel | Status | Aufwand |
 | --- | --- | --- | --- |
-| A | Product Definition (Target A, Scope, Akzeptanzkriterien, Entscheidungen) | `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION` | S |
+| A | Product Definition (Target A, Scope, Akzeptanzkriterien, Entscheidungen) | **`OWNER_ACCEPTED`** (18/18 PASS) | S |
 | B | Product Quality (gezielte UX-/A11y-Prüfung, Evidenzkonsolidierung) | `PLANNED_NOT_AUTHORIZED` | S |
 | C | Release Readiness (Abhängigkeiten, Version/Checkliste; keine R05-Ausführung) | `PLANNED_NOT_AUTHORIZED` | S |
 | D | Optional Team Workspace (nur Planungsvariante) | `PLANNED_NOT_AUTHORIZED` | XL |
@@ -72,7 +73,7 @@ Bestehende Preview-Evidenz: Layout L01–L18 **18/18 je Preview**, Suche UX01–
 
 Vollständige Wave-Steckbriefe mit allen Pflichtfeldern: [`HR_ROADMAP_WAVES_A_F.md`](HR_ROADMAP_WAVES_A_F.md) · [`HR_ROADMAP.json`](HR_ROADMAP.json).
 
-**Owner-Entscheidungen:** **3 `APPROVED`** (`OD-HR-01` `A_LOCAL_HR_ASSISTANT`, `OD-HR-05` `IN_MEMORY_ONLY_FOR_TARGET_A`, `OD-HR-12` `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); **9 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`). Keine weiteren Genehmigungen. Details: [`HR_OWNER_DECISION_MATRIX.md`](HR_OWNER_DECISION_MATRIX.md) · [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json).
+**Owner-Entscheidungen:** **3 `APPROVED`** (`OD-HR-01` `A_LOCAL_HR_ASSISTANT`, `OD-HR-05` `IN_MEMORY_ONLY_FOR_TARGET_A`, `OD-HR-12` `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); **9 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`). Zusätzlich separate Wave-A-Abnahme **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)**; sie ist nicht Teil der 12 Produktentscheidungen und ändert deren Zählung nicht. Details: [`HR_OWNER_DECISION_MATRIX.md`](HR_OWNER_DECISION_MATRIX.md) · [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json).
 
 ## 7. Validierung (lokal, ohne Produkt-/Browser-Volltests)
 
@@ -80,8 +81,8 @@ Vollständige Wave-Steckbriefe mit allen Pflichtfeldern: [`HR_ROADMAP_WAVES_A_F.
 | --- | --- |
 | Dokumentationskonsistenz / JSON-Syntax | **PASS** — 3/3 JSON valide; 24 Features/Statuszählung unverändert; 3 Entscheidungen `APPROVED` (`OD-HR-01/05/12`), 9 `PENDING_OWNER`; alle referenzierten `OD-HR-*`-IDs aufgelöst; 0 fehlende Pflichtfelder; relative Markdown-Links gültig; Wave-A-Spezifikation mit `WA-AC-01..18` vorhanden |
 | Feature-Status-Abgleich / unveränderte Klassifikation | **PASS** — `HR_FEATURE_INVENTORY.json` und `.md` gegenüber `593cf63d…` unverändert (24 Einträge: 14/2/1/1/3/3/0); bestehende Evidenz referenziert, nicht neu ausgeführt |
-| Roadmap-Abhängigkeiten | **PASS** — Wave A `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION`; A → B → C; D/E/F optional/separat und unverändert `PLANNED_NOT_AUTHORIZED`; R05 separat |
-| Owner-Entscheidungen / Historie | **PASS** — 3/3 Genehmigungen mit Owner-Evidenz dokumentiert; 9 verbleibende Entscheidungen weiter `PENDING_OWNER`; keine stillschweigende Ausweitung |
+| Roadmap-Abhängigkeiten | **PASS** — Wave A **`OWNER_ACCEPTED`** (separate `OD-HR-WAVE-A-ACCEPTANCE-01`); A → B → C; D/E/F optional/separat und unverändert `PLANNED_NOT_AUTHORIZED`; R05 separat |
+| Owner-Entscheidungen / Historie | **PASS** — 3/3 Produktentscheidungen `APPROVED`, 9 `PENDING_OWNER` unverändert; separate Wave-A-Abnahme `ACCEPT_WAVE_A` `APPROVED` dokumentiert; Findings/Residuals unverändert |
 | Keine Produktcode-/RIS-/Release-Änderungen | **PASS** — Änderungen ausschließlich `docs/hr/product-roadmap/**` plus generierter `docs/release-management/REPORT_INDEX.json` (LinkCheck-Zählerstände); kein Produktcode, keine RIS/AWS/Terraform-Datei |
 | `npm run release:check` | **PASS** — Version 2.18.0/Konsistenz, Footer, Changelog 48 Einträge |
 | `npm run release:references` | **PASS** — keine neuen Link-/Referenzregressionen; `new: 0` |
@@ -95,12 +96,13 @@ Vollständige Wave-Steckbriefe mit allen Pflichtfeldern: [`HR_ROADMAP_WAVES_A_F.
 ## 8. Aktueller Statusblock
 
 ```text
-TASK_ID: M-HR-PRODUCT-ROADMAP-01
-PHASE: OWNER_DECISIONS_AND_WAVE_A
-EXECUTION_MODE: CONTROLLED_DOCUMENTATION_ONLY
+TASK_ID: M-HR-PRODUCT-ROADMAP-01 (Reconciliation: OD-HR-WAVE-A-ACCEPTANCE-01)
+PHASE: GOVERNANCE_RECONCILIATION
+EXECUTION_MODE: CONTROLLED_DOCUMENTATION_RECONCILIATION
 CURRENT_BRANCH: docs/m-hr-product-roadmap-01 (local, unpushed)
-CURRENT_HEAD: 593cf63df32958b136587ba01a69cd7ef839ba4b baseline -> local signed docs-only checkpoint (exact SHA in final handoff)
+CURRENT_HEAD: 2805f084d5c003f49760d8e79c2102ce05c0e777 baseline -> local signed docs-only reconciliation checkpoint (exact SHA in final handoff)
 
+OWNER_DECISION: OD-HR-WAVE-A-ACCEPTANCE-01 — ACCEPT_WAVE_A — APPROVED (2026-12-31)
 OWNER_DECISIONS_APPROVED:
 - OD-HR-01: APPROVED (A_LOCAL_HR_ASSISTANT)
 - OD-HR-05: APPROVED (IN_MEMORY_ONLY_FOR_TARGET_A)
@@ -111,18 +113,18 @@ PRODUCT_TARGET: A_LOCAL_HR_ASSISTANT
 DATA_MODEL: IN_MEMORY_ONLY
 AI_MODEL: EXISTING_DETERMINISTIC_ANALYSIS_ONLY
 
-WAVE_A: PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION
+WAVE_A: OWNER_ACCEPTED
 WAVES_B_F: NOT_AUTHORIZED
 FEATURES_INVENTORIED: 24 (classification unchanged: 14/2/1/1/3/3/0)
 
-DOCUMENTATION_VALIDATION: PASS — JSON/Referenzen/Konsistenz; unveränderte Feature-Klassifikation; release:check PASS; release:references PASS (0 new); audit:check PASS; release:verify 6/6 PASS
+DOCUMENTATION_VALIDATION: PASS — JSON/Referenzen/Konsistenz; unveränderte Feature-Klassifikation; Wave-A-Acceptance 18/18 PASS erhalten; release:check PASS; release:references PASS (0 new); audit:check PASS; release:verify 6/6 PASS
 SECRET_SCAN: PASS — 0 Treffer
 GIT_DIFF_CHECK: PASS — nur Docs (docs/hr/product-roadmap/** + generierter REPORT_INDEX.json), keine Produktcode-/RIS-/Release-Änderung
-LOCAL_SIGNED_CHECKPOINT: signed local docs-only commit after validation; exact SHA in final handoff
+LOCAL_SIGNED_CHECKPOINT: signed local docs-only reconciliation commit after validation; exact SHA in final handoff
 PUSH_STATUS: NOT_AUTHORIZED
 
 R05_STATUS: WAITING_FOR_OWNER (0/42, UNASSIGNED, target 368672c941757c622619c4a97632d0237239af7d unchanged)
 MAIN_STATUS: UNCHANGED (5ad627eaaf4287553759372afe8165bd567e2f36)
 RELEASE_STATUS: NOT_AUTHORIZED
-NEXT_ACTION: OWNER_REVIEW_OF_WAVE_A_DELIVERABLES
+NEXT_ACTION: OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION
 ```

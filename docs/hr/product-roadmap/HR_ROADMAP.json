@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "taskId": "M-HR-PRODUCT-ROADMAP-01",
-  "phase": "OWNER_DECISIONS_AND_WAVE_A",
-  "executionMode": "CONTROLLED_DOCUMENTATION_ONLY",
+  "reconciliationTaskId": "OD-HR-WAVE-A-ACCEPTANCE-01",
+  "phase": "GOVERNANCE_RECONCILIATION",
+  "executionMode": "CONTROLLED_DOCUMENTATION_RECONCILIATION",
   "generatedAt": "2026-12-31",
   "updatedAt": "2026-12-31",
   "baseline": {
@@ -20,7 +21,11 @@
     "targetC": "FUTURE_OPTION_NOT_AUTHORIZED",
     "approvedOwnerDecisions": ["OD-HR-01", "OD-HR-05", "OD-HR-12"],
     "pendingOwnerDecisions": ["OD-HR-02", "OD-HR-03", "OD-HR-04", "OD-HR-06", "OD-HR-07", "OD-HR-08", "OD-HR-09", "OD-HR-10", "OD-HR-11"],
-    "waveAStatus": "PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION",
+    "waveAStatus": "OWNER_ACCEPTED",
+    "waveAAcceptanceDecisionId": "OD-HR-WAVE-A-ACCEPTANCE-01",
+    "waveAAcceptanceDecision": "ACCEPT_WAVE_A",
+    "waveAAcceptanceStatus": "APPROVED",
+    "waveAAcceptanceDate": "2026-12-31",
     "waveAProductSpecification": "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
     "productImplementation": "NOT_AUTHORIZED",
     "r05": "WAITING_FOR_OWNER",
@@ -32,7 +37,11 @@
     {
       "waveId": "A",
       "name": "Product Definition",
-      "status": "PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION",
+      "status": "OWNER_ACCEPTED",
+      "acceptanceDecisionId": "OD-HR-WAVE-A-ACCEPTANCE-01",
+      "acceptanceDecision": "ACCEPT_WAVE_A",
+      "acceptanceStatus": "APPROVED",
+      "acceptedAt": "2026-12-31",
       "objective": "Zielbild A (Local HR Assistant) als verbindliches Produktziel und präzisen Funktionsumfang definieren, Demo-/In-Memory-Grenzen und Akzeptanzkriterien festlegen sowie die notwendigen Owner-Entscheidungen vorbereiten.",
       "deliverables": ["docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"],
       "ownerDecisionStatus": {
@@ -69,7 +78,7 @@
       "effortEstimate": "S",
       "ownerDecisions": ["OD-HR-01", "OD-HR-04", "OD-HR-05", "OD-HR-12"],
       "entryGate": "Roadmap-Paket vollständig lokal validiert; Owner-Review begonnen.",
-      "exitGate": "Wave-A-Spezifikation erstellt und lokal validiert; Target A durch OD-HR-01 bestätigt; In-Memory und deterministische Analyse durch OD-HR-05/12 bestätigt; fachliche Owner-Validierung der Wave-A-Deliverables ausstehend; OD-HR-04 weiter PENDING_OWNER."
+      "exitGate": "Wave-A-Spezifikation erstellt und lokal validiert; Target A durch OD-HR-01 bestätigt; In-Memory und deterministische Analyse durch OD-HR-05/12 bestätigt; Wave A durch OD-HR-WAVE-A-ACCEPTANCE-01 (ACCEPT_WAVE_A, APPROVED, 2026-12-31) OWNER_ACCEPTED; Findings/Residuals und OD-HR-04 weiter PENDING_OWNER; keine Implementierungs-/Wave-B–F-Freigabe."
     },
     {
       "waveId": "B",

@@ -8,10 +8,10 @@
 | Datum | 2026-12-31 |
 | Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
 | Maschinenlesbar | [`HR_ROADMAP.json`](HR_ROADMAP.json) |
-| Planungsstatus | A `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION`; B–F `PLANNED_NOT_AUTHORIZED` |
+| Planungsstatus | A **`OWNER_ACCEPTED`** (separate Entscheidung `OD-HR-WAVE-A-ACCEPTANCE-01`, 2026-12-31); B–F `PLANNED_NOT_AUTHORIZED` |
 | Aufwand | Relative Schätzung `S/M/L/XL`; **keine Termine, keine Versions- oder Budgetzusage** |
 
-> **Verbindliche Grenzen:** Zielbild A ist durch `OD-HR-01` als `A_LOCAL_HR_ASSISTANT` **APPROVED**; In-Memory-only durch `OD-HR-05`; bestehende deterministische Analyse ohne externe AI durch `OD-HR-12` bestätigt. Die verbindliche Spezifikation ist [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md) (`PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION`). B–F bleiben `PLANNED_NOT_AUTHORIZED`; es gibt keine Produktimplementierungs-, Merge-, Release-, R05- oder RIS-/AWS-Freigabe. Jede Umsetzung benötigt eine separate Owner-Freigabe.
+> **Verbindliche Grenzen:** Zielbild A ist durch `OD-HR-01` als `A_LOCAL_HR_ASSISTANT` **APPROVED**; In-Memory-only durch `OD-HR-05`; bestehende deterministische Analyse ohne externe AI durch `OD-HR-12` bestätigt. Wave A ist durch die separate Owner-Entscheidung **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)** **`OWNER_ACCEPTED`**; die verbindliche Spezifikation bleibt [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md). B–F bleiben `PLANNED_NOT_AUTHORIZED`; es gibt keine Produktimplementierungs-, Merge-, Release-, R05- oder RIS-/AWS-Freigabe. Findings/Residuals bleiben unverändert offen. Jede Umsetzung benötigt eine separate Owner-Freigabe.
 
 ## 1. Abhängigkeitsübersicht
 
@@ -31,7 +31,8 @@ Wave D/E/F sind **keine** automatischen Folgewellen von A und dürfen nicht als 
 
 ```text
 WAVE_ID: A
-STATUS: PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION
+STATUS: OWNER_ACCEPTED
+ACCEPTANCE_DECISION: OD-HR-WAVE-A-ACCEPTANCE-01 — ACCEPT_WAVE_A — APPROVED (2026-12-31); WA_AC 18/18 PASS, 0 FAIL, 0 NOT_VERIFIED, 0 blocking findings
 OBJECTIVE: Zielbild A (Local HR Assistant) als Produktziel und präzisen Funktionsumfang definieren, Demo-/In-Memory-Grenzen und Akzeptanzkriterien festlegen und die notwendigen Owner-Entscheidungen vorbereiten.
 SCOPE:
 - Zielbild A und Nicht-Ziele spezifizieren (lokal, deterministisch, flüchtig; keine Bewerberakten, kein Ranking, keine automatische Bewertung, keine echten Freigaben/Versandprozesse, keine HR-Systemintegration, keine Persistenz, keine externe AI).
@@ -60,7 +61,7 @@ UX_IMPACT: Definiert sichtbare Hinweise, Settings-/Demo-Erwartungen und Nutzergr
 EFFORT_ESTIMATE: S
 OWNER_DECISIONS: OD-HR-01 APPROVED, OD-HR-05 APPROVED, OD-HR-12 APPROVED, OD-HR-04 PENDING_OWNER
 ENTRY_GATE: Roadmap-Paket lokal validiert; Owner-Review begonnen.
-EXIT_GATE: Spezifikation erstellt und lokal validiert; fachliche Owner-Validierung der Wave-A-Deliverables ausstehend; danach separate Entscheidung über Wave B/C.
+EXIT_GATE: Spezifikation erstellt und lokal validiert; Owner hat Wave A mit OD-HR-WAVE-A-ACCEPTANCE-01 (ACCEPT_WAVE_A, APPROVED, 2026-12-31) angenommen; Findings/Residuals bleiben unverändert offen; separate Entscheidung über Wave B/C weiterhin erforderlich.
 ```
 
 ## 3. Wave B — Product Quality
@@ -230,4 +231,4 @@ EXIT_GATE: Go/No-Go-Entscheidung mit eigenem Budget, Recht/Compliance, Architekt
 - Layoutänderung ohne reproduzierten UX-Befund.
 - Unklare Baseline oder Abweichung von den dokumentierten Git-Referenzen.
 
-**Aktueller Status:** Wave A Produktdefinition ist erstellt und lokal validiert (`PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION`); Zielbild A/In-Memory/deterministische Analyse sind durch OD-HR-01/05/12 genehmigt. Keine Wave ist implementiert oder zur Umsetzung freigegeben; Wave B–F bleiben `PLANNED_NOT_AUTHORIZED`. Nächster Schritt: Owner-Review der Wave-A-Deliverables.
+**Aktueller Status:** Wave A Produktdefinition ist erstellt, lokal validiert und durch separate Owner-Entscheidung `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) **`OWNER_ACCEPTED`**; Zielbild A/In-Memory/deterministische Analyse sind durch OD-HR-01/05/12 genehmigt. Keine Wave ist implementiert oder zur Umsetzung freigegeben; Wave B–F bleiben `PLANNED_NOT_AUTHORIZED`; Findings/Residuals und 9 Produktentscheidungen bleiben unverändert. Nächster Schritt: `OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION`.

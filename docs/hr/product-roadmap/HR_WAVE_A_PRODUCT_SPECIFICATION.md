@@ -7,7 +7,7 @@
 | Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` |
 | Commander / Modell | `opencode-go/deepseek-v4.1-flash` (DeepSeek V4.1 Flash) |
 | Datum | 2026-12-31 |
-| Wave-A-Status | `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION` (lokale Doku-Validierung; fachliche Owner-Review der Deliverables ausstehend) |
+| Wave-A-Status | **`OWNER_ACCEPTED`** — `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31); `WA_AC 18/18 PASS`, 0 FAIL, 0 NOT_VERIFIED, 0 blockierende Findings |
 | Produktziel | `A_LOCAL_HR_ASSISTANT` — durch `OD-HR-01` **APPROVED** |
 | Datenmodell | `IN_MEMORY_ONLY_FOR_TARGET_A` — durch `OD-HR-05` **APPROVED** |
 | Analyse-/AI-Modell | `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` — durch `OD-HR-12` **APPROVED**; `external_ai_calls: false`; `additional_ai_billing: false` |
@@ -222,8 +222,8 @@ Die detaillierte Zuordnung zu Bereichen/Akzeptanzkriterien erfolgte in Abschnitt
 
 ## 10. Wave-A-Abschluss und nächster Schritt
 
-**Wave-A-Status:** `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION`. Die Produktspezifikation, die genehmigten Entscheidungen und die unveränderte Feature-Klassifikation sind dokumentiert und lokal zu validieren. Die fachliche Owner-Validierung dieser Wave-A-Deliverables bleibt der nächste Schritt; sie ist keine Implementierungs-, Release- oder Wave-B-Freigabe.
+**Wave-A-Status:** **`OWNER_ACCEPTED`**. Die Produktspezifikation, die genehmigten Entscheidungen und die unveränderte Feature-Klassifikation sind dokumentiert und lokal validiert; der Owner hat Wave A am 2026-12-31 mit der separaten Entscheidung **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`)** angenommen (`WA_AC 18/18 PASS`, 0 FAIL, 0 NOT_VERIFIED, 0 blockierende Findings). Die Annahme ist keine Implementierungs-, Release- oder Wave-B-Freigabe; Findings/Residuals bleiben unverändert offen.
 
-**Nächster Schritt:** `OWNER_REVIEW_OF_WAVE_A_DELIVERABLES`.
+**Nächster Schritt:** `OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION`.
 
 **Stop:** Keine Implementierung, kein Push, kein Merge, kein Release, kein Tag, kein Deployment; R05 unverändert; Wave B–F unverändert nicht autorisiert.

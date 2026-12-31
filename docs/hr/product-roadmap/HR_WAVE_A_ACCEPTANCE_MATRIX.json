@@ -27,7 +27,7 @@
     "FAIL": 0,
     "NOT_VERIFIED": 0
   },
-  "acceptanceStatus": "PREPARED / PENDING_OWNER",
+  "acceptanceStatus": "OWNER_ACCEPTED",
   "criteria": [
     {
       "acId": "WA-AC-01",
@@ -401,5 +401,45 @@
       "specGate": "Wave A"
     }
   ],
-  "featureInventoryNote": "Klassifikation unverändert (24 = 14/2/1/1/3/3/0); HR_FEATURE_INVENTORY.json wurde ausschließlich zur Korrektur von 4 nicht auflösbaren Evidence-Pfadstrings angepasst; HR_FEATURE_INVENTORY.md unverändert."
+  "featureInventoryNote": "Klassifikation unverändert (24 = 14/2/1/1/3/3/0); HR_FEATURE_INVENTORY.json wurde ausschließlich zur Korrektur von 4 nicht auflösbaren Evidence-Pfadstrings angepasst; HR_FEATURE_INVENTORY.md unverändert.",
+  "reconciledAt": "2026-12-31",
+  "ownerDecision": {
+    "decisionId": "OD-HR-WAVE-A-ACCEPTANCE-01",
+    "decisionType": "WAVE_ACCEPTANCE",
+    "decision": "ACCEPT_WAVE_A",
+    "status": "APPROVED",
+    "decisionDate": "2026-12-31",
+    "scope": {
+      "productTarget": "A_LOCAL_HR_ASSISTANT",
+      "dataModel": "IN_MEMORY_ONLY",
+      "aiModel": "EXISTING_DETERMINISTIC_ANALYSIS_ONLY",
+      "wave": "A",
+      "acceptanceType": "PRODUCT_SPECIFICATION"
+    },
+    "evidence": {
+      "acceptanceCriteriaTotal": 18,
+      "acceptanceCriteriaPassed": 18,
+      "acceptanceCriteriaFailed": 0,
+      "acceptanceCriteriaNotVerified": 0,
+      "blockingFindings": 0
+    },
+    "authorization": {
+      "documentationReconciliation": true,
+      "productImplementation": false,
+      "waveBImplementation": false,
+      "gitPush": false,
+      "merge": false,
+      "release": false,
+      "deployment": false
+    }
+  },
+  "reconciliation": {
+    "taskId": "OD-HR-WAVE-A-ACCEPTANCE-01",
+    "phase": "GOVERNANCE_RECONCILIATION",
+    "executionMode": "CONTROLLED_DOCUMENTATION_RECONCILIATION",
+    "ownerDecisionSource": "Owner directive: OD-HR-WAVE-A-ACCEPTANCE-01 — Wave A Owner Acceptance — Governance Reconciliation",
+    "waveAStatus": "OWNER_ACCEPTED",
+    "criteriaAndEvidenceUnchanged": true,
+    "findingsNotAutomaticallyClosed": true
+  }
 }

@@ -3,8 +3,8 @@
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
-| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` (vorherige Discovery bleibt Baseline-Evidenz) |
+| Phase | `GOVERNANCE_RECONCILIATION` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` (vorherige Discovery bleibt Baseline-Evidenz) |
 | Commander / Modell | `opencode-go/deepseek-v4.1-flash` |
 | Datum | 2026-12-31 |
 | Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
@@ -13,7 +13,8 @@
 | Analyse-/AI-Modell Target A | `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` (`OD-HR-12`; `external_ai_calls: false`, `additional_ai_billing: false`) |
 | Produktziel B | `OPTIONAL_NOT_AUTHORIZED` |
 | Produktziel C | `FUTURE_OPTION_NOT_AUTHORIZED` |
-| Wave A | `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION` — Spezifikation: [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md) |
+| Owner-Acceptance | **`OWNER_ACCEPTED`** — separates `OD-HR-WAVE-A-ACCEPTANCE-01`, `ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31 |
+| Wave A | **`OWNER_ACCEPTED`** — Spezifikation: [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md) |
 | R05 | `WAITING_FOR_OWNER` — 0/42, Reviewer `UNASSIGNED`, Ziel unverändert |
 | Produkt-/Merge-/Release-Status | Keine Produktimplementierung, kein Merge, kein Release, kein Tag, kein Push |
 
@@ -91,7 +92,7 @@ Zielbild A umfasst **nicht**:
 
 ### 3.5 Akzeptanzkriterien für Zielbild A (verbindlich durch Wave A)
 
-Die vollständigen, prüfbaren Akzeptanzkriterien `WA-AC-01` bis `WA-AC-18` stehen in [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md). Die drei Scope-Entscheidungen sind bestätigt (OD-HR-01/05/12); die fachliche Owner-Validierung der Wave-A-Deliverables steht noch aus. Kernanforderungen:
+Die vollständigen, prüfbaren Akzeptanzkriterien `WA-AC-01` bis `WA-AC-18` stehen in [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md). Die drei Scope-Entscheidungen sind bestätigt (OD-HR-01/05/12); Wave A ist durch die separate Owner-Entscheidung **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)** **`OWNER_ACCEPTED`** (18/18 PASS). Findings/Residuals bleiben unverändert offen. Kernanforderungen:
 
 1. Owner hat Zielbild A als `A_LOCAL_HR_ASSISTANT` bestätigt; Datenmodell `IN_MEMORY_ONLY_FOR_TARGET_A`; Analyse `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` ohne externe AI-Aufrufe/zusätzliche AI-Abrechnung.
 2. Jede beworbene Funktion hat einen im Inventar belegten, unveränderten Status und keine unzulässige Produktbehauptung.
@@ -130,8 +131,8 @@ Mögliche langfristige Themen: Bewerberakten, Recruiting-Pipeline, Kommunikation
 | Personenbezug | keine Bewerberakten; freie Entwürfe können PII enthalten | Team-/HR-Daten, Rollen, Audit | Bewerberdaten, Pipeline, Kommunikation |
 | Automatisierung | deterministische Hinweise, keine autonomen Entscheidungen | Freigabe-/Aufgabenworkflows nach Design | operative Recruiting-Prozesse |
 | Externe Systeme | keine | optionale Integrationen | ATS/HRIS/Kalender/Kommunikation |
-| Status | `APPROVED` (`A_LOCAL_HR_ASSISTANT`); Wave-A-Spezifikation pending Owner-Validierung | `OPTIONAL_NOT_AUTHORIZED` | `FUTURE_OPTION_NOT_AUTHORIZED` |
-| Nächster Schritt | Owner-Review der Wave-A-Deliverables | OD-HR-02 | OD-HR-03 / separate Charta |
+| Status | `APPROVED` (`A_LOCAL_HR_ASSISTANT`); Wave A `OWNER_ACCEPTED` (`OD-HR-WAVE-A-ACCEPTANCE-01`) | `OPTIONAL_NOT_AUTHORIZED` | `FUTURE_OPTION_NOT_AUTHORIZED` |
+| Nächster Schritt | `OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION` (keine Implementierungsfreigabe) | OD-HR-02 | OD-HR-03 / separate Charta |
 
 ## 7. Offene Owner-Entscheidungen
 
@@ -150,4 +151,4 @@ Alle Entscheidungen mit Optionen, Empfehlung und Blockierwirkung stehen in [`HR_
 - **OD-HR-11** Integration/main/Production (`PENDING_OWNER`)
 - **OD-HR-12** AI-Grenze — **APPROVED** (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`, 2026-12-31)
 
-**Keine dieser Entscheidungen ist durch dieses Dokument vorweggenommen.**
+**Keine dieser Entscheidungen ist durch dieses Dokument vorweggenommen.** Zusätzlich ist die separate Wave-A-Abnahme `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) dokumentiert; sie ist keine der zwölf Produktentscheidungen und ändert deren Zählung/Status nicht. Findings/Residuals bleiben offen; Wave B–F bleiben nicht autorisiert.

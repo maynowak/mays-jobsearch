@@ -2,21 +2,21 @@
 
 | Feld | Wert |
 | --- | --- |
-| Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Phase | `WAVE_A_OWNER_ACCEPTANCE` |
-| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_REVIEW` |
+| Task ID | `M-HR-PRODUCT-ROADMAP-01` (Reconciliation: `OD-HR-WAVE-A-ACCEPTANCE-01`) |
+| Phase | `WAVE_A_OWNER_ACCEPTANCE` → `GOVERNANCE_RECONCILIATION` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_REVIEW` / `CONTROLLED_DOCUMENTATION_RECONCILIATION` |
 | Commander / Modell | `opencode-go/deepseek-v4.1-flash` (DeepSeek V4.1 Flash) |
 | Datum | 2026-12-31 |
 | Branch | `docs/m-hr-product-roadmap-01` (lokal, kein Push) |
 | Geprüfter Checkpoint | `47365bb85cb299a5acddf0efadba65f3b08e237f` (erwartet und bestätigt) |
 | Produktziel | `A_LOCAL_HR_ASSISTANT`; Daten `IN_MEMORY_ONLY`; Analyse `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` |
-| Wave-A-Status | `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION` (Owner-Acceptance ausstehend) |
-| Owner-Acceptance-Status | **`PENDING_OWNER`** — keine automatische Abnahme |
+| Wave-A-Status | **`OWNER_ACCEPTED`** |
+| Owner-Acceptance-Status | **`OWNER_ACCEPTED`** — `OD-HR-WAVE-A-ACCEPTANCE-01`, `ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31 |
 | Acceptance-Matrix | [`HR_WAVE_A_ACCEPTANCE_MATRIX.json`](HR_WAVE_A_ACCEPTANCE_MATRIX.json) |
 | Findings-Register | [`HR_WAVE_A_FINDINGS_REGISTER.md`](HR_WAVE_A_FINDINGS_REGISTER.md) |
 | Owner-Acceptance-Vorschlag | [`HR_WAVE_A_OWNER_ACCEPTANCE_PROPOSAL.md`](HR_WAVE_A_OWNER_ACCEPTANCE_PROPOSAL.md) |
 
-> **Abgrenzung:** Dieser Bericht ist eine **Abnahmevorbereitung und fachliche Dokumentationsprüfung**, keine Owner-Abnahme. Der Owner hat `OWNER_ACCEPTANCE: PENDING_OWNER`; eine Zustimmung wird nicht vorweggenommen. Es wurden keine Produkt-/Browser-Tests neu ausgeführt, kein Produktcode geändert, kein Push/Merge/Release/Tag/Deployment durchgeführt und Wave B–F nicht autorisiert.
+> **Abgrenzung:** Dieser Bericht dokumentiert die fachliche Abnahmevorbereitung (`18/18 PASS`) und die nachfolgende Governance-Reconciliation. Der Owner hat Wave A am **2026-12-31** mit der separaten Entscheidung **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`)** angenommen; `WAVE_A: OWNER_ACCEPTED`. Die 18 Kriterien und ihre Evidence-Referenzen sowie alle Findings/Residuals bleiben unverändert; Findings werden nicht automatisch geschlossen. Es wurden keine Produkt-/Browser-Tests neu ausgeführt, kein Produktcode geändert, kein Push/Merge/Release/Tag/Deployment durchgeführt und Wave B–F nicht autorisiert. Die Wave-A-Abnahme ist keine R05-Freigabe.
 
 ## 1. Baseline Verification
 
@@ -39,7 +39,7 @@
 - `PASS` nur bei nachvollziehbarer Evidenz: Quellinspektion (read-only), vorhandene Testdateien/Assertions, vorhandene Preview-/Evidence-JSONs, Git-/Dokumentenabgleich. **Keine** neuen Browser-/Produkttests und keine neue Testausführung in dieser Phase.
 - Bestehende Evidenz bezieht sich auf getesteten Produkt-HEAD `0d52660762b82913a2ac87b567b09d327a0ac3ee` und Preview-HEAD `828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67`; der Laufzeit-Produktcode ist seit `0d526607…` unverändert.
 - `FAIL` würde bei belegter Abweichung vergeben; `NOT_VERIFIED` bei unzureichender Evidenz. Beide Fälle wurden geprüft und nicht festgestellt.
-- **Owner-Acceptance** ist davon getrennt und bleibt `PENDING_OWNER`.
+- **Owner-Acceptance** ist davon getrennt und wurde am **2026-12-31** durch **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`)** erteilt; `WAVE_A: OWNER_ACCEPTED`. Die 18/18-Kriterien und Findings bleiben unverändert.
 
 ## 3. Acceptance-Matrix — Ergebnisübersicht
 
@@ -87,7 +87,7 @@ Die vollständigen Felder (`acId`, `originalCriterion`, `soll`, `ist`, `evidence
 | `OD-HR-10` | `PENDING_OWNER` | unverändert; R05-Reviewperson/Zielausführung offen | PASS |
 | `OD-HR-11` | `PENDING_OWNER` | unverändert; Integration/Main/Production offen | PASS |
 
-**Ergebnis:** Keine widersprüchlichen Owner-Entscheidungen; keine neuen Entscheidungen im Namen des Owners getroffen. Owner-Evidenz ist in `HR_OWNER_DECISIONS.json` und `HR_OWNER_DECISION_MATRIX.md` mit Datum `2026-12-31` dokumentiert.
+**Ergebnis:** Keine widersprüchlichen Owner-Entscheidungen; keine neuen Entscheidungen im Namen des Owners getroffen. Owner-Evidenz ist in `HR_OWNER_DECISIONS.json` und `HR_OWNER_DECISION_MATRIX.md` mit Datum `2026-12-31` dokumentiert. Zusätzlich wurde die separate Wave-A-Abnahme `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) dokumentiert; sie ist **nicht** Teil der 12 Produktentscheidungen und verändert deren Zählung (3 `APPROVED`, 9 `PENDING_OWNER`) nicht.
 
 ## 5. Product Boundary Review
 
@@ -165,12 +165,15 @@ Vollständiges Register: [`HR_WAVE_A_FINDINGS_REGISTER.md`](HR_WAVE_A_FINDINGS_R
 | `git diff --check` | **PASS** — keine Whitespace-Fehler |
 | Produktdateien / Produktcode | **PASS** — keine Produktdatei geändert; keine Laufzeitänderung seit getestetem Produkt-HEAD `0d526607…` |
 | Produkt-/Browser-Tests | **NICHT AUSGEFÜHRT** — `CONTROLLED_DOCUMENTATION_REVIEW`; keine neuen Browser- oder Produkttests, kein neuer Build |
+| Governance-Reconciliation | **PASS** — `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) dokumentiert; `WAVE_A: OWNER_ACCEPTED`; 18 Kriterien/Evidence und Findings unverändert; 9 Produktentscheidungen `PENDING_OWNER`; Waves B–F `PLANNED_NOT_AUTHORIZED`; R05/Main/Release unverändert |
 | Lokaler Checkpoint | signierter Docs-only-Commit nach Validierung; kein Push; exakter SHA im finalen Handoff |
 
-## 11. Owner-Acceptance-Status und nächster Schritt
+## 11. Owner-Acceptance-Status, Governance-Reconciliation und nächster Schritt
 
-- **Owner-Acceptance:** `PENDING_OWNER` — dieser Bericht und die Matrix bereiten die Entscheidung nur vor.
-- **Vorschlag:** [`HR_WAVE_A_OWNER_ACCEPTANCE_PROPOSAL.md`](HR_WAVE_A_OWNER_ACCEPTANCE_PROPOSAL.md) enthält die vorgeschlagene Annahme mit ausdrücklichen Grenzen und Optionen; keine automatische Freigabe.
-- **Nächster Schritt:** `OWNER_REVIEW_AND_EXPLICIT_WAVE_A_ACCEPTANCE`.
+- **Owner-Acceptance:** **`OWNER_ACCEPTED`** — separate Owner-Entscheidung `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31), dokumentiert in [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json) und [`HR_OWNER_DECISION_MATRIX.md`](HR_OWNER_DECISION_MATRIX.md).
+- **Bestätigter Umfang:** Wave A Produktdefinition (`PRODUCT_SPECIFICATION`) für `A_LOCAL_HR_ASSISTANT`; `WA_AC_TOTAL: 18`, `WA_AC_PASS: 18`, `WA_AC_FAIL: 0`, `WA_AC_NOT_VERIFIED: 0`, `BLOCKING_FINDINGS: 0`; Evidence-Referenzen unverändert.
+- **Nicht automatisch freigegeben:** Findings/Residuals (F05 `LOW/OPEN`, Back-to-Top/Demo-Reset `OBSERVED_NOT_REPRODUCED`, manueller Screenreader `NOT_RUN`), die 9 offenen Produktentscheidungen (`PENDING_OWNER`), Waves B–F (`PLANNED_NOT_AUTHORIZED`), Produktimplementierung, Persistenz/Backend, externe AI, RIS/AWS/Terraform, Push/Merge/Release/Tag/Deployment und R05 (`WAITING_FOR_OWNER`).
+- **Vorschlag/Historie:** [`HR_WAVE_A_OWNER_ACCEPTANCE_PROPOSAL.md`](HR_WAVE_A_OWNER_ACCEPTANCE_PROPOSAL.md) dokumentiert den Vorschlag und die angenommene Option `ACCEPT_WAVE_A`; die Entscheidung wurde durch den Owner getroffen und hier nur revisionssicher nachvollzogen.
+- **Nächster Schritt:** `OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION`.
 
 **STOP:** Keine Wave-B-Implementierung, kein Push, kein Merge, kein Release, kein Tag, kein Deployment; R05 unverändert.
