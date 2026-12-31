@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "taskId": "M-HR-PRODUCT-ROADMAP-01",
+  "executionMode": "DISCOVERY_AND_PLANNING_ONLY",
+  "generatedAt": "2026-12-31",
+  "baseline": {
+    "branch": "feature/jm-hr-ux-search-navigation-01",
+    "head": "a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef",
+    "testedProductHead": "0d52660762b82913a2ac87b567b09d327a0ac3ee",
+    "testedPreviewHead": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+    "integrationHead": "9a72dab7cf1d6d97aa27ae81b2999e137009cbbe",
+    "mainHead": "5ad627eaaf4287553759372afe8165bd567e2f36",
+    "r05ProductTarget": "368672c941757c622619c4a97632d0237239af7d"
+  },
+  "roadmapState": {
+    "targetA": "PROPOSED_NOT_APPROVED",
+    "targetB": "OPTIONAL_NOT_AUTHORIZED",
+    "targetC": "FUTURE_OPTION_NOT_AUTHORIZED",
+    "productImplementation": "NOT_AUTHORIZED",
+    "r05": "WAITING_FOR_OWNER",
+    "main": "UNCHANGED",
+    "release": "NOT_AUTHORIZED",
+    "schedulingPolicy": "No fixed delivery dates or version commitments; effort is relative S/M/L/XL planning estimate only."
+  },
+  "waves": [
+    {
+      "waveId": "A",
+      "name": "Product Definition",
+      "status": "PLANNED_READY_FOR_OWNER_REVIEW",
+      "objective": "Zielbild A (Local HR Assistant) als verbindliches Produktziel und präzisen Funktionsumfang definieren, Demo-/In-Memory-Grenzen und Akzeptanzkriterien festlegen sowie die notwendigen Owner-Entscheidungen vorbereiten.",
+      "scope": [
+        "Zielbild A und Nicht-Ziele spezifizieren (lokale deterministische Assistenz ohne Persistenz, Kandidatenranking, automatische Personenbewertung, echte Freigaben/Versand oder HR-Systemintegration).",
+        "Funktionsumfang aus HR_FEATURE_INVENTORY auf Target A abgleichen; Demo-/Synthetikgrenzen und sichtbare Hinweise festlegen.",
+        "Akzeptanzkriterien für Target A inklusive Sicherheits-/Datenschutzgrenzen und menschlicher Letztentscheidung definieren.",
+        "Einstellungen-Platzhalter, Persistenzgrenze, AI-Grenze und MOCEF-/Export-Abgrenzung entscheiden.",
+        "Wave-B-Qualitätsauftrag und Wave-C-Release-Abhängigkeiten aus Planungssicht bestätigen."
+      ],
+      "outOfScope": [
+        "Produktcode, neue Features, Tests oder Browserläufe.",
+        "Persistenz, Backend, Rollen, Teamfunktionen oder ATS-Funktionen.",
+        "R05-Ausführung, Merge, Release, Version/Tag, Deployment oder RIS-/AWS-Änderung."
+      ],
+      "dependencies": ["M-HR-PRODUCT-ROADMAP-01 Abschluss", "Owner-Entscheidungen OD-HR-01 bis OD-HR-12"],
+      "reuseComponents": ["HR_PRODUCT_VISION.md", "HR_FEATURE_INVENTORY.json", "HR_GAP_ANALYSIS.md", "HR_ARCHITECTURE_REUSE.md", "HR_UX_ACCESSIBILITY_REGISTER.md", "bestehende HR-Berichte und Governance"],
+      "acceptanceCriteria": [
+        "Zielbild A ist durch explizite Owner-Entscheidung bestätigt oder abgelehnt.",
+        "Scope, Nicht-Ziele, Nutzergruppen, Datenlebensdauer und Sicherheitsgrenzen sind eindeutig dokumentiert.",
+        "Akzeptanzkriterien sind prüfbar und trennen Produktlücke, Implementierungsqualität, Sicherheitsbefund und offene Produktentscheidung.",
+        "Demo-/Synthetikdaten und Kommunikationsgrenzen sind nicht irreführend beschrieben.",
+        "Offene Entscheidungen sind mit Empfehlung, Status und blockierender Wirkung dokumentiert."
+      ],
+      "testStrategy": "Dokumenten- und Traceability-Review; Abgleich der Spezifikation gegen HR_FEATURE_INVENTORY.json und HR_OWNER_DECISIONS.json; keine Produkttests.",
+      "securityImpact": "Keine technische Änderung; definiert die Sicherheits- und Local-Only-Grenze von Target A.",
+      "dataImpact": "Keine Datenänderung; bestätigt In-Memory-only und verbietet Persistenz ohne separate B-Architektur.",
+      "uxImpact": "Definiert sichtbare Local-Only-/Demo-Hinweise, Einstellungen-Erwartung und Nutzergrenzen.",
+      "effortEstimate": "S",
+      "ownerDecisions": ["OD-HR-01", "OD-HR-04", "OD-HR-05", "OD-HR-12"],
+      "entryGate": "Roadmap-Paket vollständig lokal validiert; Owner-Review begonnen.",
+      "exitGate": "Zielbild A mit Scope und Akzeptanzkriterien durch Owner bestätigt; relevante Wave-A-Entscheidungen dokumentiert."
+    },
+    {
+      "waveId": "B",
+      "name": "Product Quality",
+      "status": "PLANNED_NOT_AUTHORIZED",
+      "objective": "Bestehende HR-Qualität und Evidenz konsolidieren, offene UX-/Accessibility-Punkte gezielt prüfen und nur bei reproduzierten Befunden separat autorisierte Korrekturen vorbereiten.",
+      "scope": [
+        "F05-Restpunkt (editierbare Vorschau) gezielt reproduzieren und bewerten.",
+        "Mögliche Überdeckung „Nach oben“/„Demo zurücksetzen“ bei 320/390/430/768/1024/1440 sowie Scroll-/Safe-Area-Zuständen gezielt reproduzieren; keine Layoutänderung ohne Befund.",
+        "Mobile-Acceptance-Lücken und manuelle Screenreader-/Tastaturprüfung als gezielte Qualitätsaufgaben planen.",
+        "Bestehende HR-Tests, Preview-Evidenz und Safety-Matrix konsolidieren; keine unnötigen vollständigen Regressionläufe wiederholen.",
+        "Textklarheit zum lokalen Demo-Reset und Settings-Platzhalter prüfen."
+      ],
+      "outOfScope": [
+        "Produktänderungen ohne separate Implementierungsfreigabe.",
+        "Neue Features, Persistenz, Backend, externe AI-Dienste oder Integrationen.",
+        "Vollständige Neuausführung bereits grüner Suiten ohne konkreten Anlass.",
+        "R05, Merge, Release, Deployment."
+      ],
+      "dependencies": ["Wave A abgeschlossen oder Target-A-Scope bestätigt", "OD-HR-04", "OD-HR-06", "OD-HR-07", "bestehende Evidenz aus JM-HR-UX-SEARCH-NAVIGATION-01/02 und JM-HR-INTERVIEW-SAFETY-REMEDIATION-01"],
+      "reuseComponents": ["Vitest/jsdom-Komponenten- und Lib-Tests", "Playwright/Chromium-E2E-Muster", "bestehende Evidence-Closure", "useAccessibleDialog", "i18n DE/EN", "Design-System-Tokens/CSS"],
+      "acceptanceCriteria": [
+        "F05 ist mit reproduzierbarem Befund oder als akzeptierter Restpunkt dokumentiert.",
+        "Back-to-Top-/Demo-Reset-Punkt ist mit Messergebnissen je relevantem Viewport entweder reproduziert und separat zur Korrektur freigegeben oder als nicht reproduziert dokumentiert.",
+        "Manuelle Screenreader-/Tastaturprüfung hat ein dokumentiertes Ergebnis; A11y-Lücken sind als Gap/Entscheidung dokumentiert, nicht stillschweigend als PASS.",
+        "Bestehende grüne Evidenz wird referenziert statt unnötig neu ausgeführt; neue Tests nur bei konkretem Prüfbedarf.",
+        "Keine Produktänderung ohne separate Freigabe."
+      ],
+      "testStrategy": "Gezielte Reproduktionstests für offene UX-Punkte; gezielte manuelle A11y-Prüfung; Wiederverwendung vorhandener Testmatrix/Evidence; keine vollständige Browser-/Produktsuite ohne Änderung.",
+      "securityImpact": "Keine neue Sicherheitsbehauptung; bestätigt Safety-/Local-Only-Grenzen; F05-Bewertung ohne neue Sicherheitsbefunde ohne Evidenz.",
+      "dataImpact": "Keine Datenänderung; weiterhin lokal/in-memory.",
+      "uxImpact": "Gezielte Prüfung von Fokus, Überdeckung, Mobile, Tastatur, Screenreader und Textklarheit; Korrekturen nur nach Reproduktion.",
+      "effortEstimate": "S",
+      "ownerDecisions": ["OD-HR-06", "OD-HR-07"],
+      "entryGate": "Wave A abgeschlossen; Target-A-Scope bestätigt; Qualitätsauftrag und ggf. separate Implementierungsfreigabe erteilt.",
+      "exitGate": "Alle offenen UX-/A11y-Punkte bewertet; reproduzierte Befunde separat entschieden/korrigiert oder dokumentiert akzeptiert; Evidenz konsolidiert."
+    },
+    {
+      "waveId": "C",
+      "name": "Release Readiness",
+      "status": "PLANNED_NOT_AUTHORIZED",
+      "objective": "Release-Abhängigkeiten transparent machen, Integrationsvoraussetzungen und Versionsstrategie als Vorschlag vorbereiten sowie eine Release-Checkliste bereitstellen, ohne R05 auszuführen oder Freigaben zu erteilen.",
+      "scope": [
+        "R05-Abhängigkeiten, Review-Paket und Governance-Gates referenzieren und aktuell halten.",
+        "Integrationsvoraussetzungen (Feature-/Integration-Branches, PR #186, Konfliktfreiheit, Evidenzstände) dokumentieren.",
+        "Versionsstrategie als Option vorschlagen (bestehender 2.18.0-Kandidat vs. separates Fahrzeug); keine Versionsänderung.",
+        "Release-Checkliste inklusive Rollen, Rückfall-/Stop-Kriterien und Production-Akzeptanzplan vorbereiten.",
+        "Nach R05/Review und separaten Freigaben: Integrations-/Merge-/Deployment-Freigaben einholen."
+      ],
+      "outOfScope": [
+        "R05 selbst ausführen, verändern, ersetzen oder abnehmen.",
+        "PR-Review ersetzen, Merge, Release, Tag, Production-Deployment oder RIS/AWS-Änderung.",
+        "Automatische Versionserhöhung oder Changelog-Änderung ohne Owner-Freigabe."
+      ],
+      "dependencies": ["Wave A definiert", "Wave B Qualitätsgate", "OD-HR-09", "OD-HR-10", "OD-HR-11", "R05 WAITING_FOR_OWNER", "unabhängige Reviews"],
+      "reuseComponents": ["R05-Review-Paket", "docs/release-management/*", "bestehende Governance-/Audit-/Report-Tooling", "bestehende Vercel-Deployment-Policy"],
+      "acceptanceCriteria": [
+        "Alle Release-/Merge-/Deployment-Abhängigkeiten und nicht autorisierten Schritte sind dokumentiert.",
+        "R05-Status und Ziel sind unverändert und nicht als bestanden dargestellt.",
+        "Versionsentscheidung bleibt OWNER_DECISION_REQUIRED.",
+        "Release-Checkliste enthält Eintritts-/Austrittskriterien, Verantwortlichkeiten und Stop-/Rollback-Kriterien.",
+        "Keine automatische Release-Freigabe."
+      ],
+      "testStrategy": "Dokumenten-/Governance-Review; Abgleich mit release-management-Tooling und R05-Paket; keine Produkt-/Browser-Volltests ohne Produktänderung; keine R05-Ausführung.",
+      "securityImpact": "Keine technische Änderung; benennt offene Sicherheits-/Datenschutzresiduals und verbietet deren Umklassifizierung.",
+      "dataImpact": "Keine Datenänderung.",
+      "uxImpact": "Keine UI-Änderung; Production-Akzeptanzkriterien für spätere separate Freigabe.",
+      "effortEstimate": "S",
+      "ownerDecisions": ["OD-HR-09", "OD-HR-10", "OD-HR-11"],
+      "entryGate": "Wave A/B Ergebnisse dokumentiert; Release-Readiness-Auftrag ausdrücklich erteilt.",
+      "exitGate": "R05 abgeschlossen und akzeptiert, unabhängige Reviews abgeschlossen, explizite Integrations-/Merge-/Release-/Deployment-Entscheidungen dokumentiert; ohne diese bleibt der Status blockiert."
+    },
+    {
+      "waveId": "D",
+      "name": "Optional Team Workspace",
+      "status": "PLANNED_NOT_AUTHORIZED",
+      "objective": "Zielbild B nur als Planungsvariante beschreiben: Mehrbenutzerbetrieb, Rollen/Teams, persistente HR-Daten, Aufgaben, gemeinsame Entwürfe, Statushistorie, echte Freigabeprozesse sowie Audit- und kontrollierte Datenlebenszyklen.",
+      "scope": [
+        "Architekturvarianten für Persistenz, Organisationen/Teams, Rollen/Berechtigungen und Aufgabenverteilung beschreiben.",
+        "Datenlebenszyklus, Audit, Aufbewahrung/Löschung, Datenschutz-/Arbeitsrechtsprüfung als Voraussetzungen benennen.",
+        "Wiederverwendung bestehender Identität/Auth, UI-Shell, Contracts und Tests aufzeigen; keine Parallel-Auth.",
+        "Aufwand grob XL und offene Entscheidungen dokumentieren."
+      ],
+      "outOfScope": [
+        "Implementierung, Datenbank, API, Auth-Änderung, RIS-Erweiterung, AWS/Terraform oder Production-Freigabe.",
+        "Tatsächliche Persistenz von HR- oder Bewerberdaten.",
+        "Echte Freigabe-/Versandprozesse."
+      ],
+      "dependencies": ["OD-HR-02", "separate Architektur-/Sicherheits-/Datenschutz-/Betriebsprüfung", "Zielbild A abgeschlossen"],
+      "reuseComponents": ["bestehende OIDC/Cognito-Identitätsgrenzen", "WorkspaceMode/Dashboard-Shell", "HR-Komponenten", "HR-Contracts", "MOCEF-Low-Level-Utilities erst nach eigenem HR-Contract", "Test-/Governance-Infrastruktur"],
+      "acceptanceCriteria": [
+        "Nur Planung; keine Implementierung oder Datenhaltung.",
+        "Rollen-/Rechte-/Mandantenmodell, Datenlebenszyklus, Audit und Missbrauchsgrenzen sind als offene Designentscheidungen beschrieben.",
+        "Keine Wiederverwendung von Career-Application-Semantik für HR-Daten ohne eigene Vertragsprüfung.",
+        "Keine RIS-/AWS-Änderung ohne separate ausdrückliche Freigabe."
+      ],
+      "testStrategy": "Architektur-/Threat-/Privacy-Review und ggf. isolierte Prototypen nur mit separater Freigabe; keine Produkttests in dieser Discovery.",
+      "securityImpact": "Hoher Sicherheits- und Datenschutzbedarf (Mandantentrennung, Rollen, Audit, Verschlüsselung, Aufbewahrung/Löschung); derzeit keine Freigabe.",
+      "dataImpact": "Würde erstmals persistente HR-/Teamdaten einführen; erfordert Rechtsgrundlage, Lösch-/Aufbewahrungskonzept und Betriebsvereinbarung/Compliance-Prüfung.",
+      "uxImpact": "Neue Rollen-, Aufgaben-, Freigabe- und Kollaborationsoberflächen; nicht Teil von Target A.",
+      "effortEstimate": "XL",
+      "ownerDecisions": ["OD-HR-02", "OD-HR-05", "OD-HR-11"],
+      "entryGate": "Explizite Owner-Entscheidung für B-Planung; Target A abgeschlossen; Recht/Sicherheit/Betrieb einbezogen.",
+      "exitGate": "Freigegebene B-Architektur- und Datenschutz-/Sicherheitsentscheidung mit Implementierungsbudget; ohne diese bleibt Wave D Planung."
+    },
+    {
+      "waveId": "E",
+      "name": "Optional Integrations",
+      "status": "PLANNED_NOT_AUTHORIZED",
+      "objective": "Zielbild-B/C-Integrationen nur als Planungsvariante beschreiben: ATS/HRIS-Anbindung, MOCEF-Datenaustausch, Kommunikation, Kalender und externe Prozessausführung mit klaren Sicherheits-/Consent-/Redaktionsgrenzen.",
+      "scope": [
+        "Integrationskatalog und Verantwortlichkeiten (HR, ATS, Kalender, Kommunikation) beschreiben.",
+        "MOCEF-HR-Export/Import mit Feldauswahl, Redaktion, Konfliktlösung und Versionierung planen; kein Export in Target A.",
+        "Compliance-/Consent-/Datenminimierungs- und Betriebsgrenzen benennen.",
+        "Nur Planung, keine API-/Adapter-Implementierung."
+      ],
+      "outOfScope": [
+        "Externe API-Aufrufe, echte Nachrichten, Kalendereinträge, ATS-Schreibzugriffe oder RIS/AWS-Änderungen.",
+        "Aktivieren von MOCEF-Export/Import oder HR-Dokument-/Diagramm-/AI-Adaptern."
+      ],
+      "dependencies": ["OD-HR-08", "OD-HR-12", "Wave D oder separate Integrationsarchitektur", "Zielbild-A/B-Grenzen", "separate Datenschutz-/Sicherheitsprüfung"],
+      "reuseComponents": ["MOCEF-HR-Contract/Validator als Draft", "bestehende MOCEF-UI-/Konfliktmuster nur als Referenz", "bestehende Auth-/BFF-Grenzen nur nach Prüfung", "bestehende UI-Tokens/Komponenten"],
+      "acceptanceCriteria": [
+        "Nur Planung; kein aktiver Adapter/Export/Import/AI-Aufruf.",
+        "Feldauswahl/Redaktion/Konflikt-/Versionierungsregeln sind als offene Entscheidungen sichtbar.",
+        "Keine RIS-Erweiterung ohne ausdrückliche separate Freigabe.",
+        "Menschliche Bestätigung vor jeder externen Wirkung."
+      ],
+      "testStrategy": "Contract-/Threat-Model-Review und ggf. synthetische Offline-Fixtures nur mit separater Freigabe; keine Live-Integrationstests in dieser Discovery.",
+      "securityImpact": "Externe Angriffsfläche, Datenweitergabe und Consent-/Auftragsverarbeiterfragen; hoher Prüfbedarf, keine Freigabe.",
+      "dataImpact": "Datenexport/-import und externe Verarbeitung; erfordert Datenminimierung, Redaktion, Aufbewahrung/Löschung und Rechtsgrundlage.",
+      "uxImpact": "Neue Import-/Export-/Konflikt-/Bestätigungsworkflows und klare externe Wirkungshinweise.",
+      "effortEstimate": "XL",
+      "ownerDecisions": ["OD-HR-08", "OD-HR-12", "OD-HR-02", "OD-HR-03"],
+      "entryGate": "Explizite Owner-Entscheidung für Integrationsplanung; MOCEF-/Rechts-/Sicherheitsprüfung; Zielbild A/B geklärt.",
+      "exitGate": "Freigegebene Integrationsarchitektur, Redaktions-/Consent-Regeln und Sicherheits-/Datenschutzprüfung; keine Implementierung ohne separate Freigabe."
+    },
+    {
+      "waveId": "F",
+      "name": "Optional ATS Expansion",
+      "status": "PLANNED_NOT_AUTHORIZED",
+      "objective": "Zielbild C nur als langfristige, ausdrücklich nicht autorisierte Option beschreiben: Bewerbungsakten, Recruiting-Pipeline, Statushistorie, operative Workflows und Organisationsverwaltung.",
+      "scope": [
+        "Grobe Produktcharta und Abgrenzung zu HR-Assistenz/Team Workspace skizzieren.",
+        "Rechtliche, datenschutzrechtliche, sicherheits- und betriebliche Voraussetzungen für Bewerberdaten und ATS-Betrieb benennen.",
+        "Wiederverwendbare vs. neu zu bauende Fähigkeiten benennen.",
+        "Keine Implementierung, keine Produktversprechen, keine Termine."
+      ],
+      "outOfScope": [
+        "Jede Implementierung, Datenhaltung, Integration, Veröffentlichung oder Freigabe.",
+        "Bewerberdaten, Ranking-/Scoring-Funktionen oder operative Recruiting-Workflows."
+      ],
+      "dependencies": ["OD-HR-03", "separate Produktcharta, Rechts-/DSFA-/Sicherheitsprüfung, Betriebsmodell"],
+      "reuseComponents": ["nur grundsätzliche UI-/Design-System-/Auth-/Test-Infrastruktur nach Prüfung; keine Career-Application-Semantik ungeprüft"],
+      "acceptanceCriteria": [
+        "Status bleibt FUTURE_OPTION / NOT_AUTHORIZED.",
+        "Keine Aussage, dass ATS-/Recruiting-Funktionen verfügbar oder freigegeben sind.",
+        "Rechtliche/ethische Grenzen (keine automatische Bewerberbewertung, menschliche Letztentscheidung) sind dokumentiert.",
+        "Keine Termin-/Budgetzusage ohne belastbare Schätzung."
+      ],
+      "testStrategy": "Keine Tests; allenfalls späteres Product-Discovery-/Legal-Review mit separater Freigabe.",
+      "securityImpact": "Sehr hoher Bedarf (Bewerberdaten, Mandantentrennung, Diskriminierungs-/KI-Risiken, Aufbewahrung/Löschung); derzeit keine Freigabe.",
+      "dataImpact": "Würde Bewerber- und Recruitingdaten verarbeiten; nicht Teil von Target A/B.",
+      "uxImpact": "Nicht definiert; würde eigenständige Recruiting-Produktoberflächen erfordern.",
+      "effortEstimate": "XL",
+      "ownerDecisions": ["OD-HR-03"],
+      "entryGate": "Explizite separate Produktcharta-/Discovery-Entscheidung durch Owner; Zielbild B gereift; Rechts-/Sicherheitsprüfung zugesagt.",
+      "exitGate": "Go/No-Go-Entscheidung mit eigenem Budget, Recht/Compliance, Architektur und Sicherheitsplan; ohne diese bleibt Wave F außerhalb des Auftrags."
+    }
+  ]
+}

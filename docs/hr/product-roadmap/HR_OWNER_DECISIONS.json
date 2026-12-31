@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "taskId": "M-HR-PRODUCT-ROADMAP-01",
+  "executionMode": "DISCOVERY_AND_PLANNING_ONLY",
+  "generatedAt": "2026-12-31",
+  "statusLegend": {
+    "OPEN": "No Owner decision recorded in the repository; roadmap must not treat it as approved.",
+    "PENDING_OWNER": "Decision is prepared and awaiting explicit Owner disposition."
+  },
+  "decisions": [
+    {
+      "decisionId": "OD-HR-01",
+      "title": "Zielbild A (Local HR Assistant) als Produktziel und Scope bestätigen",
+      "question": "Soll Zielbild A als verbindliches Produktziel für die HR-Weiterentwicklung festgelegt werden, einschließlich der Beschränkung auf lokale, deterministische Assistenz in React/In-Memory ohne Persistenz, Kandidatenranking, automatische Personenbewertung, echte Freigabe-/Versandprozesse oder HR-Systemintegration?",
+      "options": [
+        "Zielbild A mit beschriebenem Scope bestätigen und Wave A als Produktspezifikation beauftragen",
+        "Zielbild A mit geändertem Scope bestätigen (Änderungen explizit benennen)",
+        "Zielbild nicht bestätigen; keine HR-Weiterentwicklung"
+      ],
+      "recommendation": "Zielbild A mit dem dokumentierten Scope bestätigen; Wave A zunächst nur als Spezifikations-/Entscheidungsarbeit freigeben.",
+      "status": "PENDING_OWNER",
+      "priority": "P0",
+      "blockingFor": ["Wave A", "Wave B", "HR release scope"],
+      "relatedFeatures": ["HR-WM-01", "HR-NAV-01", "HR-JOB-01", "HR-REQ-01", "HR-WORK-01", "HR-INT-01", "HR-INT-SAFE-01", "HR-PROC-01", "HR-RED-01", "HR-APPR-01", "HR-DEAD-01", "HR-BUR-01", "HR-COMM-01", "HR-SEARCH-01", "HR-DATA-01"],
+      "relatedWaves": ["A", "B", "C"],
+      "evidence": ["docs/hr/product-roadmap/HR_PRODUCT_VISION.md", "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json", "docs/HR_DEVELOPMENT_STATUS.md"]
+    },
+    {
+      "decisionId": "OD-HR-02",
+      "title": "Optionales Zielbild B (HR Team Workspace): weiterverfolgen oder zurückstellen",
+      "question": "Soll Zielbild B (Mehrbenutzerbetrieb, Organisationen/Rollen, persistente HR-Daten, Aufgaben, gemeinsame Entwürfe, Statushistorie, echte Freigaben, Audit/Datenlebenszyklus) als optionale Planungsvariante weiterverfolgt oder vorerst geschlossen werden?",
+      "options": [
+        "Vorläufig zurückstellen; ausschließlich als optionale Architekturvariante dokumentiert lassen",
+        "Planungsauftrag für Zielbild B mit Sicherheits-/Datenschutz-/Rollenkonzept beauftragen (keine Implementierung)",
+        "Zielbild B endgültig verwerfen"
+      ],
+      "recommendation": "Vorläufig zurückstellen; keine Implementierungs- oder Persistenzfreigabe, bis Zielbild A spezifiziert und ein separater B-Business-Case mit Recht/Sicherheit vorliegt.",
+      "status": "PENDING_OWNER",
+      "priority": "P2",
+      "blockingFor": ["Wave D"],
+      "relatedFeatures": ["HR-BACKEND-01", "HR-COLLAB-01", "HR-AI-01"],
+      "relatedWaves": ["D"],
+      "evidence": ["docs/hr/product-roadmap/HR_PRODUCT_VISION.md", "docs/hr/product-roadmap/HR_ARCHITECTURE_REUSE.md"]
+    },
+    {
+      "decisionId": "OD-HR-03",
+      "title": "Zielbild C (Recruiting-/ATS-Plattform) als langfristige Option abgrenzen",
+      "question": "Soll Zielbild C (Bewerberakten, Recruiting-Pipeline, Kommunikationshistorie, Termine, ATS-/HRIS-Integrationen, mandantenfähiger Betrieb) ausdrücklich als nicht autorisierte Langfristoption bestätigt und von Target A/B getrennt bleiben?",
+      "options": [
+        "Als nicht autorisierte Langfristoption bestätigen; keine weitere Planung ohne separate Produktcharta",
+        "Separate Produktcharta/Discovery für C beauftragen (weiterhin keine Implementierung)",
+        "C aus der Roadmap entfernen"
+      ],
+      "recommendation": "Als nicht autorisierte Langfristoption bestätigen; Target A/B nicht mit ATS-/Bewerberdaten vermischen.",
+      "status": "PENDING_OWNER",
+      "priority": "P3",
+      "blockingFor": ["Wave F"],
+      "relatedFeatures": ["HR-ATS-01"],
+      "relatedWaves": ["F"],
+      "evidence": ["docs/hr/product-roadmap/HR_PRODUCT_VISION.md", "docs/hr/product-roadmap/HR_GAP_ANALYSIS.md"]
+    },
+    {
+      "decisionId": "OD-HR-04",
+      "title": "HR-internen Einstellungen-Platzhalter beibehalten oder spezifizieren",
+      "question": "Soll der Navigationsbereich Einstellungen in der HR-Shell in Target A bewusst als Platzhalter mit Verweis auf Career-Kontoeinstellungen bestehen bleiben, oder soll ein HR-spezifischer Einstellungsbereich (z. B. Standardlayout/Präferenzen) geplant werden?",
+      "options": [
+        "Platzhalter beibehalten und UI-Text präzisieren; keine neue HR-Settings-Funktion in Target A",
+        "HR-Settings-Funktion in einer späteren Wave spezifizieren",
+        "Einstellungen-Navigationseintrag aus der HR-Shell entfernen"
+      ],
+      "recommendation": "Platzhalter beibehalten, Erwartung im Text klären und keine HR-Settings-Funktion in Target A versprechen.",
+      "status": "PENDING_OWNER",
+      "priority": "P2",
+      "blockingFor": ["Wave A scope", "Wave B UX"],
+      "relatedFeatures": ["HR-SETTINGS-01", "HR-WM-01", "HR-NAV-01"],
+      "relatedWaves": ["A", "B"],
+      "evidence": ["src/components/HrWorkspaceShell.tsx", "docs/reports/JM-HR-WORKSPACE-NAVIGATION-01-FINAL-ACCEPTANCE.md"]
+    },
+    {
+      "decisionId": "OD-HR-05",
+      "title": "Persistenzgrenze von Target A bestätigen (In-Memory only)",
+      "question": "Soll Target A dauerhaft explizit ohne Persistenz, Export, URL-Speicherung, Cookies oder Server-Synchronisation von HR-Daten bleiben, sodass Entwürfe nur im Tab-Speicher leben und bei Reload/Logout verloren gehen?",
+      "options": [
+        "In-Memory-only ausdrücklich bestätigen; jede Persistenz braucht separate B-Entscheidung, Architektur, Sicherheits-/Datenschutzprüfung",
+        "Persistenz für Target A beauftragen (würde Scope/Architektur verändern; nicht durch bestehende Roadmap abgedeckt)"
+      ],
+      "recommendation": "In-Memory-only bestätigen und in Produkt-/Demo-Hinweisen eindeutig kommunizieren.",
+      "status": "PENDING_OWNER",
+      "priority": "P0",
+      "blockingFor": ["Wave A scope", "Target A acceptance criteria", "Wave D"],
+      "relatedFeatures": ["HR-WM-01", "HR-JOB-01", "HR-OVERVIEW-01", "HR-DATA-01", "HR-BACKEND-01"],
+      "relatedWaves": ["A", "B", "D"],
+      "evidence": ["docs/hr/product-roadmap/HR_PRODUCT_VISION.md", "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md"]
+    },
+    {
+      "decisionId": "OD-HR-06",
+      "title": "Dokumentierten F05-Restpunkt der editierbaren Vorschau bewerten",
+      "question": "Soll der in der HR-Safety-Evidence dokumentierte LOW-Restpunkt F05 (editierbare Vorschau) als akzeptierter, offen dokumentierter Restpunkt in Target A verbleiben oder soll eine gezielte Reproduktions-/Korrekturrunde in Wave B autorisiert werden?",
+      "options": [
+        "F05 als dokumentierten LOW-Restpunkt akzeptieren bzw. in Wave B nur reproduzieren/prüfen; keine Produktänderung ohne Befund",
+        "Gezielte Korrektur in Wave B autorisieren (separate Implementierungsfreigabe erforderlich)",
+        "F05 vor jeder Target-A-Freigabe zwingend schließen"
+      ],
+      "recommendation": "In Wave B gezielt reproduzieren und bewerten; keine vorsorgliche Produktänderung ohne reproduzierbaren Befund und Freigabe.",
+      "status": "PENDING_OWNER",
+      "priority": "P1",
+      "blockingFor": ["Wave B quality gate", "Target A acceptance"],
+      "relatedFeatures": ["HR-INT-01", "HR-INT-SAFE-01"],
+      "relatedWaves": ["B"],
+      "evidence": ["docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md", "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/preview-f09-f12-browser-result.json"]
+    },
+    {
+      "decisionId": "OD-HR-07",
+      "title": "UX-Prüfpunkte Back-to-Top/Demo-Reset und Demo-Reset-Abgrenzung beauftragen",
+      "question": "Soll Wave B eine gezielte Reproduktion der möglichen Überdeckung zwischen „Nach oben“ und „Demo zurücksetzen“ sowie eine Klarstellung prüfen, dass der HR-Overview-Reset nur die lokale Demoübersicht und nicht den globalen Demo-Modus zurücksetzt? Eine Produktänderung darf erst nach reproduziertem Befund erfolgen.",
+      "options": [
+        "Gezielten Reproduktionstest und Textklarheit in Wave B beauftragen; Produktfix nur bei Reproduktion",
+        "Als bekannte, bewusst akzeptierte Restpunkte ohne weiteren Test schließen",
+        "Sofortige Layoutänderung ohne Reproduktion beauftragen (nicht empfohlen; widerspricht Discovery-Regel)"
+      ],
+      "recommendation": "Gezielten Reproduktionstest in Wave B; keine Layoutänderung ohne reproduzierbaren Befund; lokale Reset-Abgrenzung dokumentieren.",
+      "status": "PENDING_OWNER",
+      "priority": "P2",
+      "blockingFor": ["Wave B UX gate"],
+      "relatedFeatures": ["HR-NAV-01", "HR-OVERVIEW-01", "HR-SEARCH-01"],
+      "relatedWaves": ["B"],
+      "evidence": ["docs/hr/product-roadmap/HR_UX_ACCESSIBILITY_REGISTER.md", "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md", "src/components/HrDemoOverview.tsx", "src/styles.css"]
+    },
+    {
+      "decisionId": "OD-HR-08",
+      "title": "HR-MOCEF-Vertrag und späteren Export/Import-/Dokument-/Visualisierungs-Scope entscheiden",
+      "question": "Soll der HR-MOCEF-Vertrag v1 Alpha unpubliziert/Draft bleiben und erst in einer späteren, separat freigegebenen Wave über Veröffentlichung, Export-/Import-UI, Feldauswahl/Redaktion, Konfliktlösung und Dokument-/Visualisierungsadapter entschieden werden?",
+      "options": [
+        "Draft/unpubliziert belassen; kein Export/Import in Target A; spätere Entscheidung anhand MOCEF-OD-01…OD-06",
+        "Planung für einen lesenden Export in einer späteren Wave beauftragen (ohne Implementierung)",
+        "Vertrag/Export/Import jetzt freigeben (nicht empfohlen; Konflikt-, Redaktions- und Datenschutzregeln fehlen)"
+      ],
+      "recommendation": "Draft/unpubliziert belassen; keine Export-/Import-Funktion in Target A; spätere Freigabe nur mit Redaktions-/Feldautorisierung, Konfliktregeln und Datenschutzprüfung.",
+      "status": "PENDING_OWNER",
+      "priority": "P2",
+      "blockingFor": ["Wave E", "HR-DATA-01 export scope", "HR-MOCEF-01 publication"],
+      "relatedFeatures": ["HR-DATA-01", "HR-MOCEF-01", "HR-DOC-01", "HR-VIZ-01"],
+      "relatedWaves": ["A", "E"],
+      "evidence": ["docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md", "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-SCHEMA-REGISTRY-V1.json"]
+    },
+    {
+      "decisionId": "OD-HR-09",
+      "title": "Versions- und Release-Fahrzeug für HR festlegen",
+      "question": "Die HR-Feature-Previews bauen mit Version 2.18.0, während main/Production 2.17.5 ist und R05 offen ist. Welches Versions-/Release-Fahrzeug soll für Zielbild A gelten (bestehender 2.18.0-Kandidat, separates Release, anderer Scope)?",
+      "options": [
+        "Noch keine Festlegung; nach R05 und Wave-A/B-Abschluss separat entscheiden",
+        "Aufnahme in bestehenden 2.18.0-Kandidaten nur nach R05 und separater Owner-Freigabe vorsehen",
+        "Eigenständiges HR-Release-Fahrzeug nach Zielbild-A-Spezifikation vorsehen"
+      ],
+      "recommendation": "Jetzt keine Versionsfestlegung; 2.18.0-Previews sind keine Aufnahmefreigabe. Entscheidung nach R05-Abschluss und Wave-A/B-Ergebnissen.",
+      "status": "PENDING_OWNER",
+      "priority": "P2",
+      "blockingFor": ["Wave C", "release preparation"],
+      "relatedFeatures": ["HR-WM-01", "HR-NAV-01", "HR-MOCEF-01"],
+      "relatedWaves": ["C"],
+      "evidence": ["docs/hr/product-roadmap/HR_RELEASE_DEPENDENCIES.md", "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-INTEGRATION-READINESS.md"]
+    },
+    {
+      "decisionId": "OD-HR-10",
+      "title": "Unabhängige R05-Reviewer-Zuordnung und Ausführungsfreigabe",
+      "question": "Wer soll als unabhängige Reviewerin/Reviewer für das bestehende R05-Paket mit 42 Fällen benannt werden, und soll die R05-Ausführung gegen das bestätigte Ziel 368672c941757c622619c4a97632d0237239af7d autorisiert werden?",
+      "options": [
+        "Reviewer/in gemäß OD-R05-01 Human-Review-Pfad benennen und R05-Ausführung separat autorisieren",
+        "R05 weiterhin WAITING_FOR_OWNER lassen; keine Integration/Release",
+        "Reviewer-Substitution oder Selbstbewertung (ausdrücklich unzulässig)"
+      ],
+      "recommendation": "Unabhängige Reviewerin/Reviewer benennen und R05-Ausführung nur nach dokumentierter Unabhängigkeitsbestätigung autorisieren; keine Commander-Selbstbewertung.",
+      "status": "PENDING_OWNER",
+      "priority": "P0",
+      "blockingFor": ["Wave C", "integration", "release"],
+      "relatedFeatures": [],
+      "relatedWaves": ["C"],
+      "evidence": ["docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/R05-REVIEW-PACKAGE.md", "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-01-HUMAN-REVIEWER-AUTHORIZATION.md", "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-02A-REVIEW-TARGET-CONFIRMATION.md"]
+    },
+    {
+      "decisionId": "OD-HR-11",
+      "title": "Integration, main-Merge und Production-Deployment separat autorisieren",
+      "question": "Soll nach bestandenem R05/Review und Wave-A/B-Abschluss eine Integration des HR-Feature-Stands in den Release-Kandidaten, ein main-Merge und/oder Production-Deployment separat freigegeben werden?",
+      "options": [
+        "Jetzt nicht autorisieren; nach R05/Review und Wave-A/B-Ergebnissen erneut entscheiden",
+        "Integrations-Merge nach R05 beauftragen (main/Production weiter separat)",
+        "Main-Merge/Production-Deployment jetzt beauftragen (nicht empfohlen; R05 und Review offen)"
+      ],
+      "recommendation": "Jetzt keine Freigabe; Integrations-, Main- und Production-Entscheidung bleiben getrennte, spätere Gates nach R05/Review.",
+      "status": "PENDING_OWNER",
+      "priority": "P0",
+      "blockingFor": ["Wave C", "releases", "production"],
+      "relatedFeatures": ["HR-WM-01", "HR-NAV-01"],
+      "relatedWaves": ["C"],
+      "evidence": ["docs/hr/product-roadmap/HR_RELEASE_DEPENDENCIES.md", "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/R05-REVIEW-PACKAGE.md"]
+    },
+    {
+      "decisionId": "OD-HR-12",
+      "title": "AI-Grenze: Target A deterministisch lokal, keine externen AI-Dienste",
+      "question": "Soll Target A ausdrücklich ohne externe AI-/LLM-Dienste und ohne zusätzliche API-Kosten bleiben, und sollen spätere AI-Funktionen für B/C nur mit separater Datenschutz-/Consent-/Kosten-/Sicherheitsfreigabe zulässig sein?",
+      "options": [
+        "Bestätigen: Target A deterministisch lokal, keine externen AI-Dienste; B/C-AI nur separat freigegeben",
+        "Externe AI in Target A vorsehen (nicht empfohlen; widerspricht Local-Assistant-Abgrenzung und NO_UNNECESSARY_API_COSTS)",
+        "AI-Frage aus der Roadmap ausklammern"
+      ],
+      "recommendation": "Bestätigen; AI bleibt außerhalb von Target A und ist für B/C nur als separater, datenschutz-/kostenfreigegebener Baustein denkbar.",
+      "status": "PENDING_OWNER",
+      "priority": "P1",
+      "blockingFor": ["Wave A scope", "Wave E/F"],
+      "relatedFeatures": ["HR-AI-01", "HR-INT-01", "HR-INT-SAFE-01", "HR-COMM-01"],
+      "relatedWaves": ["A", "E", "F"],
+      "evidence": ["docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md", "docs/hr/product-roadmap/HR_PRODUCT_VISION.md"]
+    }
+  ]
+}
