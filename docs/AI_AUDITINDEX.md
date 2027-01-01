@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 977 |
-| Einträge mit Report-Verweis | 929 |
-| Verknüpfte Reports | 888 |
+| Log-Einträge | 978 |
+| Einträge mit Report-Verweis | 930 |
+| Verknüpfte Reports | 889 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -1096,3 +1096,4 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2027-01-01 | M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 | **STOP_STATUS OWNER_REVIEW_READY — FUNCTIONAL_ACCEPTANCE PASS_FOR_DEFINED_LOCAL_SCOPE / INDEPENDENT_REVIEW COMPLETED FINDINGS (2 LOW, 0 BLOCKER) / FULL_TEST_SUITE FAIL / RELEASE_VERIFICATION FAIL 5/6 / RELEASE_READINESS BLOCKED / OWNER_ACCEPTANCE PENDING**. `npx tsc -b`, `npm run build`, API syntax, audit and W6 E2E PASS (4 DE/EN×320/1440 cells; preview/derived, cancel dialog, confirmed apply, `NO_CHANGES`, 0 API/external/storage writes). Default parallel full suite disclosed 13 failed/4875 passed/11 skipped + Docker environment; preserved serial full suite (`--maxWorkers=1`, 955.58s) resolved all 12 load/timing failures: 2 failed files/406 passed/3 skipped; 1 failed test/4887 passed/11 skipped, remaining only protected `report-index.test.mjs` evidence mismatch and `ip-quota-parallel.test.mjs` Docker Redis hook timeout (6 skipped, environmental); no product assertion failed. No assertion/timeout/threshold weakened. | docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md |
 | 2027-01-01 | OD-W6-03 | **DIAGNOSED / ROOT CAUSE CONFIRMED / MINIMAL TEST-ONLY FIX / TARGETED TEST 6/6 PASS / FULL SUITE NOT REPEATED / OWNER ACCEPTANCE PENDING**. | docs/reports/OD-W6-03-REDIS-HOOK-DIAGNOSIS-REPORT.md |
 | 2027-01-01 | OD-W6-04 | **W3/W4/W5/W6 OWNER ACCEPTANCE ACCEPTED FOR DOCUMENTED LOCAL MOCEF SCOPE / RESIDUALS RECORDED AS DECIDED / RELEASE NOT AUTHORIZED**. | docs/reports/OD-W6-04-OWNER-ACCEPTANCE-DECISION-REPORT.md |
+| 2027-01-01 | OD-W6-05 | **D10 APPROVED / FULL_TEST_SUITE PASS AT EXACT HEAD / EXISTING W3-W6 AND OD-W6-02/03/04 EVIDENCE REUSED**. | docs/reports/OD-W6-05-FULL-SUITE-OWNER-DECISION-REPORT.md |

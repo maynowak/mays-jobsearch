@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2227,
-    "topLevelReports": 888,
+    "reportFilesTotal": 2228,
+    "topLevelReports": 889,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398965130
+    "bytes": 398969498
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 841,
+      "entries": 842,
       "firstEntry": "2026-01-07",
       "lastEntry": "2027-01-01",
-      "reportRefs": 878,
+      "reportRefs": 879,
       "prs": [
         1,
         2,
@@ -1549,7 +1549,8 @@
       "docs/reports/MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-FINAL-REPORT.md",
       "docs/reports/MAYS-JM-FACE-COMPOSITION-05-SURFACE-ALIGNMENT-01.md",
       "docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md",
-      "docs/reports/OD-W6-04-OWNER-ACCEPTANCE-DECISION-REPORT.md"
+      "docs/reports/OD-W6-04-OWNER-ACCEPTANCE-DECISION-REPORT.md",
+      "docs/reports/OD-W6-05-FULL-SUITE-OWNER-DECISION-REPORT.md"
     ],
     "accountedReportsPresent": [
       "docs/reports/24-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-EXECUTION_LOG.md",
@@ -1641,7 +1642,7 @@
     ]
   },
   "linkCheck": {
-    "files": 1048,
+    "files": 1049,
     "links": 576,
     "localLinks": 423,
     "broken": [
@@ -17593,6 +17594,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2027-01-01 · OD-W6-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/OD-W6-05-FULL-SUITE-OWNER-DECISION-REPORT.md",
+      "bytes": 4368,
+      "contentHash": "7d1409a5a4b26b3a",
+      "title": "OD-W6-05 — Full-Suite Serial Verification and Owner D10 Acceptance Report",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2027-01-01 · OD-W6-05"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

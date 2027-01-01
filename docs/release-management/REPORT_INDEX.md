@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 2227 |
-| Top-level reports (classified) | 888 |
+| Report files (docs/reports, recursive) | 2228 |
+| Top-level reports (classified) | 889 |
 | Nested reports | 4 |
 | Assets | 1335 |
 | Orphaned assets (referenced by no markdown) | 910 |
-| Bytes | 398965130 |
+| Bytes | 398969498 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 69 |
 | release | 89 |
 | security | 21 |
-| unclassified | 76 |
+| unclassified | 77 |
 | ux | 178 |
 | verification | 14 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 888 |
+| baseline | 611 | | auditlog-era | 889 |
 | auto | 201 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 76 | |  |  |
+| unclassified | 77 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 888 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 889 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 76
+- Unclassified reports (need reliable evidence): 77
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -161,6 +161,7 @@
   - docs/reports/MAYS-JM-FACE-COMPOSITION-05-SURFACE-ALIGNMENT-01.md
   - docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md
   - docs/reports/OD-W6-04-OWNER-ACCEPTANCE-DECISION-REPORT.md
+  - docs/reports/OD-W6-05-FULL-SUITE-OWNER-DECISION-REPORT.md
 - Accounted reports from release-management tasks: 86
   - docs/reports/24-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-EXECUTION_LOG.md
   - docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION_LOG.md
