@@ -41,6 +41,11 @@ describe("HR MOCEF Exchange v1 contract", () => {
   });
 
   it("rejects unknown formats, unsupported major versions and unknown properties", () => {
+    const unknownFormat = { ...SYNTHETIC_HR_MOCEF_EXCHANGE_V1, format: "mays.application-exchange" };
+    expect(() => parseHrMocefJson(JSON.stringify(unknownFormat))).toThrowError(/Unsupported HR MOCEF format/);
+    const missingFormat = structuredClone(SYNTHETIC_HR_MOCEF_EXCHANGE_V1) as Record<string, unknown>;
+    delete missingFormat.format;
+    expect(() => parseHrMocefJson(JSON.stringify(missingFormat))).toThrowError(/Unsupported HR MOCEF format/);
     const unknownVersion = { ...SYNTHETIC_HR_MOCEF_EXCHANGE_V1, schemaVersion: 2 };
     expect(() => validateHrMocefExchange(unknownVersion)).toThrowError(/Unsupported HR MOCEF schemaVersion/);
     const unknownField = { ...SYNTHETIC_HR_MOCEF_EXCHANGE_V1, applyMode: "all_or_nothing" };
@@ -68,6 +73,9 @@ describe("HR MOCEF Exchange v1 contract", () => {
 
   it("rejects malformed, ambiguous, unsupported and oversized Markdown/JSON", () => {
     expect(() => parseHrMocefJson("{\"format\":\"mays.hr-workspace-exchange\",\"format\":\"mays.hr-workspace-exchange\"}")).toThrowError(/Duplicate JSON key/);
+    expect(() => parseHrMocefJson('{"format":"mays.hr-workspace-exchange","nested":{"key":1,"key":2}}')).toThrowError(/Duplicate JSON key/);
+    const tooDeep = `${'['.repeat(34)}0${']'.repeat(34)}`;
+    expect(() => parseHrMocefJson(tooDeep)).toThrowError(/JSON nesting limit exceeded/);
     expect(() => parseHrMocefMarkdown("# Missing block\n")).toThrowError(/Exactly one Maschinendaten section/);
     expect(() => parseHrMocefMarkdown("## Maschinendaten\n```json\n{}\n```\n## Maschinendaten\n```json\n{}\n```\n")).toThrowError(/Exactly one Maschinendaten section/);
     expect(() => parseHrMocefMarkdown("## Maschinendaten\n```yaml\n{}\n```\n")).toThrowError(/Machine block must be tagged json/);

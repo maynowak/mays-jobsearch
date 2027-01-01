@@ -13,6 +13,7 @@ import type { HrMocefBuildMetadata, HrMocefExportSelection } from '../lib/mocef/
 import { collectHrMocefReferenceWarnings } from '../lib/mocef/hr/exportReferenceWarnings';
 import { serializeHrMocefJson, serializeHrMocefMarkdown } from '../lib/mocef/hr/serializer';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
+import HrMocefImportSection from './HrMocefImportSection';
 
 interface Props {
   datasets: HrMocefDataset[];
@@ -824,6 +825,7 @@ export default function HrDataWorkspace({ datasets, relationships, onNavigate, s
           </div>
         ) : null}
       </section>
+      <HrMocefImportSection active={active} resetGeneration={selectionResetRequest.generation} />
     </section>
   );
 }

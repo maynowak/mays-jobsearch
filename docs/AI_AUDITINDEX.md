@@ -15,8 +15,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 971 |
-| Einträge mit Report-Verweis | 923 |
+| Log-Einträge | 972 |
+| Einträge mit Report-Verweis | 924 |
 | Verknüpfte Reports | 883 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
@@ -1088,3 +1088,4 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-28 | MAYS-HR-EXCHANGE-CONTRACT-01 | **CONTRACT/TYPES/SCHEMA/PURE VALIDATOR-SERIALIZER IMPLEMENTED / 7 NEW + 83 EXISTING MOCEF REGRESSION TESTS PASS / BUILD PASS / OWNER REVIEW REQUIRED / NO PRODUCT UI**. | docs/reports/MAYS-HR-EXCHANGE-CONTRACT-01-EXECUTION_LOG.md |
 | 2026-12-31 | M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 | **AUTHORIZED_IN_PROGRESS / CHECKPOINT_0 PASS / PRODUCT IMPLEMENTATION NOT YET STARTED** — five separate W3 decisions approved and registered before product edits; W1/W2 historical acceptance records and residuals preserved; production acceptance not granted. | docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md |
 | 2026-12-31 | M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 | **SECURITY BYPASS REPRODUCED / HR INPUT HARDENED / 18 TARGETED HR + CAREER PARSER TESTS PASS / GATE PASS** — prior `parseHrMocefJson` accepted a root `__proto__` carrying a valid exchange as its prototype, allowing inherited contract fields past own-key checks. The existing strict parser gained an opt-in safe object-key mode enabled only by `parseHrMocefJson`; default shared Career/Application parser behavior is unchanged. | docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md |
+| 2027-01-01 | M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 | **IMPLEMENTED / VERIFIED LOCAL / W3-AC-01..24 PASS_FOR_DEFINED_READ_ONLY_SCOPE / OWNER ACCEPTANCE PENDING** — file selection, strict UTF-8/1-MiB/extension rules, existing parser/validator reuse, limited semantic findings, local preview and lifecycle reset integrated in existing `HrDataWorkspace`; no W4 Apply code yet. | docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md |

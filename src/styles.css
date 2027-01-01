@@ -26625,6 +26625,138 @@ button.application-status-badge:focus-visible,
   color: var(--text);
 }
 
+.hr-data-workspace__import {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: clamp(0.75rem, 1.5vw, 1.125rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 0.875rem);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.hr-data-workspace__import h3,
+.hr-data-workspace__import h4,
+.hr-data-workspace__import h5,
+.hr-data-workspace__import h6,
+.hr-data-workspace__import p {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.hr-data-workspace__import-file {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.hr-data-workspace__import-file input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.625rem);
+  color: var(--text);
+  background: var(--surface);
+}
+
+.hr-data-workspace__import-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.hr-data-workspace__import-summary > div {
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.625rem);
+}
+
+.hr-data-workspace__import-summary dt {
+  color: var(--muted);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 700;
+}
+
+.hr-data-workspace__import-summary dd {
+  min-width: 0;
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.hr-data-workspace__import-status-list,
+.hr-data-workspace__import-findings ul {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.hr-data-workspace__import-status-list li,
+.hr-data-workspace__import-findings li {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hr-data-workspace__import-findings,
+.hr-data-workspace__import-error {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.625rem);
+  background: color-mix(in srgb, var(--surface) 94%, var(--accent) 6%);
+  overflow-wrap: anywhere;
+}
+
+.hr-data-workspace__import-error {
+  border-color: var(--brand-dark);
+  font-weight: 700;
+}
+
+.hr-data-workspace__import-content {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.hr-data-workspace__import-category,
+.hr-data-workspace__import-dataset {
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.625rem);
+  background: color-mix(in srgb, var(--surface) 96%, var(--accent) 4%);
+}
+
+.hr-data-workspace__import-dataset pre {
+  max-width: 100%;
+  max-height: 16rem;
+  margin: 0.5rem 0 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font: inherit;
+}
+
+.hr-data-workspace__import button {
+  min-height: 2.75rem;
+  justify-self: start;
+}
+
 .hr-data-workspace__export h3 {
   margin: 0;
 }
