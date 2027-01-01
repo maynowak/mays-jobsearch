@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import type { HrProcessDraft, HrProcessStep } from '../lib/hrAlphaContracts';
-import type { HrProcessWorkspaceSnapshot } from '../lib/hrWorkspaceData';
+import type { HrProcessImportRequest, HrProcessWorkspaceSnapshot } from '../lib/hrWorkspaceData';
 import { analyzeHrProcess, applyHrProcessSuggestion, createHrProcessExample, type HrProcessSuggestionChange } from '../lib/hrProcessAnalysis';
 import type { HrProcessIssue } from '../lib/hrAlphaContracts';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
@@ -10,7 +10,7 @@ import HrProcessRedundancyPanel from './HrProcessRedundancyPanel';
 import HrApprovalWorkflowPanel from './HrApprovalWorkflowPanel';
 import HrDeadlineWorkspace from './HrDeadlineWorkspace';
 import HrBureaucracyDashboard from './HrBureaucracyDashboard';
-import type { HrApprovalWorkflowAnalysis } from '../lib/hrExpansionContracts';
+import type { HrApprovalWorkflowAnalysis, HrDeadlineDraft } from '../lib/hrExpansionContracts';
 
 const cloneDraft = (draft: HrProcessDraft): HrProcessDraft => ({ ...draft, steps: draft.steps.map((step) => ({ ...step, dependsOn: [...step.dependsOn] })) });
 const newStep = (index: number): HrProcessStep => ({ id: `step-${Date.now()}-${index}`, title: '', responsibleRole: '', inputs: '', outputs: '', dependsOn: [], manual: true, approvalRequired: false });
@@ -38,11 +38,20 @@ const localizeUneditedFields = (current: HrProcessDraft, previous: HrProcessDraf
 };
 
 interface Props {
+  importRequest?: HrProcessImportRequest | null;
   onSnapshotChange?: (snapshot: HrProcessWorkspaceSnapshot) => void;
   onDatasetsReset?: (datasetIds: string[]) => void;
 }
 
-export default function HrProcessWorkspace({ onSnapshotChange, onDatasetsReset }: Props) {
+const cloneDeadlineDraft = (draft: HrDeadlineDraft): HrDeadlineDraft => ({
+  asOfDate: draft.asOfDate,
+  activities: draft.activities.map((activity) => ({
+    ...activity,
+    dependsOnActivityIds: [...activity.dependsOnActivityIds],
+  })),
+});
+
+export default function HrProcessWorkspace({ importRequest, onSnapshotChange, onDatasetsReset }: Props) {
   const { lang, t } = useLang();
   const [languageAtExample, setLanguageAtExample] = useState(lang);
   const buildExample = () => createHrProcessExample({
@@ -65,6 +74,10 @@ export default function HrProcessWorkspace({ onSnapshotChange, onDatasetsReset }
   const [demoResetGeneration, setDemoResetGeneration] = useState(0);
   const deadlineSourceRef = useRef(original);
   const previousExampleRef = useRef(original);
+  const importPinnedOriginalRef = useRef(false);
+  const importPinnedProposalRef = useRef(false);
+  const skipNextDeadlineReconcileRef = useRef(false);
+  const lastImportRequestGeneration = useRef(0);
   const [pendingIssue, setPendingIssue] = useState<HrProcessIssue | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   useAccessibleDialog(dialogRef, pendingIssue !== null, () => setPendingIssue(null));
@@ -94,11 +107,45 @@ export default function HrProcessWorkspace({ onSnapshotChange, onDatasetsReset }
     if (languageAtExample === lang) return;
     const example = buildExample();
     const previous = previousExampleRef.current;
-    setOriginal((current) => localizeUneditedFields(current, previous, example));
-    setProposal((current) => localizeUneditedFields(current, previous, example));
+    setOriginal((current) => (
+      importPinnedOriginalRef.current ? current : localizeUneditedFields(current, previous, example)
+    ));
+    setProposal((current) => (
+      importPinnedProposalRef.current ? current : localizeUneditedFields(current, previous, example)
+    ));
     previousExampleRef.current = example;
     setLanguageAtExample(lang);
   }, [languageAtExample, lang, t]);
+
+  // W4 MOCEF apply: the shell only sends a prevalidated, conflict-free patch
+  // in one request. All local drafts are updated in the same batched render;
+  // this effect performs plain state assignments and never persists data.
+  useEffect(() => {
+    if (!importRequest || importRequest.generation <= lastImportRequestGeneration.current) return;
+    lastImportRequestGeneration.current = importRequest.generation;
+    let nextOriginal: HrProcessDraft | null = null;
+    if (importRequest.original) {
+      nextOriginal = cloneDraft(importRequest.original);
+      setOriginal(nextOriginal);
+      setOriginalEdited(true);
+      importPinnedOriginalRef.current = true;
+    }
+    if (importRequest.proposal) {
+      setProposal(cloneDraft(importRequest.proposal));
+      setProposalEdited(true);
+      importPinnedProposalRef.current = true;
+    }
+    if (importRequest.deadlineDraft) {
+      setDeadlineDraft(cloneDeadlineDraft(importRequest.deadlineDraft));
+      setDeadlineEdited(true);
+      if (nextOriginal) {
+        deadlineSourceRef.current = nextOriginal;
+        skipNextDeadlineReconcileRef.current = true;
+      }
+    }
+    setPendingIssue(null);
+  }, [importRequest]);
+
   const updateDraft = (target: 'original' | 'proposal', patch: Partial<HrProcessDraft>) => {
     const update = (draft: HrProcessDraft) => ({ ...draft, ...patch });
     if (target === 'original') {
@@ -130,6 +177,9 @@ export default function HrProcessWorkspace({ onSnapshotChange, onDatasetsReset }
     setOriginalEdited(false);
     setProposalEdited(false);
     setDeadlineEdited(false);
+    importPinnedOriginalRef.current = false;
+    importPinnedProposalRef.current = false;
+    skipNextDeadlineReconcileRef.current = false;
     setDemoResetGeneration((current) => current + 1);
     deadlineSourceRef.current = example;
     previousExampleRef.current = example;
@@ -167,6 +217,11 @@ export default function HrProcessWorkspace({ onSnapshotChange, onDatasetsReset }
     setPendingIssue(null);
   };
   useEffect(() => {
+    if (skipNextDeadlineReconcileRef.current) {
+      skipNextDeadlineReconcileRef.current = false;
+      deadlineSourceRef.current = original;
+      return;
+    }
     const previous = deadlineSourceRef.current;
     if (previous === original) return;
     setDeadlineDraft((current) => reconcileHrDeadlineDraft(previous, original, current));

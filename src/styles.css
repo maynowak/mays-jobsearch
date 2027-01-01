@@ -26757,6 +26757,103 @@ button.application-status-badge:focus-visible,
   justify-self: start;
 }
 
+.hr-data-workspace__import-apply {
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.625rem);
+  background: color-mix(in srgb, var(--surface) 96%, var(--accent) 4%);
+}
+
+.hr-data-workspace__import-apply-list {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hr-data-workspace__import-apply-list > li {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.625rem);
+  overflow-wrap: anywhere;
+}
+
+.hr-data-workspace__import-apply-list > li[data-hr-import-apply-blocking='true'] {
+  border-color: var(--brand-dark);
+}
+
+.hr-data-workspace__import-apply-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.hr-data-workspace__import-apply-heading strong {
+  flex: 0 0 auto;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: var(--text-xs, 0.75rem);
+}
+
+.hr-data-workspace__import-apply-diff {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.hr-data-workspace__import-apply-diff > div {
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.625rem);
+  background: var(--surface);
+}
+
+.hr-data-workspace__import-apply-diff dt {
+  color: var(--muted);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 700;
+}
+
+.hr-data-workspace__import-apply-diff dd {
+  min-width: 0;
+  margin: 0.25rem 0 0;
+}
+
+.hr-data-workspace__import-apply-diff pre {
+  max-width: 100%;
+  max-height: 12rem;
+  margin: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font: inherit;
+}
+
+.hr-data-workspace__import-apply-blocked {
+  margin: 0;
+  padding: 0.625rem;
+  border: 1px solid var(--brand-dark);
+  border-radius: var(--radius-sm, 0.625rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 .hr-data-workspace__export h3 {
   margin: 0;
 }

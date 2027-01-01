@@ -1,0 +1,174 @@
+{
+  "taskId": "M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01",
+  "phase": "W4_APPLY",
+  "data": "synthetic-only; W2 UI-generated source file and local roundtrip export",
+  "results": {
+    "viewportLanguageCells": [
+      {
+        "language": "de",
+        "width": 320,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5
+      },
+      {
+        "language": "de",
+        "width": 390,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5
+      },
+      {
+        "language": "de",
+        "width": 430,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5
+      },
+      {
+        "language": "de",
+        "width": 768,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5
+      },
+      {
+        "language": "de",
+        "width": 1024,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5
+      },
+      {
+        "language": "de",
+        "width": 1440,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5
+      },
+      {
+        "language": "en",
+        "width": 320,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5
+      },
+      {
+        "language": "en",
+        "width": 390,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5
+      },
+      {
+        "language": "en",
+        "width": 430,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5
+      },
+      {
+        "language": "en",
+        "width": 768,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5
+      },
+      {
+        "language": "en",
+        "width": 1024,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5
+      },
+      {
+        "language": "en",
+        "width": 1440,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5
+      }
+    ],
+    "scenarios": [
+      {
+        "language": "de",
+        "scenario": "invalid-template-reference-blocked",
+        "result": "PASS"
+      },
+      {
+        "language": "de",
+        "scenario": "conflict-blocks-all-categories",
+        "result": "PASS"
+      },
+      {
+        "language": "de",
+        "scenario": "cancel-no-mutation-and-confirm-atomic-apply",
+        "result": "PASS"
+      },
+      {
+        "language": "de",
+        "scenario": "export-reimport-roundtrip-unchanged",
+        "result": "PASS"
+      },
+      {
+        "language": "de",
+        "scenario": "no-api-external-storage-writes-and-no-errors",
+        "result": "PASS",
+        "apiRequestsDuringW4": 0,
+        "externalRequestsDuringW4": 0,
+        "storageWritesDuringW4": [],
+        "createdObjectUrls": 1
+      },
+      {
+        "language": "en",
+        "scenario": "invalid-template-reference-blocked",
+        "result": "PASS"
+      },
+      {
+        "language": "en",
+        "scenario": "conflict-blocks-all-categories",
+        "result": "PASS"
+      },
+      {
+        "language": "en",
+        "scenario": "cancel-no-mutation-and-confirm-atomic-apply",
+        "result": "PASS"
+      },
+      {
+        "language": "en",
+        "scenario": "export-reimport-roundtrip-unchanged",
+        "result": "PASS"
+      },
+      {
+        "language": "en",
+        "scenario": "no-api-external-storage-writes-and-no-errors",
+        "result": "PASS",
+        "apiRequestsDuringW4": 0,
+        "externalRequestsDuringW4": 0,
+        "storageWritesDuringW4": [],
+        "createdObjectUrls": 1
+      }
+    ],
+    "screenshots": [
+      "w4-de-320-apply-preview.png",
+      "w4-de-1440-apply-preview.png",
+      "w4-en-320-apply-preview.png",
+      "w4-en-1440-apply-preview.png"
+    ],
+    "generatedSourceFiles": [
+      {
+        "language": "de",
+        "fileName": "hr-mocef-export-2027-01-01T09-41-13-673Z.json",
+        "bytes": 5117,
+        "datasets": 9
+      },
+      {
+        "language": "en",
+        "fileName": "hr-mocef-export-2027-01-01T09-41-29-340Z.json",
+        "bytes": 5117,
+        "datasets": 9
+      }
+    ],
+    "errors": []
+  }
+}

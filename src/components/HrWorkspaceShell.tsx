@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import {
   HR_BACK_TO_CAREER_ITEM_ID,
@@ -18,12 +18,15 @@ import {
   type HrSearchResult,
 } from '../lib/hrSearchIndex';
 import type {
+  HrCommunicationImportRequest,
   HrCommunicationWorkspaceSnapshot,
   HrInterviewWorkspaceSnapshot,
+  HrProcessImportRequest,
   HrProcessWorkspaceSnapshot,
   HrRequirementsWorkspaceSnapshot,
 } from '../lib/hrWorkspaceData';
 import { buildHrWorkspaceReadModel } from '../lib/hrWorkspaceData';
+import type { HrMocefApplyContext, HrMocefApplyPlan } from '../lib/mocef/hr/importApplyPlan';
 import Badge from './ui/Badge';
 import Card from './ui/Card';
 import HrDemoOverview from './HrDemoOverview';
@@ -68,6 +71,10 @@ const HrWorkspaceShell = ({ onBackToCareer, active = true }: Props) => {
   const [interviewSnapshot, setInterviewSnapshot] = useState<HrInterviewWorkspaceSnapshot | undefined>();
   const [processSnapshot, setProcessSnapshot] = useState<HrProcessWorkspaceSnapshot | undefined>();
   const [communicationSnapshot, setCommunicationSnapshot] = useState<HrCommunicationWorkspaceSnapshot | undefined>();
+  const [processImportRequest, setProcessImportRequest] = useState<HrProcessImportRequest | null>(null);
+  const [communicationImportRequest, setCommunicationImportRequest] = useState<HrCommunicationImportRequest | null>(null);
+  const processImportGeneration = useRef(0);
+  const communicationImportGeneration = useRef(0);
   const [overviewSnapshot, setOverviewSnapshot] = useState<HrDemoSnapshot>(createHrDemoSnapshot);
   const [selectionResetRequest, setSelectionResetRequest] = useState({ generation: 0, datasetIds: [] as string[] });
   const invalidateResetDatasets = (datasetIds: string[]) => {
@@ -80,6 +87,31 @@ const HrWorkspaceShell = ({ onBackToCareer, active = true }: Props) => {
     process: processSnapshot,
     communication: communicationSnapshot,
   }), [jobDescriptionDraft, requirementsSnapshot, interviewSnapshot, processSnapshot, communicationSnapshot]);
+  const hrMocefApplyContext = useMemo<HrMocefApplyContext>(() => ({
+    jobDescription: jobDescriptionDraft,
+    process: processSnapshot,
+    communication: communicationSnapshot,
+  }), [jobDescriptionDraft, processSnapshot, communicationSnapshot]);
+  const handleApplyHrMocefImport = useCallback((plan: HrMocefApplyPlan): boolean => {
+    if (!plan.canApply || !plan.application) return false;
+    const command = plan.application;
+    if (command.jobDescription) setJobDescriptionDraft(command.jobDescription);
+    if (command.process) {
+      processImportGeneration.current += 1;
+      setProcessImportRequest({
+        generation: processImportGeneration.current,
+        ...command.process,
+      });
+    }
+    if (command.communication) {
+      communicationImportGeneration.current += 1;
+      setCommunicationImportRequest({
+        generation: communicationImportGeneration.current,
+        templates: command.communication.templates,
+      });
+    }
+    return true;
+  }, []);
   const [activeSection, setActiveSection] = useState(
     HR_DEFAULT_NAVIGATION_SECTION.id
   );
@@ -352,7 +384,7 @@ const HrWorkspaceShell = ({ onBackToCareer, active = true }: Props) => {
               />
             </div>
             <div data-hr-module="processManagement" tabIndex={-1} hidden={activeSection !== 'processManagement'} inert={activeSection !== 'processManagement'}>
-              <HrProcessWorkspace onSnapshotChange={setProcessSnapshot} onDatasetsReset={invalidateResetDatasets} />
+              <HrProcessWorkspace importRequest={processImportRequest} onSnapshotChange={setProcessSnapshot} onDatasetsReset={invalidateResetDatasets} />
             </div>
             <div data-hr-module="hrIntelligence" tabIndex={-1} hidden={activeSection !== 'hrIntelligence'} inert={activeSection !== 'hrIntelligence'}>
               <HrRequirementsWorkspace
@@ -378,7 +410,7 @@ const HrWorkspaceShell = ({ onBackToCareer, active = true }: Props) => {
               </details>
             </div>
             <div data-hr-module="communication" tabIndex={-1} hidden={activeSection !== 'communication'} inert={activeSection !== 'communication'}>
-              <HrCommunicationWorkspace onSnapshotChange={setCommunicationSnapshot} onDatasetsReset={invalidateResetDatasets} searchNavigationRequest={searchNavigationRequest} />
+              <HrCommunicationWorkspace importRequest={communicationImportRequest} onSnapshotChange={setCommunicationSnapshot} onDatasetsReset={invalidateResetDatasets} searchNavigationRequest={searchNavigationRequest} />
             </div>
             <div data-hr-module="dataExchange" tabIndex={-1} hidden={activeSection !== 'dataExchange'} inert={activeSection !== 'dataExchange'}>
               <HrDataWorkspace
@@ -387,6 +419,8 @@ const HrWorkspaceShell = ({ onBackToCareer, active = true }: Props) => {
                 onNavigate={handleSelect}
                 selectionResetRequest={selectionResetRequest}
                 active={active && activeSection === 'dataExchange'}
+                applyContext={hrMocefApplyContext}
+                onApplyImport={handleApplyHrMocefImport}
               />
             </div>
             {!isFunctionalActiveModule ? (

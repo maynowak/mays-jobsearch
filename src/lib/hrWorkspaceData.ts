@@ -46,6 +46,27 @@ export interface HrCommunicationWorkspaceSnapshot {
   selectedTemplateId: HrCommunicationTemplateId;
 }
 
+/** Local, validated W4 MOCEF import patch for the process workspace (in memory only). */
+export interface HrProcessImportRequest {
+  generation: number;
+  original?: HrProcessDraft;
+  proposal?: HrProcessDraft;
+  deadlineDraft?: HrDeadlineDraft;
+}
+
+/** Local, validated W4 MOCEF import patch for the communication workspace (in memory only). */
+export interface HrCommunicationImportTemplate {
+  templateId: HrCommunicationTemplateId;
+  subject: string;
+  body: string;
+  placeholderValues: Record<string, string>;
+}
+
+export interface HrCommunicationImportRequest {
+  generation: number;
+  templates: HrCommunicationImportTemplate[];
+}
+
 export interface HrWorkspaceDataSnapshot {
   jobDescription: HrJobDescriptionDraft;
   requirements?: HrRequirementsWorkspaceSnapshot;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useLang } from '../i18n';
 import { fileSizeLocale, formatFileSize } from '../lib/fileSize';
 import {
@@ -7,19 +7,36 @@ import {
   type HrMocefImportAnalysis,
   type HrMocefImportErrorCode,
 } from '../lib/mocef/hr/importAnalysis';
+import {
+  planHrMocefImportApplication,
+  type HrMocefApplyContext,
+  type HrMocefApplyEntry,
+  type HrMocefApplyPlan,
+  type HrMocefApplyStatus,
+} from '../lib/mocef/hr/importApplyPlan';
 import { HR_MOCEF_CATEGORIES, type HrMocefCategory } from '../lib/mocef/hr/types';
+import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 
 interface Props {
   active: boolean;
   resetGeneration: number;
+  applyContext?: HrMocefApplyContext;
+  onApplyImport?: (plan: HrMocefApplyPlan) => boolean;
 }
 
 type ImportState =
-  | { kind: 'idle'; notice?: 'cancelled' }
+  | { kind: 'idle'; notice?: 'cancelled' | 'applied' }
   | { kind: 'choosing' }
   | { kind: 'reading'; fileName: string; fileSize: number }
   | { kind: 'error'; fileName: string; fileSize: number; stage: 'INVALID_FILE' | 'INVALID_FORMAT' | 'INVALID_CONTRACT'; code: HrMocefImportErrorCode }
   | { kind: 'ready'; analysis: HrMocefImportAnalysis };
+
+const APPLY_STATUS_LABELS: Record<HrMocefApplyStatus, string> = {
+  NEU: 'NEU',
+  UNVERAENDERT: 'UNVERÄNDERT',
+  KONFLIKT: 'KONFLIKT',
+  NICHT_UEBERNEHMBAR: 'NICHT ÜBERNEHMBAR',
+};
 
 const CATEGORY_LABEL_KEYS: Record<HrMocefCategory, string> = {
   'HR-JOB': 'workspace.hr.nav.recruiting',
@@ -50,25 +67,57 @@ const errorKey = (stage: ImportFailureStage, code: HrMocefImportErrorCode): stri
   return 'workspace.hr.dataWorkspace.import.error.invalidFormat';
 };
 
-export default function HrMocefImportSection({ active, resetGeneration }: Props) {
+const formatApplyValue = (value: unknown): string => {
+  if (value === undefined) return '—';
+  if (typeof value === 'string') return value;
+  try {
+    return JSON.stringify(value, null, 2) ?? String(value);
+  } catch {
+    return String(value);
+  }
+};
+
+const applyEntryFieldLabel = (
+  entry: HrMocefApplyEntry,
+  t: (key: string, vars?: Record<string, string | number>) => string,
+): string =>
+  entry.field === 'dataset'
+    ? t('workspace.hr.dataWorkspace.import.apply.field.dataset')
+    : entry.field;
+
+export default function HrMocefImportSection({
+  active,
+  resetGeneration,
+  applyContext,
+  onApplyImport,
+}: Props) {
   const { t, lang } = useLang();
   const [state, setState] = useState<ImportState>({ kind: 'idle' });
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [applyError, setApplyError] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const readEpoch = useRef(0);
   const fileDialogPending = useRef(false);
   const lastResetGeneration = useRef(resetGeneration);
   const cancelFocusTimer = useRef<number | null>(null);
+  const applyGuard = useRef(false);
 
-  const clearState = (notice?: 'cancelled') => {
+  const clearState = (notice?: 'cancelled' | 'applied') => {
     readEpoch.current += 1;
     fileDialogPending.current = false;
+    applyGuard.current = false;
     if (cancelFocusTimer.current !== null) {
       window.clearTimeout(cancelFocusTimer.current);
       cancelFocusTimer.current = null;
     }
     if (inputRef.current) inputRef.current.value = '';
+    setConfirmOpen(false);
+    setApplyError(false);
     setState({ kind: 'idle', ...(notice ? { notice } : {}) });
   };
+
+  useAccessibleDialog(dialogRef, confirmOpen, () => setConfirmOpen(false));
 
   useEffect(() => {
     if (resetGeneration <= lastResetGeneration.current) return;
@@ -100,15 +149,26 @@ export default function HrMocefImportSection({ active, resetGeneration }: Props)
     };
   }, []);
 
+  const applyPlan = useMemo(() => {
+    if (state.kind !== 'ready' || !applyContext || !onApplyImport) return null;
+    return planHrMocefImportApplication(state.analysis.document, applyContext);
+  }, [state, applyContext, onApplyImport]);
+
   const handleFileClick = () => {
     readEpoch.current += 1;
     fileDialogPending.current = true;
+    applyGuard.current = false;
+    setConfirmOpen(false);
+    setApplyError(false);
     setState({ kind: 'choosing' });
   };
 
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
     fileDialogPending.current = false;
+    applyGuard.current = false;
+    setConfirmOpen(false);
+    setApplyError(false);
     if (cancelFocusTimer.current !== null) {
       window.clearTimeout(cancelFocusTimer.current);
       cancelFocusTimer.current = null;
@@ -141,7 +201,34 @@ export default function HrMocefImportSection({ active, resetGeneration }: Props)
     }
   };
 
+  const handleConfirmApply = () => {
+    if (!applyPlan || !applyPlan.canApply || !onApplyImport || applyGuard.current) return;
+    applyGuard.current = true;
+    let applied = false;
+    try {
+      applied = onApplyImport(applyPlan);
+    } catch {
+      applied = false;
+    }
+    if (applied) {
+      clearState('applied');
+      applyGuard.current = true;
+    } else {
+      applyGuard.current = false;
+      setConfirmOpen(false);
+      setApplyError(true);
+    }
+  };
+
   const fileSizeText = (size: number): string => formatFileSize(size, fileSizeLocale(lang));
+  const applySummaryText = applyPlan
+    ? t('workspace.hr.dataWorkspace.import.apply.summary', {
+      newCount: applyPlan.summary.new,
+      unchangedCount: applyPlan.summary.unchanged,
+      conflictCount: applyPlan.summary.conflict,
+      notApplicableCount: applyPlan.summary.notApplicable,
+    })
+    : '';
 
   return (
     <section className="hr-data-workspace__import" aria-labelledby="hr-data-workspace-import-title" data-hr-import>
@@ -170,8 +257,12 @@ export default function HrMocefImportSection({ active, resetGeneration }: Props)
       {state.kind === 'reading' ? (
         <p className="field-hint" role="status" data-hr-import-status="reading">{t('workspace.hr.dataWorkspace.import.reading', { fileName: state.fileName })}</p>
       ) : null}
-      {state.kind === 'idle' && state.notice === 'cancelled' ? (
-        <p className="field-hint" role="status" data-hr-import-status="cancelled">{t('workspace.hr.dataWorkspace.import.cancelled')}</p>
+      {state.kind === 'idle' && state.notice ? (
+        <p className="field-hint" role="status" data-hr-import-status={state.notice}>
+          {t(state.notice === 'cancelled'
+            ? 'workspace.hr.dataWorkspace.import.cancelled'
+            : 'workspace.hr.dataWorkspace.import.applied')}
+        </p>
       ) : null}
 
       {state.kind === 'error' ? (
@@ -217,7 +308,9 @@ export default function HrMocefImportSection({ active, resetGeneration }: Props)
               </li>
             </ul>
             <p className="field-hint" role="status" data-hr-import-read-only-result>
-              {t('workspace.hr.dataWorkspace.import.readOnlyResult')}
+              {t(applyPlan
+                ? 'workspace.hr.dataWorkspace.import.previewOnlyResult'
+                : 'workspace.hr.dataWorkspace.import.readOnlyResult')}
             </p>
           </section>
 
@@ -235,6 +328,84 @@ export default function HrMocefImportSection({ active, resetGeneration }: Props)
                   </li>
                 ))}
               </ul>
+            </section>
+          ) : null}
+
+          {applyPlan ? (
+            <section className="hr-data-workspace__import-apply" aria-labelledby="hr-mocef-import-apply-title" data-hr-import-apply-plan>
+              <h4 id="hr-mocef-import-apply-title">{t('workspace.hr.dataWorkspace.import.apply.title')}</h4>
+              <p className="field-hint">{t('workspace.hr.dataWorkspace.import.apply.hint')}</p>
+              {applyPlan.recomputedCategories.length > 0 ? (
+                <p className="field-hint" data-hr-import-apply-recomputed>
+                  {t('workspace.hr.dataWorkspace.import.apply.derivedHint', {
+                    categories: applyPlan.recomputedCategories.map((category) => t(CATEGORY_LABEL_KEYS[category])).join(', '),
+                  })}
+                </p>
+              ) : null}
+              <p className="field-hint" data-hr-import-apply-summary>{applySummaryText}</p>
+              <ul className="hr-data-workspace__import-apply-list">
+                {applyPlan.entries.map((entry) => (
+                  <li
+                    key={entry.key}
+                    data-hr-import-apply-entry={entry.status}
+                    data-hr-import-apply-blocking={entry.blocking ? 'true' : 'false'}
+                  >
+                    <div className="hr-data-workspace__import-apply-heading">
+                      <strong data-hr-import-apply-status>{APPLY_STATUS_LABELS[entry.status]}</strong>
+                      <span>
+                        {t(CATEGORY_LABEL_KEYS[entry.category])} · {entry.datasetId} · {applyEntryFieldLabel(entry, t)}
+                      </span>
+                    </div>
+                    {entry.reason ? (
+                      <p
+                        className="field-hint"
+                        data-hr-import-apply-reason={entry.reason}
+                      >
+                        {t(`workspace.hr.dataWorkspace.import.apply.reason.${entry.reason}`)}
+                      </p>
+                    ) : null}
+                    {entry.before !== undefined || entry.after !== undefined ? (
+                      <dl className="hr-data-workspace__import-apply-diff">
+                        <div>
+                          <dt>{t('workspace.hr.dataWorkspace.import.apply.before')}</dt>
+                          <dd><pre>{formatApplyValue(entry.before)}</pre></dd>
+                        </div>
+                        <div>
+                          <dt>{t('workspace.hr.dataWorkspace.import.apply.after')}</dt>
+                          <dd><pre>{formatApplyValue(entry.after)}</pre></dd>
+                        </div>
+                      </dl>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+              {!applyPlan.canApply && applyPlan.blockedReason ? (
+                <p
+                  className="hr-data-workspace__import-apply-blocked"
+                  role="status"
+                  data-hr-import-apply-blocked={applyPlan.blockedReason}
+                >
+                  {t(`workspace.hr.dataWorkspace.import.apply.blocked.${applyPlan.blockedReason}`)}
+                </p>
+              ) : null}
+              {applyError ? (
+                <p className="hr-data-workspace__import-apply-blocked" role="alert" data-hr-import-apply-error>
+                  {t('workspace.hr.dataWorkspace.import.apply.error')}
+                </p>
+              ) : null}
+              <button
+                type="button"
+                className="letter-btn"
+                data-hr-import-apply-button
+                data-dialog-return-focus
+                disabled={!applyPlan.canApply}
+                onClick={() => {
+                  setApplyError(false);
+                  setConfirmOpen(true);
+                }}
+              >
+                {t('workspace.hr.dataWorkspace.import.apply.button')}
+              </button>
             </section>
           ) : null}
 
@@ -265,6 +436,45 @@ export default function HrMocefImportSection({ active, resetGeneration }: Props)
           <button type="button" className="btn-ghost" onClick={() => clearState()} data-hr-import-clear>
             {t('workspace.hr.dataWorkspace.import.clear')}
           </button>
+
+          {applyPlan && confirmOpen ? (
+            <div className="hr-data-workspace__export-dialog-backdrop">
+              <div
+                ref={dialogRef}
+                className="hr-data-workspace__export-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="hr-mocef-apply-dialog-title"
+                aria-describedby="hr-mocef-apply-dialog-body"
+                tabIndex={-1}
+                data-hr-import-apply-dialog
+              >
+                <h3 id="hr-mocef-apply-dialog-title">{t('workspace.hr.dataWorkspace.import.apply.dialogTitle')}</h3>
+                <p id="hr-mocef-apply-dialog-body">
+                  {t('workspace.hr.dataWorkspace.import.apply.dialogBody', { summary: applySummaryText })}
+                </p>
+                <div className="hr-data-workspace__export-dialog-actions">
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    data-dialog-initial-focus
+                    data-hr-import-apply-cancel
+                    onClick={() => setConfirmOpen(false)}
+                  >
+                    {t('workspace.hr.dataWorkspace.import.apply.dialogCancel')}
+                  </button>
+                  <button
+                    type="button"
+                    className="letter-btn"
+                    data-hr-import-apply-confirm
+                    onClick={handleConfirmApply}
+                  >
+                    {t('workspace.hr.dataWorkspace.import.apply.dialogConfirm')}
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : null}
         </>
       ) : null}
     </section>

@@ -12,11 +12,12 @@ import {
   validateHrCommunicationTemplate,
 } from '../lib/hrCommunicationTemplates';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
-import type { HrCommunicationWorkspaceSnapshot } from '../lib/hrWorkspaceData';
+import type { HrCommunicationImportRequest, HrCommunicationWorkspaceSnapshot } from '../lib/hrWorkspaceData';
 import { hrSearchTemplateIdFromSourceId, type HrSearchNavigationRequest } from '../lib/hrSearchIndex';
 
 interface Props {
   initialTemplateId?: HrCommunicationTemplateId;
+  importRequest?: HrCommunicationImportRequest | null;
   onSnapshotChange?: (snapshot: HrCommunicationWorkspaceSnapshot) => void;
   onDatasetsReset?: (datasetIds: string[]) => void;
   searchNavigationRequest?: HrSearchNavigationRequest | null;
@@ -36,7 +37,7 @@ const findTemplate = (
 ): HrCommunicationTemplate =>
   templates.find((template) => template.id === id) ?? templates[0];
 
-export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshotChange, onDatasetsReset, searchNavigationRequest }: Props) {
+export default function HrCommunicationWorkspace({ initialTemplateId, importRequest, onSnapshotChange, onDatasetsReset, searchNavigationRequest }: Props) {
   const { lang, t } = useLang();
   const templates = useMemo(() => createHrCommunicationTemplates(lang), [lang]);
   const [selectedId, setSelectedId] = useState<HrCommunicationTemplateId>(
@@ -75,6 +76,8 @@ export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshot
   useAccessibleDialog(resetDialogRef, resetConfirmationOpen, () => setResetConfirmationOpen(false));
   const previousTemplatesRef = useRef(new Map(templates.map((item) => [item.id, item])));
   const languageRef = useRef(lang);
+  const importPinnedTemplateIdsRef = useRef(new Set<HrCommunicationTemplateId>());
+  const lastImportRequestGeneration = useRef(0);
 
   useEffect(() => {
     if (languageRef.current === lang) return;
@@ -90,6 +93,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshot
         const previous = previousTemplatesRef.current.get(id);
         const next = nextById.get(id);
         if (!existing || !previous || !next) return;
+        if (importPinnedTemplateIdsRef.current.has(id)) return;
         localized[id] = {
           subject: existing.subject === previous.subject ? next.subject : existing.subject,
           body: existing.body === previous.body ? next.body : existing.body,
@@ -105,6 +109,26 @@ export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshot
     languageRef.current = lang;
     setCopyState('idle');
   }, [lang, templates]);
+
+  // W4 MOCEF apply: the shell sends only prevalidated, conflict-free drafts.
+  // Updates are local component state and never persisted or sent.
+  useEffect(() => {
+    if (!importRequest || importRequest.generation <= lastImportRequestGeneration.current) return;
+    lastImportRequestGeneration.current = importRequest.generation;
+    setDraftsByTemplate((current) => {
+      const next = { ...current };
+      for (const update of importRequest.templates) {
+        next[update.templateId] = {
+          subject: update.subject,
+          body: update.body,
+          values: { ...update.placeholderValues },
+        };
+        importPinnedTemplateIdsRef.current.add(update.templateId);
+      }
+      return next;
+    });
+    setCopyState('idle');
+  }, [importRequest]);
 
   const updateDraft = (patch: Partial<EditableTemplateFields>) => {
     setDraftsByTemplate((current) => ({
@@ -149,6 +173,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshot
   };
 
   const resetCurrentTemplate = () => {
+    importPinnedTemplateIdsRef.current.delete(selectedId);
     setDraftsByTemplate((current) => ({
       ...current,
       [selectedId]: {

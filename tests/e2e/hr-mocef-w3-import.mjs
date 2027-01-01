@@ -331,7 +331,12 @@ try {
     await page.locator('[data-hr-import-contract-status="VALID"]').waitFor({ state: 'visible' });
     assert.ok(await shellWorkspace.getByRole('status').count() > 0, `${language}: preview result is announced as status`);
     assert.equal(await jobTitle.inputValue(), draftBefore, `${language}: import preview does not mutate native HR job draft`);
-    assert.equal(await shellWorkspace.getByRole('button', { name: /apply|replace|merge/i }).count(), 0, `${language}: W3 has no Apply control in regular HR shell`);
+    // W4 adds an explicit preview/apply gate to the real HR shell. This conflicting
+    // preview remains blocked and never changes any local draft before confirmation.
+    await shellWorkspace.locator('[data-hr-import-apply-plan]').waitFor({ state: 'visible' });
+    assert.equal(await shellWorkspace.locator('[data-hr-import-apply-entry="KONFLIKT"]').count() > 0, true, `${language}: shell W4 preview exposes conflict`);
+    assert.equal(await shellWorkspace.locator('[data-hr-import-apply-button]').isDisabled(), true, `${language}: conflicting shell preview keeps Apply disabled`);
+    assert.equal(await jobTitle.inputValue(), draftBefore, `${language}: W4 shell preview still does not mutate native HR job draft`);
     const shellAfterImport = {
       api: apiRequests.length,
       external: externalRequests.length,
@@ -351,12 +356,13 @@ try {
     assert.equal(await page.locator('[data-hr-module="dataExchange"] [data-hr-import-content]').count(), 0, `${language}: Career/HR switch does not restore sensitive preview`);
     results.importScenarios.push({
       language,
-      scenario: 'regular-hr-shell-no-draft-write-module-and-workspace-reset',
+      scenario: 'regular-hr-shell-w4-preview-conflict-no-draft-write-module-and-workspace-reset',
       result: 'PASS',
       apiRequestsDuringImport: shellAfterImport.api - shellBaseline.api,
       externalRequestsDuringImport: shellAfterImport.external - shellBaseline.external,
       storageWritesDuringImport: shellAfterImport.storage - shellBaseline.storage,
       nativeDraftUnchanged: true,
+      conflictApplyDisabled: true,
       previewNotRestored: true,
     });
     await context.close();

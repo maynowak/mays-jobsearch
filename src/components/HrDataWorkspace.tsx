@@ -11,6 +11,7 @@ import {
 import { buildHrMocefExchange } from '../lib/mocef/hr/exportBuilder';
 import type { HrMocefBuildMetadata, HrMocefExportSelection } from '../lib/mocef/hr/exportSelection';
 import { collectHrMocefReferenceWarnings } from '../lib/mocef/hr/exportReferenceWarnings';
+import type { HrMocefApplyContext, HrMocefApplyPlan } from '../lib/mocef/hr/importApplyPlan';
 import { serializeHrMocefJson, serializeHrMocefMarkdown } from '../lib/mocef/hr/serializer';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 import HrMocefImportSection from './HrMocefImportSection';
@@ -21,6 +22,8 @@ interface Props {
   onNavigate: (sectionId: string) => void;
   selectionResetRequest: { generation: number; datasetIds: string[] };
   active?: boolean;
+  applyContext?: HrMocefApplyContext;
+  onApplyImport?: (plan: HrMocefApplyPlan) => boolean;
 }
 
 type ExportFormat = 'json' | 'markdown';
@@ -162,7 +165,15 @@ function triggerDownload(fileName: string, content: string, mimeType: string): v
   }
 }
 
-export default function HrDataWorkspace({ datasets, relationships, onNavigate, selectionResetRequest, active = true }: Props) {
+export default function HrDataWorkspace({
+  datasets,
+  relationships,
+  onNavigate,
+  selectionResetRequest,
+  active = true,
+  applyContext,
+  onApplyImport,
+}: Props) {
   const { lang, t } = useLang();
   const [activeCategory, setActiveCategory] = useState<HrMocefCategory>('HR-JOB');
   const [selectedCategories, setSelectedCategories] = useState<Set<HrMocefCategory>>(() => new Set());
@@ -825,7 +836,12 @@ export default function HrDataWorkspace({ datasets, relationships, onNavigate, s
           </div>
         ) : null}
       </section>
-      <HrMocefImportSection active={active} resetGeneration={selectionResetRequest.generation} />
+      <HrMocefImportSection
+        active={active}
+        resetGeneration={selectionResetRequest.generation}
+        applyContext={applyContext}
+        onApplyImport={onApplyImport}
+      />
     </section>
   );
 }
