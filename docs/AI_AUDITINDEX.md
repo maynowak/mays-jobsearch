@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 978 |
-| Einträge mit Report-Verweis | 930 |
-| Verknüpfte Reports | 889 |
+| Log-Einträge | 979 |
+| Einträge mit Report-Verweis | 931 |
+| Verknüpfte Reports | 890 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -1097,3 +1097,4 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2027-01-01 | OD-W6-03 | **DIAGNOSED / ROOT CAUSE CONFIRMED / MINIMAL TEST-ONLY FIX / TARGETED TEST 6/6 PASS / FULL SUITE NOT REPEATED / OWNER ACCEPTANCE PENDING**. | docs/reports/OD-W6-03-REDIS-HOOK-DIAGNOSIS-REPORT.md |
 | 2027-01-01 | OD-W6-04 | **W3/W4/W5/W6 OWNER ACCEPTANCE ACCEPTED FOR DOCUMENTED LOCAL MOCEF SCOPE / RESIDUALS RECORDED AS DECIDED / RELEASE NOT AUTHORIZED**. | docs/reports/OD-W6-04-OWNER-ACCEPTANCE-DECISION-REPORT.md |
 | 2027-01-01 | OD-W6-05 | **D10 APPROVED / FULL_TEST_SUITE PASS AT EXACT HEAD / EXISTING W3-W6 AND OD-W6-02/03/04 EVIDENCE REUSED**. | docs/reports/OD-W6-05-FULL-SUITE-OWNER-DECISION-REPORT.md |
+| 2027-01-01 | D11b | **CHANGELOG RECOVERY DOCUMENTED / PR 189 REMAINS DRAFT / NO RELEASE OR MERGE AUTHORIZATION**. | docs/reports/D11b-PR-189-CHANGELOG-RECOVERY-REPORT.md |

@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2228,
-    "topLevelReports": 889,
+    "reportFilesTotal": 2229,
+    "topLevelReports": 890,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398969498
+    "bytes": 398973565
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 842,
+      "entries": 843,
       "firstEntry": "2026-01-07",
       "lastEntry": "2027-01-01",
-      "reportRefs": 879,
+      "reportRefs": 880,
       "prs": [
         1,
         2,
@@ -116,7 +116,8 @@
         184,
         186,
         187,
-        188
+        188,
+        189
       ]
     },
     "missingReports": [
@@ -1642,7 +1643,7 @@
     ]
   },
   "linkCheck": {
-    "files": 1049,
+    "files": 1050,
     "links": 576,
     "localLinks": 423,
     "broken": [
@@ -4690,6 +4691,30 @@
       "flags": [
         "no-status-marker",
         "category-preserved-from-index"
+      ]
+    },
+    {
+      "path": "docs/reports/D11b-PR-189-CHANGELOG-RECOVERY-REPORT.md",
+      "bytes": 4067,
+      "contentHash": "1e3700dfeda96293",
+      "title": "D11b — PR #189 Changelog & Classification Recovery Report",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        189
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2027-01-01 · D11b"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {
