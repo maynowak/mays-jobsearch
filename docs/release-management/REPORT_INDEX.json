@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2225,
-    "topLevelReports": 886,
+    "reportFilesTotal": 2226,
+    "topLevelReports": 887,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398950961
+    "bytes": 398958250
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 839,
+      "entries": 840,
       "firstEntry": "2026-01-07",
       "lastEntry": "2027-01-01",
-      "reportRefs": 876,
+      "reportRefs": 877,
       "prs": [
         1,
         2,
@@ -1640,7 +1640,7 @@
     ]
   },
   "linkCheck": {
-    "files": 1046,
+    "files": 1047,
     "links": 576,
     "localLinks": 423,
     "broken": [
@@ -17548,6 +17548,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-09-29 · NEW-SOURCES-EMPTY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/OD-W6-03-REDIS-HOOK-DIAGNOSIS-REPORT.md",
+      "bytes": 7289,
+      "contentHash": "adafdf6baf7affcf",
+      "title": "OD-W6-03 — Targeted Redis Hook Diagnosis Report",
+      "category": "diagnosis",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2027-01-01 · OD-W6-03"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
