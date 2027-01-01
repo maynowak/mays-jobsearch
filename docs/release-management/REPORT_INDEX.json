@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2221,
-    "topLevelReports": 882,
+    "reportFilesTotal": 2225,
+    "topLevelReports": 886,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398817431
+    "bytes": 398950961
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 833,
+      "entries": 839,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-30",
-      "reportRefs": 872,
+      "lastEntry": "2027-01-01",
+      "reportRefs": 876,
       "prs": [
         1,
         2,
@@ -148,7 +148,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1196,
+      "tokens": 1202,
       "verified": true,
       "numericRunOrDeploymentIds": 112,
       "uuidFragments": 81,
@@ -379,6 +379,7 @@
       "1ed3312": "verified",
       "1f9cb23": "verified",
       "1fae4857": "verified",
+      "1ff250da65955e36356b20ee01fe07950bc672fd": "verified",
       "2029a4e": "verified",
       "206d26e": "verified",
       "21609f3": "verified",
@@ -527,6 +528,7 @@
       "42d690e": "verified",
       "42da25b0": "verified",
       "430f0da": "verified",
+      "4311d03f6c82846a515bb413e0ddd50cfb977e24": "verified",
       "431f938": "verified",
       "4364eab": "verified",
       "438fa4f": "crossRepoRis",
@@ -659,6 +661,7 @@
       "51d97eae1de34f3acc13f2536afd64e54520be10": "verified",
       "529bc84": "verified",
       "5352ae9": "verified",
+      "5371e26d21b4114ffba7c33a08d339b8beb8a345": "verified",
       "53a0975": "verified",
       "53bcc0a": "contentHashAbbreviations",
       "53c9926": "verified",
@@ -676,6 +679,8 @@
       "5545df8d5a6730d9e07d28cbd7f8fb99553efc44": "verified",
       "559cd55": "verified",
       "55d3d8bc": "verified",
+      "56c67218": "verified",
+      "56c67218e16d25c1a861d4790eb9ba170a01e472": "verified",
       "5739cb31": "verified",
       "579b5b9": "verified",
       "57ca9fe": "verified",
@@ -804,6 +809,7 @@
       "7ba58b5": "verified",
       "7ba790c": "verified",
       "7baee3ce": "uuidFragments",
+      "7bdb042dd56cbddf8ab6bcf68711f28d5ff7cb91": "verified",
       "7c13d6ff0256c8c23c2bf3b1d818484eb2ad0eb8": "verified",
       "7c27ec7": "verified",
       "7d079cb6": "verified",
@@ -1535,6 +1541,8 @@
       "docs/reports/JM-SEO-PRODUCT-PAGES-03.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-04.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md",
+      "docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-FINAL-REPORT.md",
+      "docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-W6-INDEPENDENT-REVIEW.md",
       "docs/reports/MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01.md",
       "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md",
       "docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P4-REMEDIATION-REVIEW.md",
@@ -1632,7 +1640,7 @@
     ]
   },
   "linkCheck": {
-    "files": 1042,
+    "files": 1046,
     "links": 576,
     "localLinks": 423,
     "broken": [
@@ -15911,6 +15919,99 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-11-07 · JM-RIS-PRIVACY-RG09-PREVIEW-QA-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md",
+      "bytes": 66445,
+      "contentHash": "5f496d4226eb24c7",
+      "title": "M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 — Execution Log",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2027-01-01",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        184
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-31 · M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01",
+        "2027-01-01 · M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-FINAL-REPORT.md",
+      "bytes": 15441,
+      "contentHash": "4b2a132002e3c8c6",
+      "title": "M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 — Final Local Report",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2027-01-01 · M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-W6-INDEPENDENT-REVIEW.md",
+      "bytes": 15521,
+      "contentHash": "e7690569c0ceed3e",
+      "title": "M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-W6 — Independent Read-Only Review",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2027-01-01",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2027-01-01 · M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-W6-REVIEW-AND-RELEASE-READINESS-REPORT.md",
+      "bytes": 36123,
+      "contentHash": "38b5ea1a670bf603",
+      "title": "M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-W6 — Independent Review and Local Release Readiness",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-24",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        184
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2027-01-01 · M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

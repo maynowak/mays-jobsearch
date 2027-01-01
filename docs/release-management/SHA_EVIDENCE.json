@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "316e549192d35bd95bf6fe60598daf694a8cb31bde2c0808a26bc663d4e901a2",
-  "reviewReason": "JM-HR-UX-SEARCH-NAVIGATION-02: record evidence closure and integration readiness report"
+  "shaTokenEvidenceSha256": "bdb97119dff001ac7b32a07683c62e1eeeebc5e232b2c759aa636fa0843d3e7d",
+  "reviewReason": "OD-W6-02: accept reviewed release-report evidence after OD-W6-01 controlled publication of feature and docs evidence branches"
 }
