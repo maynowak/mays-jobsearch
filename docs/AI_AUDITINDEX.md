@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 973 |
-| Einträge mit Report-Verweis | 925 |
-| Verknüpfte Reports | 883 |
+| Log-Einträge | 974 |
+| Einträge mit Report-Verweis | 926 |
+| Verknüpfte Reports | 884 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -1090,3 +1090,4 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-31 | M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 | **SECURITY BYPASS REPRODUCED / HR INPUT HARDENED / 18 TARGETED HR + CAREER PARSER TESTS PASS / GATE PASS** — prior `parseHrMocefJson` accepted a root `__proto__` carrying a valid exchange as its prototype, allowing inherited contract fields past own-key checks. The existing strict parser gained an opt-in safe object-key mode enabled only by `parseHrMocefJson`; default shared Career/Application parser behavior is unchanged. | docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md |
 | 2027-01-01 | M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 | **IMPLEMENTED / VERIFIED LOCAL / W3-AC-01..24 PASS_FOR_DEFINED_READ_ONLY_SCOPE / OWNER ACCEPTANCE PENDING** — file selection, strict UTF-8/1-MiB/extension rules, existing parser/validator reuse, limited semantic findings, local preview and lifecycle reset integrated in existing `HrDataWorkspace`; no W4 Apply code yet. | docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md |
 | 2027-01-01 | M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 | **IMPLEMENTED / VERIFIED LOCAL / W4-AC-01..18 PASS_FOR_DEFINED_FOUR_CATEGORY_SCOPE / OWNER ACCEPTANCE PENDING** — deterministic pure planner maps only `HR-JOB`, `HR-PROC` original/proposal, `HR-DEAD` and `HR-COM`; derived `HR-REQ`/`HR-NW`/`HR-INT`/`HR-APP`/`HR-REP` remain nonblocking `NICHT ÜBERNEHMBAR` and are never imported authoritatively. `MOCEF-GAP-05` remains OPEN. | docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md |
+| 2027-01-01 | M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 | **IMPLEMENTED / VERIFIED LOCAL / W5 TECHNICAL GATE PASS_FOR_DEFINED_LOCAL_SCOPE / OWNER ACCEPTANCE PENDING** — `tests/e2e/hr-mocef-w5-integrated.mjs` PASS in 12 DE/EN×320–1440 cells using actual W2-export-generated synthetic source: W3 contract preview, 5 derived `NICHT ÜBERNEHMBAR` entries, keyboard Enter/Escape cancel without mutation, keyboard Tab/Enter atomic apply, local export→re-import `NO_CHANGES`, live DE↔EN switch preserved imported job/requirements/process/deadline/communication values, Career hidden/inert and HR visible, 0 overflow, 0 API/external/disallowed storage writes, 0 console/page errors. | docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-FINAL-REPORT.md |

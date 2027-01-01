@@ -5,17 +5,17 @@
 | Field | Value |
 | --- | --- |
 | Task ID | `M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01` |
-| Subtask ID | `CHECKPOINT_3_W4_GATED_IN_MEMORY_APPLY` |
+| Subtask ID | `CHECKPOINT_4_W5_INTEGRATED_FINAL` |
 | Work branch | `feature/jm-mocef-import-export-completion-01` |
 | Worktree | `/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jm-mocef-import-export-completion-01` |
 | Base commit | `1ff250da65955e36356b20ee01fe07950bc672fd` |
 | Agent role | Commander / sequential implementation owner |
-| Actual model | `openai/gpt-6-luna` |
+| Actual model | `opencode/deepseek-v4.1-flash-free` (`DeepSeek V4.1 Flash 1214 Free`) for final W5 verification; W3/W4 checkpoints recorded `openai/gpt-6-luna` |
 | Session / run ID | `ses_d47e42ce5ffejfPhQXZb5Zdc1r` |
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN` — no managed controller model call was launched; `ALLOW_EXTRA_BILLING=false` |
 | Review verdict | `NOT_REVIEWED` |
-| Checkpoint and resume point | owner registration docs commit `56c67218…`; security checkpoint `1f590084f0f7a01b60832c87a556361e7d05148d`; signed W3 checkpoint `5371e26d21b4114ffba7c33a08d339b8beb8a345` / Tree `0ea7ee60819576d99a291b92b8d2fd3a4c3b8660`; this W4 local checkpoint is the next signed commit; resume at W5 integrated tests/browser/accessibility acceptance |
+| Checkpoint and resume point | owner registration docs commit `56c67218…`; security checkpoint `1f590084f0f7a01b60832c87a556361e7d05148d`; signed W3 checkpoint `5371e26d21b4114ffba7c33a08d339b8beb8a345`; signed W4 checkpoint `4311d03f6c82846a515bb413e0ddd50cfb977e24` / Tree `cbe6e854a5ff6c327f1356aab5fb872af49796d5`; this W5 final local checkpoint is the signed commit containing this update; resume at Owner/independent review and separately authorized follow-up only |
 
 ### Execution graph / orchestration status
 
@@ -23,9 +23,9 @@
 Parent mission M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 (one workstream, sequential)
   G0 Owner decisions registered (docs branch) ── PASS, signed commit 56c67218…
   G1 W3 import/file/contract/semantic preview ── PASS_FOR_DEFINED_READ_ONLY_SCOPE, signed commit 5371e26d…; owner acceptance PENDING_REVIEW
-  G2 W4 gated in-memory apply/conflicts/roundtrip ── PASS_FOR_DEFINED_FOUR_CATEGORY_SCOPE at this W4 local checkpoint; MOCEF-GAP-05 remains OPEN for derived categories
-  G3 W5 integrated tests/browser/accessibility ── PENDING (not started)
-  Final local signed checkpoint ── PENDING
+  G2 W4 gated in-memory apply/conflicts/roundtrip ── PASS_FOR_DEFINED_FOUR_CATEGORY_SCOPE, signed commit 4311d03f…; MOCEF-GAP-05 remains OPEN for derived categories
+  G3 W5 integrated tests/browser/accessibility ── PASS_FOR_DEFINED_LOCAL_SCOPE, final W5 checkpoint created by this signed commit; manual screenreader NOT_RUN
+  Final local signed checkpoint ── signed local commit containing this report; no push/merge/release/deployment
 
 Managed-controller status: NOT_USED. The installed controller's `mays-jobsearch`
 registry points to a repository outside this authorized xrepo workspace and its
@@ -84,22 +84,29 @@ No subagents; one Commander workstream; no parallel writes.
 | 44 | `npx vitest run src/lib/hrSearchIndex.test.ts src/components/HrWorkspaceSearchNavigation.test.tsx src/components/HrWorkspaceNavigation.test.tsx` | `0` | `PASS` — isolated rerun 3 files / 47 tests; combined with row 43 all 40 HR/MOCEF/parser files / 483 tests pass without failures |
 | 45 | `npm run build` | `0` | `PASS` — final TypeScript + Vite after W4 implementation; existing config-loader/large-chunk warnings only |
 | 46 | `node --check tests/e2e/hr-mocef-w4-apply.mjs && git diff --check` | `0` | `PASS` — after final viewport-screenshot adjustment and regression script update |
+| 47 | `node --check tests/e2e/hr-mocef-w5-integrated.mjs && node tests/e2e/hr-mocef-w5-integrated.mjs` | `0` | `PASS` — W5 integrated Chromium matrix: 12 DE/EN×320–1440 cells; actual W2 harness-generated synthetic source; W3 contract preview; W4 keyboard cancel (Enter/Escape no mutation) and keyboard confirm (Enter/Tab+Enter atomic apply); exported/re-imported `NO_CHANGES`; live DE↔EN language switch preserved all imported values; 0 API/external/disallowed storage writes; 0 overflow/console/page errors |
+| 48 | `node --check tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs && node tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` | `0` | `PASS` — HR workspace isolation/browser matrix 320/390/430/768/1024/1440px, keyboard, DE/EN, no additional API requests; obsolete W1 no-export assertion updated to W2/W3/W4 local export/import expectations while preserving local-only/no-API checks |
+| 49 | `npx vitest run` on all 56 MOCEF-related test files (`find src -name '*.test.ts' -o -name '*.test.tsx' \| xargs grep -li mocef \| sort`) | `1` | `LOAD_SENSITIVE_CONCURRENCY_ONLY` — 50 files / 637 tests passed; 7 tests across 6 files timed out or missed async heading waits under parallel CPU load (`ApplicationsSelectionConsistency.acceptance`, `MocefCockpitContract`, `MocefImportUx03`, `MocefImportUx04`, `MocefSessionContinuity`, `MocefWorkspacePresentationContract`); no assertions changed |
+| 50 | Isolated reruns of the 6 MOCEF files | `0` | `PASS` — all 6 files / 67 tests pass on isolated runs (`MocefWorkspacePresentationContract` 10/10; `ApplicationsSelectionConsistency.acceptance` 2/2; `MocefImportUx03` 17/17; `MocefSessionContinuity` 6/6; remaining two files passed in isolated group); combined MOCEF-related evidence 56 files / 644 tests PASS without threshold changes |
+| 51 | `node --check tests/e2e/hr-mocef-w5-integrated.mjs tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs && git diff --check` | `0` | `PASS` — W5 E2E syntax and whitespace checks |
+| 52 | `npm run build` | `0` | `PASS` — final TypeScript + Vite after W5 test harness/report work (product source unchanged since W4); existing config-loader/large-chunk warnings only |
+| 53 | `npm run audit:index`, EOF normalization, `npm run audit:check` | `0` | `PASS` — `974` entries, `884` linked reports, `0` orphan reports, `0` new findings; EOF normalized without changing generator |
 
-No browser command was run at checkpoint 0 (`NOT_RUN`). Full repository-wide Vitest suite was not run (`NOT_VERIFIED`); rows 43–44 are the HR/MOCEF/parser suite scope.
+No browser command was run at checkpoint 0 (`NOT_RUN`). Full repository-wide Vitest suite was not run (`NOT_VERIFIED`); rows 43–44 are the earlier HR/MOCEF/parser suite scope and rows 49–50 are the final MOCEF-related suite scope.
 
 ## Mandatory audit points
 
 ### 1. current status
 
-`AUTHORIZED_IN_PROGRESS — W4 gated in-memory Apply implemented and locally verified. W4 targeted suite 6 files / 41 PASS; HR/MOCEF/parser suite all 40 files / 483 PASS across concurrent+isolated evidence; W4 Chromium 12 DE/EN×viewport cells + 10 scenarios PASS; W3 browser regression 12 cells/6 files/16 scenarios PASS; W2 browser 12/10/8 PASS; TypeScript/Vite build PASS. W4 technical gate PASS_FOR_DEFINED_FOUR_CATEGORY_SCOPE; W3/W4 owner acceptance and independent review remain pending; W5 not started; MOCEF-GAP-05 OPEN; manual screenreader remains NOT_RUN.`
+`IMPLEMENTED / VERIFIED LOCAL — W5 integrated technical gate PASS_FOR_DEFINED_LOCAL_SCOPE. Final W5 Chromium matrix 12 DE/EN×320–1440 cells (keyboard cancel/confirm, roundtrip `NO_CHANGES`, live language preservation, no API/external/disallowed storage, 0 overflow/errors) PASS; HR workspace isolation acceptance PASS; MOCEF-related suite 56 files / 644 tests PASS across documented isolated rerun of load-sensitive files; earlier W4 targeted 6 files / 41 PASS, W4 browser 12 cells/10 scenarios PASS, W3 browser regression 12/6/16 PASS, W2 browser 12/10/8 PASS, build PASS. W3/W4/W5 technical gates pass for defined local scope; owner acceptance, independent review, product-owner acceptance, manual screenreader and full repo suite remain pending/not claimed; `MOCEF-GAP-05` OPEN; no push/PR/merge/release/tag/deployment.`
 
 ### 2. audit date/time
 
-`2027-01-01 10:47 CET` (current W4 update; execution began 2026-12-31).
+`2027-01-01 10:56 CET` (current final W5 update; execution began 2026-12-31).
 
 ### 3. current Git branch and HEAD
 
-`feature/jm-mocef-import-export-completion-01 @ 5371e26d21b4114ffba7c33a08d339b8beb8a345` (signed W3 checkpoint; base W2 `1ff250da65955e36356b20ee01fe07950bc672fd`). The W4 checkpoint is created by the commit containing this update; no remote push.
+`feature/jm-mocef-import-export-completion-01 @ 4311d03f6c82846a515bb413e0ddd50cfb977e24` (signed W4 parent; base W2 `1ff250da65955e36356b20ee01fe07950bc672fd`). The final W5 checkpoint is the signed commit containing this update; no remote push.
 
 ### 4. audit scope
 
@@ -115,6 +122,7 @@ W3 local HR MOCEF JSON/Markdown import, file safety, format/contract/semantic va
 - W4 gated in-memory Apply — `DONE` for `HR-JOB`, `HR-PROC` original/proposal, `HR-DEAD` and `HR-COM` only. Pure deterministic planner `importApplyPlan.ts` returns one atomic command or `null`; mapped categories preview `NEU` / `UNVERÄNDERT` / `KONFLIKT` / `NICHT ÜBERNEHMBAR`; conflicts/invalid references/duplicates fail closed with disabled Apply; derived `HR-REQ`/`HR-NW`/`HR-INT`/`HR-APP`/`HR-REP` remain nonblocking `NICHT_UEBERNEHMBAR` and are never imported authoritatively. Explicit confirmation dialog, cancel/no-mutation, callback error path, double-apply guard, process/communication request generations and imported-value locale pinning implemented. W4 targeted suite 41 PASS; W4 browser 12 cells/10 scenarios PASS; W3/W2 browser regressions PASS; build PASS.
 - W4 roundtrip/conflict/no-partial tests — **PASS**: shell test applies job/process/deadline/communication atomically, preserves imported values across DE↔EN and re-imports exported data with zero `NEU`/zero conflict/disabled Apply; conflict blocks all categories without partial mutation; browser export→re-import `NO_CHANGES` verified. Callback rejection preserves preview and shows a safe generic error.
 - W4 safety/reference gate — pre-apply planner validates exact allowed communication template IDs/category/placeholders and deadline step/dependency graph, clones every drafted value and merges into object copies; unknown/duplicate/mismatched/ambiguous data blocks whole Apply. No object-key/parser changes beyond W3 safe JSON path. `MOCEF-GAP-05` remains open for omitted derived category reference semantics and owner/independent review.
+- W5 integrated tests/browser/accessibility — `tests/e2e/hr-mocef-w5-integrated.mjs` added and PASS: 12 DE/EN×320–1440 cells with actual W2-generated synthetic source, W3 preview, W4 keyboard cancel/no mutation and keyboard Tab+Enter confirmation atomic apply, local export→re-import `NO_CHANGES`, live DE↔EN switch preserving imported job/requirements/process/deadline/communication values, Career hidden/inert/HR visible isolation, no overflow, 0 API/external/disallowed storage writes, 0 console/page errors. Existing HR workspace isolation acceptance updated only for obsolete no-export W1 expectation and re-passed. MOCEF-related 56 files / 644 tests pass across isolated reruns of load-sensitive files; final build PASS. Evidence copied to `w5-integrated-evidence/`; final report created at `docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-FINAL-REPORT.md`. Manual screenreader remains `NOT_RUN`; full repo suite `NOT_VERIFIED`.
 - W3 parser dangerous-key security gate — **`PASS` in HR input path** using an opt-in safe-key mode; pre-fix acceptance was reproduced; post-fix HR validator suite passes 9/9 root/nested/dangerous-placeholder tests; Career/Application parser suite passes 9/9 with default parser mode unchanged. Signed local implementation checkpoint `1f590084…` (Tree `702b1316…`); npm reported 2 dependency-tree vulnerabilities; packages were not changed.
 
 ### 6. actual findings
@@ -125,8 +133,9 @@ W3 local HR MOCEF JSON/Markdown import, file safety, format/contract/semantic va
 - `[CONFIRMED AND FIXED IN HR PATH]` Before the fix, `parseHrMocefJson` accepted a root `__proto__` object containing a valid exchange as its prototype; `validateHrMocefExchange` read inherited fields while `Object.keys` saw no own contract fields. Evidence: pre-fix failed `validator.test.ts` security regression at line 79. HR import opts into safe own-key creation; the default shared parser behavior remains unchanged outside HR import.
 - `[VERIFIED]` HR path stores special-looking keys as own inert data; nested `__proto__` is rejected; no `Object.prototype` pollution observed in the test. Career/Application default parser tests remain green.
 - `[VERIFIED]` W4 planning clones imported process/deadline/communication structures into explicit field allowlists; no dynamic deep merge of arbitrary plugin/prototype keys is performed; unknown template IDs, duplicate job/process/deadline/communication targets and invalid dependency/reference graphs fail closed. W4 UI renders values only inside inert `<pre>` text and performs no upload/network/persistence operation.
-- `[OPEN / RESIDUAL]` W4 does not authoritatively import `HR-REQ`, `HR-NW`, `HR-INT`, `HR-APP`, `HR-REP`; these remain derived from local drafts and are listed as `NICHT ÜBERNEHMBAR`. `MOCEF-GAP-05` remains open until category relevance coverage is reviewed/accepted. W3/W4 owner acceptance, independent review, W5 integration/accessibility acceptance and product-owner acceptance remain pending; manual screenreader NOT_RUN.
-- `[LOAD_SENSITIVE TEST NOTE]` Concurrent HR suite/build run produced 3 files / 6 timeout/perf failures; isolated rerun of those 3 files passed 47/47. No test thresholds/assertions were weakened; all 40 files / 483 tests pass in isolated evidence.
+- `[OPEN / RESIDUAL]` W4/W5 do not authoritatively import `HR-REQ`, `HR-NW`, `HR-INT`, `HR-APP`, `HR-REP`; these remain derived from local drafts and are listed as `NICHT ÜBERNEHMBAR`. `MOCEF-GAP-05` remains open until category relevance coverage is reviewed/accepted. W3/W4/W5 owner acceptance, independent review, product-owner acceptance and WCAG remain pending/not claimed; manual screenreader `NOT_RUN`; full repository suite `NOT_VERIFIED`.
+- `[VERIFIED — W5]` Integrated real-shell matrix passes all 12 cells with keyboard confirmation/cancel, atomic apply, local roundtrip unchanged, imported-value live language preservation, Career/HR isolation and no API/external/disallowed storage writes. `tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` obsolete W1 no-export expectation was aligned to W2/W3/W4 local export/import and re-passed; no product behavior was weakened.
+- `[LOAD_SENSITIVE TEST NOTE]` Earlier concurrent HR suite/build run produced 3 files / 6 timeout/perf failures; isolated rerun of those 3 files passed 47/47. Final concurrent MOCEF-related 56-file run passed 50 files / 637 tests and had 7 load-sensitive failures across 6 files; isolated reruns of those 6 files passed all 67 tests (combined 56 files / 644 tests). No test thresholds/assertions were weakened.
 
 ### 7. evidence / file references
 
@@ -138,10 +147,11 @@ W3 local HR MOCEF JSON/Markdown import, file safety, format/contract/semantic va
 - `tests/e2e/hr-mocef-w3-import.mjs` and `docs/hr/product-roadmap/mocef-functional-completion/w3-import-evidence/` — actual W2 UI-generated synthetic JSON/Markdown, 12 responsive DE/EN cells, partial HR-REP warning, full-shell draft/state/network checks; `w3-import-result.json` and four selected DE/EN 320/1440 synthetic screenshots were committed with the W3 checkpoint.
 - `tests/e2e/hr-mocef-w4-apply.mjs` and `docs/hr/product-roadmap/mocef-functional-completion/w4-apply-evidence/` — actual W2 UI-generated synthetic source, 12 DE/EN×viewport cells, invalid template blocked, conflict blocks all categories, cancel/no-mutation, explicit atomic apply, export→re-import `NO_CHANGES`, 0 API/external/storage writes/errors; `w4-apply-result.json` and four selected DE/EN 320/1440 synthetic viewport screenshots committed with this W4 checkpoint.
 - W4 source/tests: `src/lib/mocef/hr/importApplyPlan.ts` + `importApplyPlan.test.ts`, `src/components/HrMocefImportApply.test.tsx`, `src/components/HrWorkspaceShell.mocefApply.test.tsx`; implementation wiring in `HrMocefImportSection.tsx`, `HrWorkspaceShell.tsx`, `HrProcessWorkspace.tsx`, `HrCommunicationWorkspace.tsx`, `HrDataWorkspace.tsx`, `src/lib/hrWorkspaceData.ts`, `src/i18n.tsx`, `src/styles.css`.
+- W5 references: `tests/e2e/hr-mocef-w5-integrated.mjs`, `docs/hr/product-roadmap/mocef-functional-completion/w5-integrated-evidence/` (`w5-integrated-result.json` + four DE/EN 320/1440 synthetic screenshots), updated `tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` (obsolete no-export expectation aligned to local export/import), and `docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-FINAL-REPORT.md`.
 
 ### 8. GREEN / YELLOW / ORANGE / RED / GRAY classification
 
-`CLASSIFICATION: YELLOW — W4 gated in-memory Apply with conflict/no-overwrite/atomic/roundtrip gates passes for four source categories with evidence; derived categories remain NICHT ÜBERNEHMBAR and MOCEF-GAP-05 OPEN; W5 integrated acceptance, owner acceptance, independent review and manual screenreader remain pending; production acceptance not granted.`
+`CLASSIFICATION: YELLOW — W5 integrated real-shell acceptance, W4/W3/W2 browser regressions and MOCEF-related 56-file / 644-test evidence pass for defined local scope; derived categories remain NICHT ÜBERNEHMBAR and MOCEF-GAP-05 OPEN; W3/W4/W5 owner acceptance, independent review, product-owner acceptance and manual screenreader remain pending/NOT_RUN; full repository suite NOT_VERIFIED; production acceptance not granted.`
 
 ### 9. Terraform checks actually executed and their results
 
@@ -149,42 +159,42 @@ W3 local HR MOCEF JSON/Markdown import, file safety, format/contract/semantic va
 
 ### 10. Git status
 
-Current feature worktree contains signed checkpoints `1f590084…` (HR input parser-key hardening), `bd7499a0…` (report checkpoint), `5371e26d…` (W3 local import/preview/E2E/evidence), and the W4 gated in-memory Apply/E2E/evidence checkpoint created by this commit on `feature/jm-mocef-import-export-completion-01`. No remote push. The separate docs worktree remains clean at its signed Owner decision-registration checkpoint.
+Current feature worktree contains signed checkpoints `1f590084…` (HR input parser-key hardening), `bd7499a0…` (report checkpoint), `5371e26d…` (W3 local import/preview/E2E/evidence), `4311d03f…` (W4 gated in-memory Apply/E2E/evidence), and the final W5 integrated test/evidence/report checkpoint created by this commit on `feature/jm-mocef-import-export-completion-01`. No remote push. The separate docs worktree remains clean at its signed Owner decision-registration checkpoint.
 
 ### 11. files changed, if any
 
-- W4 adds `src/lib/mocef/hr/importApplyPlan.ts` + test, `src/components/HrMocefImportApply.test.tsx`, `src/components/HrWorkspaceShell.mocefApply.test.tsx`, `tests/e2e/hr-mocef-w4-apply.mjs`, `docs/hr/product-roadmap/mocef-functional-completion/w4-apply-evidence/`; edits `HrMocefImportSection.tsx`, `HrWorkspaceShell.tsx`, `HrProcessWorkspace.tsx`, `HrCommunicationWorkspace.tsx`, `HrDataWorkspace.tsx`, `src/lib/hrWorkspaceData.ts`, `src/i18n.tsx`, `src/styles.css`, `tests/e2e/hr-mocef-w3-import.mjs` for W4 shell expectations, `docs/AI_AUDITLOG.md`, generated `docs/AI_AUDITINDEX.md`, and this execution log.
-- W3 parser/contract files `src/lib/mocef/json.ts`, `src/lib/mocef/hr/validator.ts` and W3 contract/types remain unchanged in W4 except no-change compatibility. No schema/contract/type-model modifications, no new dependencies, no parser framework.
-- Docs worktree unchanged at owner decision-registration checkpoint `56c67218e16d25c1a861d4790eb9ba170a01e472`.
+- W5 adds `tests/e2e/hr-mocef-w5-integrated.mjs`, `docs/hr/product-roadmap/mocef-functional-completion/w5-integrated-evidence/` (`w5-integrated-result.json`, four synthetic screenshots), and `docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-FINAL-REPORT.md`; edits `tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` (only obsolete W1 no-export expectations updated to local export/import), `docs/AI_AUDITLOG.md`, regenerated `docs/AI_AUDITINDEX.md`, and this execution log. No product source (`src/**`) changes in W5; W4 source remains at signed `4311d03f…`.
+- W3 parser/contract files `src/lib/mocef/json.ts`, `src/lib/mocef/hr/validator.ts` and W3 contract/types remain unchanged in W5. No schema/contract/type-model modifications, no new dependencies, no parser framework.
+- Docs worktree unchanged at Owner decision-registration checkpoint `56c67218e16d25c1a861d4790eb9ba170a01e472`.
 
 ### 12. explicit confirmation when no files were changed
 
-`NOT_APPLICABLE — files changed (see point 11); changes remain within authorized W4 local in-memory HR-MOCEF apply, tests, evidence and documentation. No W5 integrated work yet.`
+`NOT_APPLICABLE — files changed (see point 11); W5 changes are limited to integrated test/evidence/report/audit/execution-log files and obsolete-expectation alignment in the existing isolation acceptance test. No product source changes in W5.`
 
 ### 13. open questions
 
-- Should derived HR categories (`HR-REQ`, `HR-NW`, `HR-INT`, `HR-APP`, `HR-REP`) receive future explicit mapping/reference coverage? — Owner/Commander decision; W4 keeps them non-importable `NICHT ÜBERNEHMBAR` and `MOCEF-GAP-05` open.
+- Should derived HR categories (`HR-REQ`, `HR-NW`, `HR-INT`, `HR-APP`, `HR-REP`) receive future explicit mapping/reference coverage? — Owner/Commander decision; W4/W5 keep them non-importable `NICHT ÜBERNEHMBAR` and `MOCEF-GAP-05` open.
 - Are pristine synthetic defaults an acceptable replacement target? — implemented only when existing draft is unedited synthetic default; differing edited user data always conflicts/block. Owner/independent review may confirm policy applicability.
-- Does W4 evidence satisfy W3/W4 owner acceptance and W5 accessibility/product-owner expectations? — pending review; manual screenreader remains `NOT_RUN`, no WCAG claim.
-- Full repository-wide Vitest suite? — `NOT_VERIFIED`; HR/MOCEF/parser suite 40 files / 483 PASS with load-sensitive isolated rerun documented.
+- Does W3/W4/W5 evidence satisfy owner acceptance, independent review and product-owner expectations? — pending review; manual screenreader remains `NOT_RUN`, no WCAG claim.
+- Full repository-wide Vitest suite? — `NOT_VERIFIED`; MOCEF-related suite 56 files / 644 tests PASS with documented isolated rerun of load-sensitive files.
 
 ### 14. risks
 
-- W4 Option C/four-category import scope could be mistaken for full category coverage — integrity/acceptance risk; derived categories visibly `NICHT ÜBERNEHMBAR`, MOCEF-GAP-05 open.
+- W4/W5 Option C/four-category import scope could be mistaken for full category coverage — integrity/acceptance risk; derived categories visibly `NICHT ÜBERNEHMBAR`, MOCEF-GAP-05 open.
 - Partial apply could corrupt drafts — mitigated by pure plan `null` on any blocking entry, one atomic command, no mutation before confirmation and whole-plan conflict blocking; unit/shell/browser cover conflict/invalid/cancel/error.
-- Locale switch could alter imported values — mitigated by imported-process and imported-template pinning; shell test covers DE↔EN; reset clears pinning.
+- Locale switch could alter imported values — mitigated by imported-process and imported-template pinning; shell test and W5 browser matrix cover live DE↔EN; reset clears pinning.
 - Parser/object-key or unsafe merge could affect imported data — W3 safe-key parser regression remains green; W4 uses explicit clones/field allowlists and fails closed on duplicate/unknown references.
-- W3/W4/W5 acceptance or existing HR behavior regressions — HR/MOCEF/parser suite 40 files / 483 tests pass (including isolated rerun of load-sensitive files); W2/W3 browser regressions pass; full repo suite not run.
+- W3/W4/W5 acceptance or existing HR behavior regressions — MOCEF-related suite 56 files / 644 tests pass across documented isolated reruns; HR/MOCEF/parser 40 files / 483 tests pass; W2/W3/W4 browser and isolation acceptance pass; full repo suite not run (`NOT_VERIFIED`).
 
 ### 15. recommended next actions
 
-1. Accept/review this signed local W4 checkpoint with `W4-AC-01..18` evidence; keep W3 owner acceptance, independent review, manual screenreader `NOT_RUN` and `MOCEF-GAP-05` open — Owner/Commander.
-2. Begin W5 integrated matrix only within authorized local scope: combined W1/W2/W3/W4 + Career isolation/regression, DE/EN × 320–1440, keyboard focus/status/dialog, and final signed report with residuals — Commander.
+1. Review and accept the signed local W5 final checkpoint with W3/W4/W5 evidence; keep `MOCEF-GAP-05`, independent review, product-owner acceptance, WCAG and manual screenreader residuals open — Owner/Commander.
+2. Future scope changes (derived category import coverage, manual screenreader review, full repo suite, persistence/backend/RIS/export-import extensions) require separate explicit authorization — Owner/Commander.
 3. Do not push, PR, merge, release, tag, deploy, persist HR data, or introduce backend/RIS/external AI/AWS/Terraform; do not claim WCAG/product-owner acceptance — all modes.
 
 ### 16. current resume point
 
-`CHECKPOINT_3_W4_GATED_IN_MEMORY_APPLY_SIGNED` — the W4 planner, Apply UI, atomic shell wiring, conflict/no-overwrite/roundtrip/locale/error handling, tests, browser evidence and final build are complete in this local signed commit. Resume next at W5 integrated tests/browser/accessibility matrix and final signed report. `MOCEF-GAP-05` remains open for omitted derived reference classes; W3/W4 owner acceptance, independent review and manual screenreader remain pending; no push/merge/release/deployment. Resume from the W4 checkpoint commit on `feature/jm-mocef-import-export-completion-01`; preserve docs worktree `56c67218…`.
+`CHECKPOINT_4_W5_INTEGRATED_FINAL_SIGNED` — W5 integrated browser matrix, updated HR isolation acceptance, MOCEF-related 56-file / 644-test evidence, final build, evidence copy and final report are complete in this local signed commit. `MOCEF-GAP-05` remains open for omitted derived reference classes; W3/W4/W5 owner acceptance, independent review, product-owner acceptance and manual screenreader remain pending/not claimed; no push/merge/release/deployment. Resume from the final W5 checkpoint commit on `feature/jm-mocef-import-export-completion-01`; preserve W2 worktree `1ff250da…` and docs worktree `56c67218…`.
 
 ## W3 acceptance evidence map (Owner W3-AC-01..24)
 
@@ -241,3 +251,24 @@ Current feature worktree contains signed checkpoints `1f590084…` (HR input par
 | `W4-AC-18` Accessibility boundary | `PASS_AUTOMATED_ONLY` — dialog roles/focus/Cancel initial focus/keyboard achieved in browser; manual screenreader `NOT_RUN`; no WCAG claim | component tests; W4 browser dialog focus; residual recorded |
 
 **W4 technical gate:** `PASS_FOR_DEFINED_FOUR_CATEGORY_SCOPE`; `W3_OWNER_ACCEPTANCE: PENDING_REVIEW`; `W4_OWNER_ACCEPTANCE: PENDING_REVIEW`; `INDEPENDENT_REVIEW: NOT_REVIEWED`; `MANUAL_SCREENREADER: NOT_RUN`; `MOCEF-GAP-05: OPEN`; `FULL_REPO_SUITE: NOT_VERIFIED`; **W5 integrated matrix not started**, no WCAG or production acceptance, no push/merge/release/deployment.
+
+## W5 acceptance evidence map (defined local scope)
+
+| Acceptance | W5 result / boundary | Evidence |
+| --- | --- | --- |
+| `W5-AC-01` Actual W2 source generation | `PASS` — W5 generates source files via actual W2 export harness for DE and EN | `w5-integrated-result.json` generated source metadata; W5 script |
+| `W5-AC-02` W3 contract preview and read-only safety | `PASS` — W5 cells upload local synthetic files, show valid contract + W4 preview; W3 regression 16 scenarios pass | W5 script; W3 regression evidence |
+| `W5-AC-03` W4 derived categories and conflict baseline | `PASS` — 0 conflicts on pristine source, exactly 5 derived `NICHT ÜBERNEHMBAR` per cell; W4 conflict/invalid regressions pass | W5 result JSON; W4 evidence |
+| `W5-AC-04` Keyboard confirmation/cancel and atomic apply | `PASS` — Enter opens dialog, focus Cancel, Escape cancels with no draft mutation; Tab to Confirm + Enter applies all categories atomically in 12 cells | W5 result JSON (`keyboardEscapeNoMutation`, `keyboardConfirmApply`); component/shell tests |
+| `W5-AC-05` Live UI language preservation | `PASS` — DE↔EN switch after apply preserves job title, requirements, process step, deadline and communication subject/body in all 12 cells | W5 result JSON (`languageSwitchPreserved`); W5 script assertions |
+| `W5-AC-06` Local export/re-import roundtrip | `PASS` — exported values match applied data; re-import shows `NO_CHANGES`, zero NEU, zero KONFLIKT, Apply disabled | W5 result JSON (`roundtripNoChanges`); W4 roundtrip tests/browser |
+| `W5-AC-07` Career/HR isolation | `PASS` — Career hidden+inert, HR visible in all 12 cells; updated HR workspace isolation acceptance passes 6 widths keyboard DE/EN with no additional API | W5 script isolation assertions; isolation acceptance PASS |
+| `W5-AC-08` Responsive DE/EN matrix | `PASS` — 12 cells at 320, 390, 430, 768, 1024, 1440; overflow 0 before/after language switch; screenshots 320/1440 DE/EN | `w5-integrated-result.json`; `w5-integrated-evidence/` screenshots |
+| `W5-AC-09` In-memory/no network/no unintended storage | `PASS` — 0 API/external requests during flow; storage writes only `mj-lang` from intentional switch; object URL only export download | W5 result JSON; W5 script request/storage audit |
+| `W5-AC-10` Dialog accessibility behavior | `PASS_AUTOMATED_ONLY` — focus trap/initial Cancel, Escape close, Tab to Confirm, Enter apply browser-verified; manual screenreader `NOT_RUN` | W5 browser; component tests; residual |
+| `W5-AC-11` Existing HR/MOCEF unit regression | `PASS` — MOCEF-related 56 files / 644 tests pass across isolated reruns of 6 load-sensitive files; HR/MOCEF/parser 40 files / 483 pass from W4 | test rows 43–44, 49–50 |
+| `W5-AC-12` W2/W3/W4 regressions and build | `PASS` — W2 12/10/8, W3 12/6/16, W4 12/10 browser regressions; `npm run build` PASS | W4/W5 evidence; test rows 40–42, 45, 52 |
+| `W5-AC-13` Full repository-wide test suite | `NOT_VERIFIED` — not run; scoped suites only | residual recorded |
+| `W5-AC-14` Owner/product/independent acceptance | `PENDING_REVIEW` / `NOT_REVIEWED` / `NOT_CLAIMED` | explicit non-claim |
+
+**W5 technical gate:** `PASS_FOR_DEFINED_LOCAL_SCOPE`; `W3_OWNER_ACCEPTANCE: PENDING_REVIEW`; `W4_OWNER_ACCEPTANCE: PENDING_REVIEW`; `W5_OWNER_ACCEPTANCE: PENDING_REVIEW`; `INDEPENDENT_REVIEW: NOT_REVIEWED`; `MANUAL_SCREENREADER: NOT_RUN`; `PRODUCT_OWNER_ACCEPTANCE: NOT_CLAIMED`; `WCAG_CONFORMANCE: NOT_CLAIMED`; `MOCEF-GAP-05: OPEN`; `FULL_REPO_SUITE: NOT_VERIFIED`; no production acceptance, persistence, push/PR/merge/release/tag/deployment.

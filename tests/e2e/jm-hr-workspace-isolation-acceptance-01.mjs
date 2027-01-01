@@ -694,7 +694,9 @@ try {
     await dataWorkspace.waitFor();
     assert.equal(await dataWorkspace.locator('[data-hr-data-category]').count(), 9, 'Data Workspace exposes all nine HR topics');
     assert.equal(await dataWorkspace.locator('[data-hr-data-workspace-local-only]').count(), 1, 'Data Workspace identifies local-only behavior');
-    assert.equal(await dataWorkspace.locator('[data-hr-data-workspace-no-export]').count(), 1, 'Data Workspace has no export/apply action');
+    assert.equal(await dataWorkspace.locator('[data-hr-data-workspace-no-export]').count(), 0, 'legacy no-export placeholder is removed after local MOCEF export');
+    assert.equal(await dataWorkspace.locator('[data-hr-export-download]').count(), 1, 'Data Workspace exposes local MOCEF export');
+    assert.equal(await dataWorkspace.locator('[data-hr-import-file-input]').count(), 1, 'Data Workspace exposes local MOCEF import');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, `Data Workspace has no overflow at ${width}px`);
     await page.screenshot({ path: join(screenshotDir, `data-workspace-en-${width}.png`), fullPage: true });
     if (width === 1440) {

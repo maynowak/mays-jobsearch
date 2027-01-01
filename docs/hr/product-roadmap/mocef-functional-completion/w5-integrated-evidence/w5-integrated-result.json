@@ -1,0 +1,270 @@
+{
+  "taskId": "M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01",
+  "phase": "W5_INTEGRATED",
+  "data": "synthetic-only; W2 UI-generated source and local roundtrip export in real HR shell",
+  "results": {
+    "integratedViewportLanguageCells": [
+      {
+        "language": "de",
+        "width": 320,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "de",
+        "width": 390,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "de",
+        "width": 430,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "de",
+        "width": 768,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "de",
+        "width": 1024,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "de",
+        "width": 1440,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "en",
+        "width": 320,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "en",
+        "width": 390,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "en",
+        "width": 430,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "en",
+        "width": 768,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "en",
+        "width": 1024,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "en",
+        "width": 1440,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5,
+        "keyboardEscapeNoMutation": true,
+        "keyboardConfirmApply": true,
+        "roundtripNoChanges": true,
+        "languageSwitchPreserved": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [
+          "mj-lang"
+        ],
+        "overflowAfterLanguageSwitch": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      }
+    ],
+    "scenarios": [
+      {
+        "language": "de",
+        "scenario": "integrated-import-keyboard-apply-export-reimport-language-preservation",
+        "result": "PASS"
+      },
+      {
+        "language": "en",
+        "scenario": "integrated-import-keyboard-apply-export-reimport-language-preservation",
+        "result": "PASS"
+      }
+    ],
+    "screenshots": [
+      "w5-de-320-integrated-applied.png",
+      "w5-de-1440-integrated-applied.png",
+      "w5-en-320-integrated-applied.png",
+      "w5-en-1440-integrated-applied.png"
+    ],
+    "generatedSourceFiles": [
+      {
+        "language": "de",
+        "fileName": "hr-mocef-export-2027-01-01T09-47-36-892Z.json",
+        "bytes": 5117,
+        "datasets": 9
+      },
+      {
+        "language": "en",
+        "fileName": "hr-mocef-export-2027-01-01T09-48-28-058Z.json",
+        "bytes": 5117,
+        "datasets": 9
+      }
+    ],
+    "errors": []
+  }
+}
