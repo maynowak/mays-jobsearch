@@ -1,0 +1,188 @@
+{
+  "taskId": "M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01",
+  "phase": "W6_RELEASE_EVIDENCE",
+  "dataPolicy": "synthetic-only local in-memory HR MOCEF fixtures; no real candidate, customer, CV, application, RIS or production data",
+  "visualReviewNote": "Static visual evidence index for owner review; not a WCAG conformance, manual screenreader or product-owner acceptance record.",
+  "entries": [
+    {
+      "state": "export-selection-preview",
+      "language": "de",
+      "viewport": 320,
+      "path": "../w2-evidence/w2-de-320-selected-preview.png",
+      "source": "reused existing W2 evidence",
+      "syntheticOnly": true,
+      "bytes": 193475,
+      "sha256": "b539849688654c83c94ca6520291035916605c8f9359295d8fd13f01ae842c33"
+    },
+    {
+      "state": "export-selection-preview",
+      "language": "en",
+      "viewport": 1440,
+      "path": "../w2-evidence/w2-en-1440-selected-preview.png",
+      "source": "reused existing W2 evidence",
+      "syntheticOnly": true,
+      "bytes": 171108,
+      "sha256": "ca6e99fa4227d693ed626f2a74ff59c0dc8a3ebbd86a65b548d99893b34dfc5b"
+    },
+    {
+      "state": "import-preview-derived-non-importable",
+      "language": "de",
+      "viewport": 320,
+      "path": "w6-de-320-preview-derived.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 122714,
+      "sha256": "290f327ad730def24e7d31107dfb25b4b8d6ac805338f0e392346329eb56d85c"
+    },
+    {
+      "state": "cancel-confirmation-dialog-no-mutation",
+      "language": "de",
+      "viewport": 320,
+      "path": "w6-de-320-cancel-dialog.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 108967,
+      "sha256": "4cba76fadf32d9a25809920ee773ae276d311c492aa4faef15958f999f6e6963"
+    },
+    {
+      "state": "no-changes-roundtrip",
+      "language": "de",
+      "viewport": 320,
+      "path": "w6-de-320-no-changes-roundtrip.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 118776,
+      "sha256": "e54676bb125a1ab189b430998f333346f08567e60fde16ef1448d542f294855e"
+    },
+    {
+      "state": "import-preview-derived-non-importable",
+      "language": "de",
+      "viewport": 1440,
+      "path": "w6-de-1440-preview-derived.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 1034410,
+      "sha256": "3cead1b747d3316672b8418e3ad07911043d2b20d36a5516db14462afc729b65"
+    },
+    {
+      "state": "cancel-confirmation-dialog-no-mutation",
+      "language": "de",
+      "viewport": 1440,
+      "path": "w6-de-1440-cancel-dialog.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 808404,
+      "sha256": "2049500d345f6c187de86251335932941f36f8e33c9cdc8d5975d6bd8ef469cc"
+    },
+    {
+      "state": "no-changes-roundtrip",
+      "language": "de",
+      "viewport": 1440,
+      "path": "w6-de-1440-no-changes-roundtrip.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 1007014,
+      "sha256": "73daa5082ced92ea63dffbeca68994e01a6f02b33fff870502b998a452914431"
+    },
+    {
+      "state": "import-preview-derived-non-importable",
+      "language": "en",
+      "viewport": 320,
+      "path": "w6-en-320-preview-derived.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 128050,
+      "sha256": "8dac5e101fe942a37d5c0b4d712ca3182083453b17026220acc313f483e17f67"
+    },
+    {
+      "state": "cancel-confirmation-dialog-no-mutation",
+      "language": "en",
+      "viewport": 320,
+      "path": "w6-en-320-cancel-dialog.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 111236,
+      "sha256": "0e8a653ed48c57553dd759c9110a32e51ee5631b3dd751d619a6a91a69a265f6"
+    },
+    {
+      "state": "no-changes-roundtrip",
+      "language": "en",
+      "viewport": 320,
+      "path": "w6-en-320-no-changes-roundtrip.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 133693,
+      "sha256": "6d453f677f2eb41f6288d236a5a0773aaa1f747350d262034c6e44ff066be3f5"
+    },
+    {
+      "state": "import-preview-derived-non-importable",
+      "language": "en",
+      "viewport": 1440,
+      "path": "w6-en-1440-preview-derived.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 1026329,
+      "sha256": "cd6f8256291554781040aa8948f72fa517d5e045b5b84afb5db853141fecd6c2"
+    },
+    {
+      "state": "cancel-confirmation-dialog-no-mutation",
+      "language": "en",
+      "viewport": 1440,
+      "path": "w6-en-1440-cancel-dialog.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 804992,
+      "sha256": "93cc1474bdf5646630abfddf04acb57d6adbd433b23f449988aa9c02c4df81cb"
+    },
+    {
+      "state": "no-changes-roundtrip",
+      "language": "en",
+      "viewport": 1440,
+      "path": "w6-en-1440-no-changes-roundtrip.png",
+      "source": "added W6 evidence",
+      "syntheticOnly": true,
+      "bytes": 1000531,
+      "sha256": "431ff38d09d26316b6814437afa6a708c188ac8bf1014608907ad9b8f2b71036"
+    },
+    {
+      "state": "confirmed-apply",
+      "language": "de",
+      "viewport": 320,
+      "path": "../w5-integrated-evidence/w5-de-320-integrated-applied.png",
+      "source": "reused existing W5 evidence",
+      "syntheticOnly": true,
+      "bytes": 153749,
+      "sha256": "6df92fd5115322bec934a9d9627fe3859e1fa47163c186124e913fc39c6955fc"
+    },
+    {
+      "state": "confirmed-apply",
+      "language": "de",
+      "viewport": 1440,
+      "path": "../w5-integrated-evidence/w5-de-1440-integrated-applied.png",
+      "source": "reused existing W5 evidence",
+      "syntheticOnly": true,
+      "bytes": 1108986,
+      "sha256": "b7b28bb3bd37d14b9ac8560043582c2b12c04dba78e4498bde081e49bbf0a930"
+    },
+    {
+      "state": "confirmed-apply",
+      "language": "en",
+      "viewport": 320,
+      "path": "../w5-integrated-evidence/w5-en-320-integrated-applied.png",
+      "source": "reused existing W5 evidence",
+      "syntheticOnly": true,
+      "bytes": 210966,
+      "sha256": "ec154c09e6ab7ee2c5370a5142e56b2eb830fda032436d9691064c58efc73209"
+    },
+    {
+      "state": "confirmed-apply",
+      "language": "en",
+      "viewport": 1440,
+      "path": "../w5-integrated-evidence/w5-en-1440-integrated-applied.png",
+      "source": "reused existing W5 evidence",
+      "syntheticOnly": true,
+      "bytes": 1101837,
+      "sha256": "1b95c4e2bd1ee4dd1302bd9eac5e1c29867faab06446686a96103459801d6ab9"
+    }
+  ]
+}

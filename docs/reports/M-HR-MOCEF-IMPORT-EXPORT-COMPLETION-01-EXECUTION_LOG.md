@@ -272,3 +272,146 @@ Current feature worktree contains signed checkpoints `1f590084…` (HR input par
 | `W5-AC-14` Owner/product/independent acceptance | `PENDING_REVIEW` / `NOT_REVIEWED` / `NOT_CLAIMED` | explicit non-claim |
 
 **W5 technical gate:** `PASS_FOR_DEFINED_LOCAL_SCOPE`; `W3_OWNER_ACCEPTANCE: PENDING_REVIEW`; `W4_OWNER_ACCEPTANCE: PENDING_REVIEW`; `W5_OWNER_ACCEPTANCE: PENDING_REVIEW`; `INDEPENDENT_REVIEW: NOT_REVIEWED`; `MANUAL_SCREENREADER: NOT_RUN`; `PRODUCT_OWNER_ACCEPTANCE: NOT_CLAIMED`; `WCAG_CONFORMANCE: NOT_CLAIMED`; `MOCEF-GAP-05: OPEN`; `FULL_REPO_SUITE: NOT_VERIFIED`; no production acceptance, persistence, push/PR/merge/release/tag/deployment.
+
+## W6 — Independent Review and Local Release-Readiness Verification
+
+### W6 mandatory metadata
+
+| Field | Value |
+| --- | --- |
+| Task ID | `M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-W6` |
+| Subtask ID | `CHECKPOINT_5_W6_OWNER_REVIEW_READY` |
+| Work branch | `feature/jm-mocef-import-export-completion-01` |
+| Worktree | `/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jm-mocef-import-export-completion-01` |
+| Base commit | `1ff250da65955e36356b20ee01fe07950bc672fd` |
+| Agent role | Commander / sequential verification owner |
+| Actual model | `opencode/deepseek-v4.1-flash-free` (`DeepSeek V4.1 Flash 1214 Free`) |
+| Session / run ID | `ses_d47e42ce5ffejfPhQXZb5Zdc1r` |
+| Execution mode | `NATIVE_UNMANAGED` — managed controller `NOT_USED` (Jobsearch path/CWD confinement conflicts with this xrepo worktree) |
+| Cost status | `UNKNOWN` — no managed controller model call; `ALLOW_EXTRA_BILLING=false` |
+| Review verdict | Independent reviewer: `FINDINGS` — 2 LOW, 0 BLOCKER; reviewer `opencode/mimo-v2.6-flash-free`, session `ses_d2e9c506cffed4Wo1R5jM8lzm6` (verified from session metadata) |
+| Checkpoint and resume point | reviewed W5 checkpoint `30d052de800f3a14632821337fc998cb9ec70c9c` / Tree `10fafa2d54d954918c4d4cb17c848fc7e479f59d`; final W6 signed local commit contains this log; resume at Owner/W6 decision review |
+
+### W6 test evidence
+
+| # | Command | Exit code | Result |
+| --- | --- | --- | --- |
+| 54 | `node --no-warnings` read-only `node:sqlite` query of OpenCode `session_v2` for `ses_d2e9c506cffed4Wo1R5jM8lzm6` | `0` | `PASS` — reviewer session metadata: parent `ses_d47e42ce5ffejfPhQXZb5Zdc1r`, agent `reviewer`, model `{"id":"mimo-v2.6-flash-free","providerID":"opencode"}`, cost `0`, idle outcome `succeeded` |
+| 55 | `git show 56c67218e16d25c1a861d4790eb9ba170a01e472:docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_AUTHORIZATION_DECISION_RECORD.md` | `0` | `PASS` — verified owner decision record exists at signed docs-branch commit (read-only; F-2 disposition) |
+| 56 | `npx tsc -b` | `0` | `PASS` — TypeScript validation completed without findings |
+| 57 | `npm run build` | `0` | `PASS` — TypeScript + Vite production build; existing config-loader/chunk warnings only |
+| 58 | `CI=1 npm test` (default parallel `vitest run`) | `1` | `FAIL — DISCLOSED` — 13 failed / 4875 passed / 11 skipped tests (411 files: 13 failed, 395 passed, 3 skipped) plus failed suite `ip-quota-parallel.test.mjs` (Docker `redis:7-alpine` environment, 6 skipped). 12 test failures load/timing-sensitive; 1 deterministic `report-index.test.mjs` stale evidence hash. No assertion/timeout/threshold changed |
+| 59 | `node --check tests/e2e/hr-mocef-w6-release-evidence.mjs && node tests/e2e/hr-mocef-w6-release-evidence.mjs` | `0` | `PASS` — 4 DE/EN×320/1440 cells; preview + 5 derived `NICHT ÜBERNEHMBAR`, confirmation Cancel focus, Escape no mutation, keyboard atomic apply, export→re-import `NO_CHANGES`, 0 overflow/API/external/storage writes/errors |
+| 60 | `find api -name '*.mjs' -print0 \| xargs -0 -n1 node --check` | `0` | `PASS` — all API module syntax checks passed |
+| 61 | `git diff --check` | `0` | `PASS` — no whitespace errors |
+| 62 | `npm run audit:check` (before W6 document update) | `0` | `PASS` — 974 entries, 926 with report, 884 linked, 0 orphans, 0 known/new findings |
+| 63 | `node scripts/release-management/build-report-index.mjs` (read-only pre-reconciliation) | `1` | `FAIL — report index` — SHA evidence mismatch trusted `316e5491…` vs actual `12f55bee…`; W5 evidence additions not yet represented in generated report index/trust anchor |
+| 64 | `npm run release:verify` (read-only pre-reconciliation) | `1` | `FAIL` — 5/6 green; only `report index` failed on the stale evidence hash |
+| 65 | Diagnostic only: `node scripts/release-management/build-report-index.mjs --write --accept-evidence "M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 W6: record W3-W5 evidence reports, independent review and local release readiness"` | `1` | `FAIL — REVERTED` — SHA evidence accepted temporarily, but validation reported `regressions=2` unresolved local-only SHA tokens `1ff250da65955e36356b20ee01fe07950bc672fd` and `56c67218e16d25c1a861d4790eb9ba170a01e472` referenced by the existing authorization audit entry and unreachable from remote refs. Temporary changes to `REPORT_INDEX.json`, `REPORT_INDEX.md` and `SHA_EVIDENCE.json` were reverted; no trust-anchor update committed |
+| 66 | `npx vitest run --maxWorkers=1` (final full serial repository suite) | `1` | `FAIL` — `Test Files 2 failed / 406 passed / 3 skipped (411)`; `Tests 1 failed / 4887 passed / 11 skipped (4899)`; 955.58s. Failed suite `ip-quota-parallel.test.mjs` (Docker `redis:7-alpine` beforeAll hook timeout 60000ms; 6 skipped, environmental); failed test `report-index.test.mjs` (trusted `316e5491…` vs actual `12f55bee…`). All 12 earlier parallel load/timing failures passed serially; no product assertion failed; no thresholds/assertions changed |
+| 67 | `npm run release:verify` (final read-only) | `1` | `FAIL 5/6` — version consistency, build metadata, release readiness, reference integrity, SEO build artifacts PASS; only `report index` FAIL trusted `316e5491…` vs actual `12f55bee…`; no mutations |
+| 68 | `npm run audit:index && npm run audit:check` (final; EOF normalized) | `0` | `PASS` — `975` entries, `927` with report, `886` linked, `0` orphans, `0` known/new findings |
+| 69 | `node scripts/release-management/build-report-index.mjs` (final read-only drift/hash check) | `1` | `FAIL` — SHA evidence mismatch trusted `316e5491…` vs actual `12f55bee…`; no filesystem writes |
+| 70 | Orchestra: `node scripts/routine.mjs validate --json` | `0` | `PASS` — contracts valid, 11 routines |
+| 71 | Orchestra R01: `node scripts/routine.mjs preflight --worktree /home/dci-student/projects/mays-xrepo-orchestration/worktrees/jm-mocef-import-export-completion-01 --authorized-email nowakbewerbung@gmail.com --authorized-name maynowak --allow-local-only --json` | `0` | `PASS_LOCAL_ONLY` (`localOnly=true`, `releaseReady=false`) — identity matches authorized, no conflicting override, SSH signing key configured/exists, `commit.gpgsign=true`, no failures; GitHub verification `NOT_CHECKED` |
+| 72 | Orchestra R11: `node scripts/routine.mjs release-status --repo /home/dci-student/projects/mays-xrepo-orchestration/worktrees/jm-mocef-import-export-completion-01 --release-version 2.17.5 --baseline-count 21 --json` | `0` | `COMPLETE/NONE` — actual existing release baseline 2.17.5 on Main `5ad627ea…`; PR #184 merged (auto from ledger, not invented); signatures/PR+Main checks/tag/release/ledger consistent; 21 alerts = 16 note + 5 warning, 0 HIGH/CRITICAL, within verified baseline 21; both Production deployments success; `readOnly=true`, `mutationsPerformed=[]`; candidate package 2.18.0 has no Main ledger record |
+| 73 | Orchestra R02/R04 read-only classification via existing `scripts/lib/routine-evidence.mjs` | `0` | W2→W5 `product-security-change` (41 paths); W6 working tree `general-change`; R04 reuse only for `identity-only-replacement`/`release-metadata-only`; W5 product evidence reuse not eligible for W6, running full suite retained; no evidence-store mutation |
+| 74 | Report-index forensic read-only in-memory build + `git cat-file`/ref/ancestor/signature checks | `0` | `FAIL` (same blocker) — exact unresolved tokens `1ff250da…` and `56c67218…` from auditlog line 13835; objects exist and signed; `1ff…` ancestor of feature HEAD, `56c…` on local docs branch 17 ahead of origin docs `c7a44cdc…`; neither in `rev-list --remotes --tags`; introduced by candidate commit `7e53de49`; W2 baseline report-index `PASS`, actual hash equals trusted `316e5491…`; candidate actual hash `12f55bee…`; no unreferenced-report regression |
+| 75 | `node scripts/release-management/check-version-consistency.mjs`; `node scripts/release-management/check-release-readiness.mjs` | `0` | `PASS` — version consistency 2.18.0 strict; ledger integrity PASS; changelog ordering/coverage consistent; release readiness dry-run PASS; actual release baseline remains 2.17.5 from R11 |
+
+### W6 mandatory audit points
+
+#### 1. current status
+
+`STOP_STATUS: OWNER_REVIEW_READY — W6 independent review and local verification package complete; RELEASE_READINESS: BLOCKED on protected release-report-index evidence/remote-reachability recovery requiring Owner authorization. Separate statuses: FUNCTIONAL_ACCEPTANCE=PASS_FOR_DEFINED_LOCAL_SCOPE; INDEPENDENT_REVIEW=COMPLETED FINDINGS (2 LOW, 0 BLOCKER); FULL_TEST_SUITE=FAIL (serial full: 2 failed files/406 passed/3 skipped; 1 failed test/4887 passed/11 skipped; report-index + Docker environment only); RELEASE_VERIFICATION=FAIL 5/6 (report index); RELEASE_READINESS=BLOCKED; OWNER_ACCEPTANCE=PENDING. nextAction=OWNER_AUTHORIZATION_REQUIRED_FOR_REPORT_INDEX_RECOVERY.`
+
+#### 2. audit date/time
+
+`2027-01-01 14:15–ongoing CET (UTC+1); independent review 2027-01-01 13:15–13:23 UTC.`
+
+#### 3. current Git branch and HEAD
+
+`feature/jm-mocef-import-export-completion-01`; reviewed W5 checkpoint `30d052de800f3a14632821337fc998cb9ec70c9c`; final W6 checkpoint is the signed commit containing this update; no remote push.
+
+#### 4. audit scope
+
+W6 independent technical review of W3–W5 HR-MOCEF implementation/evidence; local TypeScript/build/full-suite/audit/release-readiness checks; W6 synthetic visual evidence organization; Owner decision package. Out of scope: product source changes, persistence/backend/RIS/external AI/AWS/Terraform, push, PR, merge, release, tag, deployment.
+
+#### 5. completed audit sections
+
+- W6.1 independent read-only review — `DONE`; separate reviewer session/model verified; `FINDINGS` 2 LOW / 0 BLOCKER; report persisted.
+- W6.2 local quality gates — `DONE WITH DOCUMENTED FAILURES`: type-check/build/API syntax/audit/E2E/diff passed; preserved serial full suite completed with only protected report-index and environmental Docker failures; Orchestra R01/R11/R02/R04/R05/R06 contracts evaluated read-only; read-only release verify failed on protected report-index evidence drift and was not bypassed.
+- W6.3 visual evidence index — `DONE`; 12 new synthetic screenshots + result JSON + manifest; reused W2/W5 evidence by reference.
+- W6.4 Owner decision package — `DONE`: report/execution log/audit entry with separate statuses, minimal recovery proposal, exact nextAction and required Owner authorization; no protected metadata mutation.
+
+#### 6. actual findings
+
+- `[LOW F-1]` Canonical MOCEF status labels `UNVERÄNDERT` and `NICHT ÜBERNEHMBAR` are German in both DE/EN; W5 report wording corrected to canonical terms; no product source change.
+- `[LOW F-2]` Owner decision record exists on docs branch `56c67218…`, not in feature checkout; verified read-only via `git show`; no owner acceptance inferred.
+- `[OPEN]` `MOCEF-GAP-05` remains open for derived category reference coverage; derived categories remain non-authoritative `NICHT ÜBERNEHMBAR`.
+- `[TEST FINDING]` Default parallel full suite had 12 load/timing-sensitive failures, 1 stale report-index hash failure and 1 Docker Redis environmental suite failure. Preserved serial full suite (`--maxWorkers=1`, 955.58s) resolved all 12 load/timing failures: 2 failed files / 406 passed / 3 skipped; 1 failed test / 4887 passed / 11 skipped; remaining failures only protected `report-index.test.mjs` evidence hash mismatch and `ip-quota-parallel.test.mjs` Docker Redis hook timeout (6 skipped). No assertions/timeouts/thresholds were weakened; no product assertion failed.
+- `[RELEASE INDEX / BLOCKER FOR RELEASE GATE]` Generated release-report index/trust anchor is stale (`trusted 316e5491…` vs actual `12f55bee…`) and carries two pre-existing unresolved local-only SHA token regressions (`1ff250da…`, `56c67218…`) from auditlog line 13835 introduced by candidate commit `7e53de49`; both objects signed/exist; `1ff…` ancestor of feature HEAD, `56c…` on local docs branch 17 ahead of origin docs `c7a44cdc…` (fast-forward possible); neither reachable from remote refs. W2 baseline report-index PASS and actual hash equals trusted anchor. Read-only release verify 5/6; diagnostic write exit 1 reverted; no trust-anchor/index mutation. Minimal recovery proposal: owner-authorized non-force pushes of feature + docs branches (or no compliant alternative without protected-policy change), then owner-authorized reviewed report-index evidence acceptance and read-only revalidation; no PR/merge/tag/release/deployment authorized.
+- `[ORCHESTRA]` R01 workspace.preflight `PASS_LOCAL_ONLY`; R11 actual existing release baseline `2.17.5` `COMPLETE/NONE` (PR #184 via ledger, baseline 21 verified, no mutations); R02 W2→W5 `product-security-change`, W6 delta `general-change`; R04 reuse not eligible for W6 so running full suite retained; R06 not executed (no candidate PR/version/release authorization; no invention).
+
+#### 7. evidence / file references
+
+- `docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-W6-REVIEW-AND-RELEASE-READINESS-REPORT.md` — W6 Owner package, full gate matrix and residual register.
+- `docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-W6-INDEPENDENT-REVIEW.md` — persisted independent reviewer report (session/model verified).
+- `tests/e2e/hr-mocef-w6-release-evidence.mjs`, `docs/hr/product-roadmap/mocef-functional-completion/w6-release-evidence/` — W6 synthetic visual evidence and manifest.
+- `docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-FINAL-REPORT.md` — W5 final report with F-1 wording correction.
+- `/tmp/opencode/w6-tsc.log`, `/tmp/opencode/w6-build.log`, `/tmp/opencode/w6-full-vitest.log`, `/tmp/opencode/w6-release-evidence.log`, `/tmp/opencode/w6-release-verify.log`, `/tmp/opencode/w6-audit-check.log`, `/tmp/opencode/w6-routine-validate.json`, `/tmp/opencode/w6-r01-preflight.json`, `/tmp/opencode/w6-r11-release-status.json`, `/tmp/opencode/w6-r02-classification.json` — Commander local command outputs; final serial/release/audit logs to be captured with actual results.
+- `docs/release-management/REPORT_INDEX.json`, `REPORT_INDEX.md`, `SHA_EVIDENCE.json` — reviewed read-only / unchanged; stale evidence hash and unresolved local-only SHA token regressions recorded as release-governance blocker (no trust-anchor mutation committed).
+
+#### 8. GREEN / YELLOW / ORANGE / RED / GRAY classification
+
+`CLASSIFICATION: YELLOW — W6 independent review complete (2 LOW, 0 BLOCKER), functional/local evidence and Orchestra R01/R11 checks pass for defined scope, but FULL_TEST_SUITE is FAIL only on protected release-report-index evidence plus environmental Docker suite, RELEASE_VERIFICATION is FAIL 5/6 and RELEASE_READINESS is BLOCKED pending explicit Owner authorization for minimal report-index recovery; no protected metadata mutation, no push/PR/merge/release/tag/deployment; owner/product/WCAG acceptance pending/not claimed.`
+
+#### 9. Terraform checks actually executed and their results
+
+`NOT_APPLICABLE — this repository contains no Terraform, so no Terraform check was executed.`
+
+#### 10. Git status
+
+Local feature worktree contains W6 documentation/evidence edits uncommitted during verification; W2 worktree clean at `1ff250da…`; docs worktree clean at `56c67218…`; no remote push.
+
+#### 11. files changed, if any
+
+- Added `tests/e2e/hr-mocef-w6-release-evidence.mjs`.
+- Added `docs/hr/product-roadmap/mocef-functional-completion/w6-release-evidence/` (12 synthetic screenshots, result JSON, visual-evidence-index.json).
+- Added `docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-W6-INDEPENDENT-REVIEW.md` and `...-W6-REVIEW-AND-RELEASE-READINESS-REPORT.md`.
+- Edited `docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-FINAL-REPORT.md` (F-1 wording only).
+- Appended W6 section to this execution log; updated `docs/AI_AUDITLOG.md`, regenerated `docs/AI_AUDITINDEX.md`; `docs/release-management/REPORT_INDEX.*` and `SHA_EVIDENCE.json` unchanged after reverting the failed diagnostic write attempt.
+- No product source (`src/**`), schema, contract, type model, dependency or API changes in W6.
+
+#### 12. explicit confirmation when no files were changed
+
+`NOT_APPLICABLE — documentation/evidence/test-harness files changed (see point 11). No product source files changed in W6.`
+
+#### 13. open questions
+
+- F-1 canonical labels vs localized English copy — Owner product-copy decision; W6 no product change.
+- F-2 owner decision record visibility inside feature checkout — Owner/Commander.
+- Derived category mapping/reference coverage and `MOCEF-GAP-05` closure — Owner decision after review.
+- W3/W4/W5/W6 Owner acceptance, manual screenreader and WCAG — pending/not claimed.
+- Required Owner authorization for report-index recovery (`nextAction=OWNER_AUTHORIZATION_REQUIRED_FOR_REPORT_INDEX_RECOVERY`) — pending; no push/protected-metadata action authorized/performed.
+- Authorized next Git/release gates (push/PR/merge/release/deploy) — explicitly not authorized/performed.
+
+#### 14. risks
+
+- Release-report index/trust evidence is already stale and has two unresolved local-only SHA token regressions; any release/PR gate remains blocked until separate release-governance review/acceptance (and/or authorized branch push/remote reachability) resolves it. Do not bypass or manually edit the trust anchor.
+- Derived categories cannot be imported authoritatively; treating W4/W5 four-category apply as full coverage would be a misclaim.
+- Parallel full-suite load/timing failures were sensitive to host CPU; serial full suite resolved them but still fails on the protected report-index test and Docker Redis environment suite; FULL_TEST_SUITE is reported FAIL, not PASS.
+- LOW F-1 English UI shows two canonical German MOCEF status terms; consistent with current tests/contract display, not a functional blocker.
+- Owner/legal/product acceptance and manual accessibility remain unverified; no release claim.
+
+#### 15. recommended next actions
+
+1. Owner reviews this W6 decision package, independent review findings (2 LOW), report-index forensics and residual register; keep W3/W4/W5/W6 acceptance `PENDING_REVIEW` until explicit decision.
+2. `nextAction=OWNER_AUTHORIZATION_REQUIRED_FOR_REPORT_INDEX_RECOVERY` — required owner authorization: controlled non-force push of `feature/jm-mocef-import-export-completion-01` and fast-forward push of local `docs/m-hr-product-roadmap-01` (`56c…` is 17 ahead of origin docs `c7a44cdc…`), followed by separate owner approval for reviewed `build-report-index --write --accept-evidence` and read-only `release:verify`/`report-index.test` revalidation. Do not bypass or manually edit trust anchor/validators/gates; no PR/merge/tag/release/deployment authorized.
+3. Owner decides F-1 copy, F-2 record visibility and `MOCEF-GAP-05` derived-category scope in separate authorized work if desired.
+4. Do not push, PR, merge, release, tag or deploy without separate explicit authorization; no persistence/RIS/backend/external AI/AWS/Terraform scope.
+5. Preserve W2 `1ff250da…` and docs `56c67218…` worktrees unchanged.
+
+#### 16. current resume point
+
+`CHECKPOINT_5_W6_OWNER_REVIEW_READY — signed local W6 commit containing final report/evidence/execution-log/audit index; resume at Owner decision review with nextAction=OWNER_AUTHORIZATION_REQUIRED_FOR_REPORT_INDEX_RECOVERY (no push/PR/merge/release/tag/deployment).`
