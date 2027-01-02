@@ -936,15 +936,18 @@
         {
           "pr": 189,
           "impact": "MINOR",
-          "note": "MOCEF Import/Export W1–W6 im dokumentierten lokalen HR-Funktionsumfang: lokaler JSON/Markdown-Import mit strikter Datei-/Format-/Vertragsprüfung und Read-only-Vorschau; bestätigte atomare In-Memory-Übernahme für HR-JOB, HR-PROC, HR-DEAD und HR-COM; Export/Re-Import-Roundtrip sowie DE/EN-, Career/HR-Isolations- und Responsive-Evidenz. Abgeleitete Kategorien HR-REQ/HR-NW/HR-INT/HR-APP/HR-REP bleiben NICHT ÜBERNEHMBAR; MOCEF-GAP-05 OPEN; keine HR-Persistenz, kein Backend, keine RIS-/AWS-/Terraform-Änderung; 13 CodeQL-Befunde ausschließlich test-only in E2E-Skripten behoben. PR #189 bleibt Draft; Owner-Final-Release-Freigabe pending. Zusätzlich wurde die Client-Identitätsisolation für unverifizierte authentifizierte Profile gehärtet (ephemere Transition-Keys für HR/Career-In-Memory-Zustand; keine Persistenz-, API-, Consent- oder Security-Gate-Änderung)."
+          "note": "MOCEF Import/Export W1–W6 im dokumentierten lokalen HR-Funktionsumfang: lokaler JSON/Markdown-Import mit strikter Datei-/Format-/Vertragsprüfung und Read-only-Vorschau; bestätigte atomare In-Memory-Übernahme für HR-JOB, HR-PROC, HR-DEAD und HR-COM; Export/Re-Import-Roundtrip sowie DE/EN-, Career/HR-Isolations- und Responsive-Evidenz. Abgeleitete Kategorien HR-REQ/HR-NW/HR-INT/HR-APP/HR-REP bleiben NICHT ÜBERNEHMBAR; MOCEF-GAP-05 OPEN; keine HR-Persistenz, kein Backend, keine RIS-/AWS-/Terraform-Änderung; 13 CodeQL-Befunde ausschließlich test-only in E2E-Skripten behoben. Zusätzlich Client-Identitätsisolation für unverifizierte authentifizierte Profile gehärtet (ephemere Transition-Keys; keine Persistenz-/API-/Consent-/Security-Gate-Änderung). Owner-Entscheidungen 2027-01-02: R05 staged acceptance with documented limitations (kein R05 PASS, R05_PRE_MERGE_PASS=false, R05_INDEPENDENT_REVIEW_STATUS=NOT_ATTESTED, R05_PRODUCTION_E2E=REQUIRED_POST_DEPLOY erfüllt), SEC-1..7 dokumentiert, OWNER_FINAL_RELEASE_APPROVAL=APPROVED_FOR_EXACT_HEAD. PR #189 am 2027-01-02 regulär head-gelockt als 3dd3dbaaf4761a79078b7fb6b5345284ccbf5794 gemergt; automatische Production-Deployments 9024076674 (mays-jobsearch) und 9024092586 (mays-job-matcher) SUCCESS; Production-Validator 19 URLs PASS; authentifizierter Production-E2E mit Owner-Login PASS (11 Checks, 0 RIS-Writes, 0 Console-/Page-Errors, DE/EN, 1440/390/320); signierter annotierter Tag v2.18.0 (GitHub verified) und GitHub Release v2.18.0 veröffentlicht; Lifecycle Closure via CHECK/PLAN/APPLY mit Owner-Planfreigabe und docs-only Closure-PR."
         }
       ],
-      "status": "prepared",
-      "releaseApproval": "pending",
+      "status": "released",
+      "releaseApproval": "approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md",
-        "auditlog": "2027-01-02 · JM-RELEASE-2.18.0-R05-FINISH — IDENTITÄTSISOLATION FIXIERT, R05-LÜCKEN-ÜBERGABE UND SECURITY-RESIDUALIEN"
-      }
+        "auditlog": "2027-01-02 · JM-RELEASE-2.18.0-CLOSURE — RELEASE 2.18.0 RELEASED, PRODUCTION VERIFIED, TAG/GITHUB RELEASE PUBLISHED, LIFECYCLE CLOSED"
+      },
+      "releaseCommit": "3dd3dbaaf4761a79078b7fb6b5345284ccbf5794",
+      "tag": "v2.18.0",
+      "githubRelease": "v2.18.0"
     }
   ]
 }

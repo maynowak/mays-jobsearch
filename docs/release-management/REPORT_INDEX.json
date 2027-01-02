@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 399017354
+    "bytes": 399017971
   },
   "reconciliation": {
     "auditlog": {
@@ -18873,9 +18873,9 @@
     },
     {
       "path": "docs/reports/REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md",
-      "bytes": 14161,
-      "contentHash": "b56fdaa69b0ced76",
-      "title": "REL-2026-12-29-2-18-0 — Release 2.18.0 (MINOR; PR #186, #187, #188, #189) — Release Candidate",
+      "bytes": 14778,
+      "contentHash": "32a79dc32df2f20d",
+      "title": "REL-2026-12-29-2-18-0 — Release 2.18.0 (MINOR; PR #186, #187, #188, #189) — Release Candidate & Final Release Record",
       "category": "release",
       "classification": "auto",
       "status": null,
@@ -18884,14 +18884,17 @@
       "lastCommit": null,
       "prs": [
         186,
-        189
+        189,
+        187,
+        188
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2027-01-02 · JM-RELEASE-2.18.0-RECOVERY"
+        "2027-01-02 · JM-RELEASE-2.18.0-RECOVERY",
+        "2027-01-02 · JM-RELEASE-2.18.0-CLOSURE"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]
