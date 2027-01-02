@@ -1,7 +1,7 @@
 import { useAuth } from 'react-oidc-context';
 import { useLang } from '../i18n';
 import { signIn, signOut } from '../lib/authFlow';
-import { deriveAuthProfileKey } from '../lib/authIdentity';
+import { deriveAuthTransitionKey } from '../lib/authIdentity';
 import DashboardV2, { type DashboardUser } from './DashboardV2';
 import ProfileStatusOverview from './ProfileStatusOverview';
 import {
@@ -101,7 +101,9 @@ const DashboardV2AuthenticatedPreview = ({
   }
 
   const profile = auth.user?.profile;
-  const workspaceIdentityKey = deriveAuthProfileKey(true, profile);
+  // Ephemeral isolation key: two authenticated profiles without verified
+  // iss+sub must not share the same local HR workspace state.
+  const workspaceIdentityKey = deriveAuthTransitionKey(true, profile, auth.user);
   const storageConsentIdentityVerified = Boolean(deriveStorageConsentOwner(true, profile));
   const user: DashboardUser = {
     sub: typeof profile?.sub === 'string' ? profile.sub : undefined,
