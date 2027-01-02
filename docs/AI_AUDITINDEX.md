@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 981 |
-| Einträge mit Report-Verweis | 933 |
+| Log-Einträge | 982 |
+| Einträge mit Report-Verweis | 934 |
 | Verknüpfte Reports | 892 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 477 |
+| Einträge ohne Statusangabe | 478 |
 
 ## Verknüpfte Reports
 
@@ -1100,3 +1100,4 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2027-01-01 | D11b | **CHANGELOG RECOVERY DOCUMENTED / PR 189 REMAINS DRAFT / NO RELEASE OR MERGE AUTHORIZATION**. | docs/reports/D11b-PR-189-CHANGELOG-RECOVERY-REPORT.md |
 | 2027-01-02 | JM-RELEASE-2.18.0-RECOVERY | **RELEASE CANDIDATE 2.18.0 PREPARED — OWNER FINAL RELEASE APPROVAL PENDING — PR #189 DRAFT — NO MERGE/TAG/RELEASE/PRODUCTION DEPLOYMENT**. | docs/reports/REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md |
 | 2027-01-02 | JM-RELEASE-2.18.0-R05-FINISH | **IDENTITÄTSISOLATIONS-FIX IMPLEMENTIERT/VERIFIZIERT — R05 FORMAL BLOCKED / NEUER HEAD UNBEWERTET — SECURITY-RESIDUALIEN OFFEN — NO-GO FÜR MERGE/TAG/RELEASE/PRODUCTION-DEPLOYMENT**. | docs/reports/JM-RELEASE-2.18.0-R05-FINISH-REPORT.md |
+| 2027-01-02 | JM-RELEASE-2.18.0-CLOSURE | NOT_STATED | docs/reports/REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md |
