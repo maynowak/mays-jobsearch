@@ -13917,3 +13917,13 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Validation: R01 preflight `PASS_LOCAL_ONLY`; `release:verify`, `audit:check` and targeted PR classification recovery results are recorded in the Commander handoff; audit index and generated report index synchronized.
 - Boundaries: documentation/evidence maintenance only; PR remains Draft; no merge, version bump, tag, release, Production deployment, product code, test code or gate change.
 - Log: docs/reports/D11b-PR-189-CHANGELOG-RECOVERY-REPORT.md
+2027-01-02 · JM-RELEASE-2.18.0-RECOVERY — CONTROLLED 2.18.0 RELEASE CANDIDATE PREPARATION
+- Typ: Kontrollierte Release-Kandidatenvorbereitung für 2.18.0 (PR #186–#189), test-only CodeQL-Remediation, Changelog-/Ledger-Konsolidierung und Feature-Push.
+- Executing model: `opencode-go/deepseek-v4.1-flash` (task-declared Commander model; profile `MAYS-OPENCODE-GO` / `STANDARD`), mode `NATIVE_COMMANDER`, `ALLOW_EXTRA_BILLING=false`.
+- Status: **RELEASE CANDIDATE 2.18.0 PREPARED — OWNER FINAL RELEASE APPROVAL PENDING — PR #189 DRAFT — NO MERGE/TAG/RELEASE/PRODUCTION DEPLOYMENT**.
+- PR ancestry/classification: #186 (MINOR), #187 (NONE), #188 (PATCH) heads are ancestors of the #189 head (MINOR); each PR is counted exactly once; aggregate MINOR; base 2.17.5 → version 2.18.0; no second version bump.
+- CodeQL: 13 new PR alerts triaged; 10 `js/insecure-temporary-file` fixed via private `mkdtemp` E2E evidence directories, 2 `js/trivial-conditional` and 1 `js/unused-local-variable` fixed in test scripts only; no suppressions, query, gate or ruleset changes. Main open alerts 21 (16 note, 5 warning, 0 high/critical) unchanged; 2.18.0 baseline not self-approved.
+- Metadata: single consolidated `2026-12-29 — Release 2.18.0` changelog entry (#186–#189 each once), ledger record `rel-2026-12-29-2-18-0` prepared/pending, DE/EN candidate release notes and candidate report; no releaseCommit/tag/GitHub Release; local gates and exact-head checks recorded in the candidate report and Commander handoff.
+- Evidence reuse: OD-W6-05 full serial suite (408/411 files passed, 3 skipped; 4894/4899 tests passed, 5 skipped; 0 failures) remains valid for the unchanged product/Vitest tree; changed E2E scripts are not Vitest-selected; no full-suite rerun claimed.
+- Boundaries: no product/API/Consent/RIS/AWS/Terraform/version bump; PR remains Draft; no merge/tag/release/production deployment; R05 human review, final Owner approval, exact-head CI/Previews and remaining QA remain open.
+- Log: docs/reports/REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md

@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 979 |
-| Einträge mit Report-Verweis | 931 |
-| Verknüpfte Reports | 890 |
+| Log-Einträge | 980 |
+| Einträge mit Report-Verweis | 932 |
+| Verknüpfte Reports | 891 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -1098,3 +1098,4 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2027-01-01 | OD-W6-04 | **W3/W4/W5/W6 OWNER ACCEPTANCE ACCEPTED FOR DOCUMENTED LOCAL MOCEF SCOPE / RESIDUALS RECORDED AS DECIDED / RELEASE NOT AUTHORIZED**. | docs/reports/OD-W6-04-OWNER-ACCEPTANCE-DECISION-REPORT.md |
 | 2027-01-01 | OD-W6-05 | **D10 APPROVED / FULL_TEST_SUITE PASS AT EXACT HEAD / EXISTING W3-W6 AND OD-W6-02/03/04 EVIDENCE REUSED**. | docs/reports/OD-W6-05-FULL-SUITE-OWNER-DECISION-REPORT.md |
 | 2027-01-01 | D11b | **CHANGELOG RECOVERY DOCUMENTED / PR 189 REMAINS DRAFT / NO RELEASE OR MERGE AUTHORIZATION**. | docs/reports/D11b-PR-189-CHANGELOG-RECOVERY-REPORT.md |
+| 2027-01-02 | JM-RELEASE-2.18.0-RECOVERY | **RELEASE CANDIDATE 2.18.0 PREPARED — OWNER FINAL RELEASE APPROVAL PENDING — PR #189 DRAFT — NO MERGE/TAG/RELEASE/PRODUCTION DEPLOYMENT**. | docs/reports/REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md |

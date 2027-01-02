@@ -1,13 +1,11 @@
-## Unreleased — PR #189 (MINOR, Draft)
-
-- feat(hr): MOCEF Import/Export W3–W6 im dokumentierten lokalen HR-Funktionsumfang — lokaler JSON/Markdown-Import mit strikter Datei-/Format-/Vertragsprüfung und Read-only-Vorschau; bestätigte atomare In-Memory-Übernahme für `HR-JOB`, `HR-PROC`, `HR-DEAD` und `HR-COM` mit Konflikt-, Duplikat-, Abbruch-, Referenz- und No-Overwrite-Schutz; lokaler Export/Re-Import-Roundtrip sowie DE/EN-, Career/HR-Isolations- und Responsive-Evidenz. Abgeleitete Kategorien `HR-REQ`, `HR-NW`, `HR-INT`, `HR-APP`, `HR-REP` bleiben `NICHT ÜBERNEHMBAR`; `MOCEF-GAP-05` bleibt offen. Keine HR-Persistenz, kein Backend, keine RIS-/AWS-/Terraform-Änderung.
-- Evidenz: vollständige serielle Vitest-Suite `npx vitest run --maxWorkers=1` PASS (408/411 Testdateien, 3 skipped; 4894/4899 Tests, 5 skipped; 0 Fehler); unabhängiges Review `FINDINGS — 2 LOW, 0 BLOCKER`; manueller Screenreader `NOT_RUN`, `WCAG_CONFORMANCE NOT_CLAIMED`; PR #189 bleibt Draft, keine Release-Freigabe.
-
-2026-12-29 — HR Workspace, Docs Wave C und Landingpage C00-B
+2026-12-29 — Release 2.18.0 — HR Workspace, Docs Wave C, Landingpage C00-B und MOCEF Import/Export
 
 - PR #186 (MINOR): HR Workspace und Settings (lokale In-Memory-Module, Career/HR-Isolation, Lazy-Mount HR-Shell, begrenzte Redis-Readiness-Probes); keine Produktionsdaten, API- oder RIS-Änderungen
 - PR #187 (NONE): Dokumentations-Wave-C und Gate-Recovery (technische/Design-System-Reconciliation, API-Inventar, Deployment/Auth-Doku, Index-/Referenzabgleich); reine Dokumentation
 - PR #188 (PATCH): Landingpage-C00-B-Recovery (exakte Marken-H1 Mays Jobsearch getrennt von DE/EN-Tagline; Navigation, Suche und responsives Verhalten erhalten)
+- PR #189 (MINOR): MOCEF Import/Export W1–W6 im dokumentierten lokalen HR-Funktionsumfang — lokaler JSON/Markdown-Import mit strikter Datei-/Format-/Vertragsprüfung und Read-only-Vorschau; bestätigte atomare In-Memory-Übernahme für `HR-JOB`, `HR-PROC`, `HR-DEAD` und `HR-COM` mit Konflikt-, Duplikat-, Abbruch-, Referenz- und No-Overwrite-Schutz; lokaler Export/Re-Import-Roundtrip sowie DE/EN-, Career/HR-Isolations- und Responsive-Evidenz. Abgeleitete Kategorien `HR-REQ`, `HR-NW`, `HR-INT`, `HR-APP`, `HR-REP` bleiben `NICHT ÜBERNEHMBAR`; `MOCEF-GAP-05` bleibt offen. Keine HR-Persistenz, kein Backend, keine RIS-/AWS-/Terraform-Änderung. Evidenz: vollständige serielle Vitest-Suite `npx vitest run --maxWorkers=1` PASS (408/411 Testdateien, 3 skipped; 4894/4899 Tests, 5 skipped; 0 Fehler; Evidenz-Reuse für unveränderten Produkt-/Vitest-Baum); unabhängiges Review `FINDINGS — 2 LOW, 0 BLOCKER`; manueller Screenreader `NOT_RUN`, `WCAG_CONFORMANCE NOT_CLAIMED`; PR #189 bleibt Draft, Owner-Final-Release-Freigabe ausstehend.
+
+Release über PR #189 (Draft; Owner-Freigabe sowie Merge, Tag, GitHub Release und Production-Deployment ausstehend).
 
 2026-12-24 — Release 2.17.5
 

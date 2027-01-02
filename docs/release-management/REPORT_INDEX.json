@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2229,
-    "topLevelReports": 890,
+    "reportFilesTotal": 2230,
+    "topLevelReports": 891,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398973565
+    "bytes": 398986142
   },
   "reconciliation": {
     "auditlog": {
       "entries": 843,
       "firstEntry": "2026-01-07",
       "lastEntry": "2027-01-01",
-      "reportRefs": 880,
+      "reportRefs": 881,
       "prs": [
         1,
         2,
@@ -1643,8 +1643,8 @@
     ]
   },
   "linkCheck": {
-    "files": 1050,
-    "links": 576,
+    "files": 1051,
+    "links": 577,
     "localLinks": 423,
     "broken": [
       {
@@ -18840,6 +18840,31 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-24 · rel-2026-12-24-2-17-5"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md",
+      "bytes": 12577,
+      "contentHash": "cbaf762c0fa8f05d",
+      "title": "REL-2026-12-29-2-18-0 — Release 2.18.0 (MINOR; PR #186, #187, #188, #189) — Release Candidate",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-29",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        186,
+        189
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2027-01-02 · JM-RELEASE-2.18.0-RECOVERY"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
