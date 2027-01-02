@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2230,
-    "topLevelReports": 891,
+    "reportFilesTotal": 2231,
+    "topLevelReports": 892,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398986142
+    "bytes": 399017354
   },
   "reconciliation": {
     "auditlog": {
       "entries": 843,
       "firstEntry": "2026-01-07",
       "lastEntry": "2027-01-01",
-      "reportRefs": 881,
+      "reportRefs": 882,
       "prs": [
         1,
         2,
@@ -1643,7 +1643,7 @@
     ]
   },
   "linkCheck": {
-    "files": 1051,
+    "files": 1052,
     "links": 577,
     "localLinks": 423,
     "broken": [
@@ -11651,6 +11651,30 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-RELEASE-2.18.0-R05-FINISH-REPORT.md",
+      "bytes": 29628,
+      "contentHash": "f31a5cb69de88a38",
+      "title": "JM-RELEASE-2.18.0-R05-FINISH — Identitätsisolation, R05-Nachweise und Übergabe an die finale Owner-Entscheidung",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2027-01-02",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        189
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2027-01-02 · JM-RELEASE-2.18.0-R05-FINISH"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
       "path": "docs/reports/JM-RELEASE-CONSOLIDATION-01.md",
       "bytes": 18572,
       "contentHash": "c2cae96a572c0d4e",
@@ -18849,8 +18873,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md",
-      "bytes": 12577,
-      "contentHash": "cbaf762c0fa8f05d",
+      "bytes": 14161,
+      "contentHash": "b56fdaa69b0ced76",
       "title": "REL-2026-12-29-2-18-0 — Release 2.18.0 (MINOR; PR #186, #187, #188, #189) — Release Candidate",
       "category": "release",
       "classification": "auto",
