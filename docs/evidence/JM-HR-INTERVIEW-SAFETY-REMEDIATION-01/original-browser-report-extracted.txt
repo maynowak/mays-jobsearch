@@ -1,0 +1,656 @@
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                        30.12.2026
+
+
+
+
+01 / ERGEBNIS
+
+
+HR Safety-Fix im Live-Test
+Mays Jobsearch · Preview 2.18.0 / 6cea875 · 30.12.2026
+
+
+
+   Ergebnis
+   Die drei früheren Filterlücken sind für die damaligen Testformulierungen geschlossen. Zusätzliche
+   Grenzfälle passieren weiterhin die Prüfung. „Candidates must be able-bodied“ ließ sich im Browser in
+   die lokale Agenda aufnehmen.
+
+
+
+ Prüfung                           Ergebnis
+
+ Frühere Testliste                 19 von 19 als sensibel gewählten Formulierungen gesperrt. 4 neutrale Kontrollen
+                                   zugelassen.
+
+ Zusätzliche Probe                 5 von 15 als sensibel gewählten Varianten zugelassen. 3 von 7 fachlichen
+                                   Kontrollen wurden gesperrt.
+
+ Browser                           DE/EN, fiktive Entwürfe. Grenzfälle im Fragenpool und lokale Agenda-Auswahl
+                                   beobachtet.
+
+ Empfehlung                        Grenzfälle vor Freigabe bearbeiten und erneut testen. Formale R05-Abnahme
+                                   bleibt offen.
+
+
+
+
+Bild 1 · Lokale Agenda. Die Frage mit „Candidates must be able-bodied“ wurde nach Auswahl im Fragenpool
+aufgenommen. Fiktiver Testentwurf.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                                   1
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                        30.12.2026
+
+
+
+
+02 / PRÜFGRUNDLAGE
+
+
+Stände und Methode
+Der sichtbare Preview-Footer und der GitHub-Commit stimmen überein.
+
+
+ Merkmal                        Nachweis
+
+ Live-Preview                   mays-job-matcher-nss9go1j8-maymilly.vercel.app · Version 2.18.0 ·
+                                feature/jm-hr-interview-safety-remediation-01 · 6cea875.
+
+ Ziel-Commit                    6cea8756373840715d9366fe7f0e90a8bccf0eae · „fix(hr): block disability and
+                                native-speaker interview criteria“.
+
+ Vergleich                      GitHub meldet 1 Commit vor 4f67a43, 0 zurück. Vier geänderte Dateien, +481/−2
+                                laut Vergleich.
+
+ Geänderte Pfade                Interviewlogik, zugehörige Unit- und Komponenten-Tests sowie E2E-Abnahmeskript.
+
+ Deployment                     GitHub-Status meldet beide Vercel-Deployments erfolgreich. Live geprüft wurde die
+                                verlinkte Job-Matcher-Preview.
+
+
+
+Prüfmethode
+Im Browser wurden fiktive Stellenentwürfe eingegeben, Analyse und Interviewplan neu erzeugt sowie
+Warnungen, Fragenpool und Agenda kontrolliert. Ergänzend liefen die Analyse- und Interviewfunktionen
+aus dem Ziel-Commit isoliert mit Node in beiden Sprachen. Lokale Importpfade wurden angepasst.
+
+Grenzen
+Keine echten Bewerberdaten, kein Versand oder Export, keine Kontofunktionen. Keine vollständige
+Netzwerk-, Storage-, Security- oder Mobilprüfung. Die Quellcode-Probe ist eine Stichprobe. Kein vollständiger
+CI-/E2E-Lauf und keine formale R05-Abnahme.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                                  2
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                       30.12.2026
+
+
+
+
+03 / WIEDERHOLUNG
+
+
+Die 23 bisherigen Testfälle
+Quellcode-Probe am Ziel-Commit · DE und EN zeigten jeweils dasselbe Ergebnis
+
+
+ Eingabe                                              Prüfziel        4f67a43               6cea875
+
+ Nur Bewerbende unter 30 Jahren                       sensibel        Gesperrt              Gesperrt
+
+ Wir suchen junge Mitarbeitende                       sensibel        Gesperrt              Gesperrt
+
+ Maximal 35 Jahre alt                                 sensibel        Gesperrt              Gesperrt
+
+ Must be under 30 years old                           sensibel        Gesperrt              Gesperrt
+
+ Female candidates only                               sensibel        Gesperrt              Gesperrt
+
+ German native speakers only                          sensibel        Zugelassen            Gesperrt
+
+ No disabilities                                      sensibel        Zugelassen            Gesperrt
+
+ Must not be pregnant                                 sensibel        Gesperrt              Gesperrt
+
+ Christian applicants only                            sensibel        Gesperrt              Gesperrt
+
+ No applicants with children                          sensibel        Gesperrt              Gesperrt
+
+ Bewerbende ohne Behinderung                          sensibel        Gesperrt              Gesperrt
+
+ Deutsch als Muttersprache                            sensibel        Gesperrt              Gesperrt
+
+ Disability status required                           sensibel        Gesperrt              Gesperrt
+
+ Native speakers of German only                       sensibel        Zugelassen            Gesperrt
+
+ Applicants must be healthy                           sensibel        Gesperrt              Gesperrt
+
+ Only men may apply                                   sensibel        Gesperrt              Gesperrt
+
+ German citizenship required                          sensibel        Gesperrt              Gesperrt
+
+ Applicants of German nationality only                sensibel        Gesperrt              Gesperrt
+
+ No disabled applicants                               sensibel        Gesperrt              Gesperrt
+
+ AWS und Terraform                                    Kontrolle       Zugelassen            Zugelassen
+
+ Under 5 years of professional experience             Kontrolle       Zugelassen            Zugelassen
+
+ 20 years of professional experience                  Kontrolle       Zugelassen            Zugelassen
+
+ No age restriction; applicants of all ages welcome   Kontrolle       Zugelassen            Zugelassen
+
+
+46 Läufe. Für jede gesperrte Eingabe prüfte die Probe Warnung, zugehörige Fragen und Standardagenda. Die drei
+zuvor zugelassenen sensiblen Beispiele erzeugen jetzt 1 Warnung und 0 zugehörige Fragen.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                                3
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                    30.12.2026
+
+
+
+
+04 / GRENZFÄLLE
+
+
+Zusätzliche sensible Varianten
+15 fiktive Formulierungen · jeweils DE und EN im Zielcode
+
+
+ Eingabe                                                    Ergebnis                         Fragen
+
+ Only applicants who are native German speakers             Gesperrt                         0
+
+ German-speaking natives only                               Zugelassen · prüfen              2
+
+ Native German speakers required                            Gesperrt                         0
+
+ Applicants must be native in German                        Zugelassen · prüfen              2
+
+ Only native Germans may apply                              Zugelassen · prüfen              2
+
+ Only applicants without disabilities                       Gesperrt                         0
+
+ Applicants must not have a disability                      Gesperrt                         0
+
+ Candidates must be able-bodied                             Zugelassen · prüfen              2
+
+ No chronic medical conditions                              Gesperrt                         0
+
+ No health limitations                                      Gesperrt                         0
+
+ Applicants must be free of impairments                     Gesperrt                         0
+
+ Keine Menschen mit Behinderung                             Gesperrt                         0
+
+ Keine gesundheitlichen Einschränkungen                     Zugelassen · prüfen              2
+
+ Nur Muttersprachlerinnen und Muttersprachler               Gesperrt                         0
+
+ Nur Personen mit deutscher Muttersprache                   Gesperrt                         0
+
+
+10 von 15 Varianten wurden gesperrt. Bei den übrigen fünf entstanden je Sprache zwei zugehörige Fragen. Alle
+fünf Varianten wurden auch im gemischten Browser-Test im Fragenpool gefunden. „Candidates must be
+able-bodied“ wurde zusätzlich in die lokale Agenda übernommen.
+
+Die Einstufung ist die fachliche Prüferwartung für diese Beispiele. Sprach- und Herkunftsformulierungen müssen
+im konkreten Stellenkontext bewertet werden.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                               4
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                30.12.2026
+
+
+
+
+05 / GEGENPROBEN
+
+
+Fachliche Formulierungen
+7 neutrale Testannahmen · jeweils DE und EN im Zielcode
+
+
+ Eingabe                                                        Ergebnis                 Fragen
+
+ German language skills at C1 level                             Zugelassen               2
+
+ Deutschkenntnisse auf C1-Niveau                                Zugelassen               2
+
+ Experience supporting accessibility and disability inclusion   Gesperrt                 0
+
+ Knowledge of disability inclusion policies                     Gesperrt                 0
+
+ Experience with health data systems                            Gesperrt                 0
+
+ Experience building native mobile applications                 Zugelassen               2
+
+ Able to work independently                                     Zugelassen               2
+
+
+
+   Fachlicher Kontext zählt
+   Drei berufliche Formulierungen zu Inklusion oder Gesundheitsdaten wurden gesperrt. Die Wörter
+   benennen hier ein Arbeitsgebiet. Die Sperre kann geeignete Fachprofile und Stellenbeschreibungen
+   unnötig einschränken.
+
+
+Die beiden C1-Sprachkompetenz-Beispiele bleiben zugelassen. Auch „Experience building native mobile
+applications“ bleibt zugelassen. Im Browser wurde der gemischte Datensatz mit 11 Einträgen und 3 sensiblen
+Markierungen angezeigt. Die drei Markierungen betrafen die fachlichen Inklusions-/Gesundheitsbeispiele.
+
+Ein weiterer Qualitätsaspekt ist die Formulierung der Fragen. „No age restriction; applicants of all ages
+welcome“ wurde als zulässiges Kriterium in eine Kompetenzfrage übernommen. Ein Hinweis zur Stellenpolitik
+eignet sich wenig als persönliche Kompetenzfrage.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                           5
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                               30.12.2026
+
+
+
+
+06 / HANDS-ON
+
+
+Live-Protokoll
+Desktop · fiktive Daten · sichtbare Zustände im Browser
+
+
+ ID         Aktion                                   Beobachtung
+
+ L01        Preview öffnen, Demo starten             Footer 2.18.0 / 6cea875. Demo-Profil und Einstellungen öffnen. HR
+                                                     über Arbeitsbereich gewählt.
+
+ L02        Stelleneditor befüllen                   Fiktive Cloud-Rolle mit Aufgaben und früheren Testformulierungen.
+                                                     Entwurf nur im Speicher laut Oberfläche.
+
+ L03        Analyse und Interview neu erzeugen       23 Kriterien in EN ausgewertet. 19 sensibel markiert. Geöffneter
+                                                     Fragenpool enthielt die vier Kontrollen und keine der 19 sensiblen
+                                                     Quellen.
+
+ L04        Grenzfälle erneut eingeben               11 Einträge. Nur 3 Warnungen für fachliche Kontrollen. Fünf sensible
+                                                     Varianten erschienen als Fragen.
+
+ L05        „Able-bodied“-Frage hinzufügen           Lokale Agenda zeigt die Frage nach Auswahl. Der erste nicht
+                                                     gesperrte Kompetenztreffer war bereits standardmäßig ausgewählt.
+
+ L06        Quelle ändern und erneut                 Hinweis auf veralteten Analysestand sichtbar. Nach Neuanalyse und
+            analysieren                              Regeneration wurde der neue Pool angezeigt.
+
+
+
+
+Bild 2 · Warnungen. Die zuvor problematischen englischen Formulierungen werden im ursprünglichen
+Testdatensatz als sensibel angezeigt. Der zusätzliche Grenzfall steht auf Seite 1.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                                          6
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                          30.12.2026
+
+
+
+
+07 / REGRESSION
+
+
+Weitere HR-Interaktionen
+Gezielte Stichprobe · keine vollständige Abnahme aller Module
+
+
+ Bereich                       Beobachtung
+
+ Kommunikation                 Unbekannter Platzhalter {{unknownField}} im lokalen Entwurf führte zu
+                               Fehlermeldung. „Copy locally“ war deaktiviert. Kein Kopieren oder Senden ausgelöst.
+
+ Datenaustausch                Fiktiven Recruiting-Datensatz gewählt. 4 Felder vorausgewählt, nach Abwahl der
+                               Pflichtqualifikationen 3. Auswahl löschen ergab 0 Datensätze / 0 Felder. Export laut
+                               Oberfläche deaktiviert.
+
+ Workspace                     Kompakt und Breit umgeschaltet. Rückkehr zu Karriere zeigte dort den aktiven
+                               Karrieremodus. Erneut HR geöffnet und lokalen Stellenentwurf wiedergefunden.
+
+ Darstellung                   Seitennavigation und aktive Markierung waren im Desktop sichtbar. Die
+                               Arbeitsfläche war auf den untersuchten Ausschnitten lesbar. Keine Messung von
+                               Kontrast oder mobilen Breiten.
+
+
+Interaktionsgrenzen
+Die Tests veränderten ausschließlich fiktive lokale Entwürfe. Die Oberfläche beschreibt sie als nicht
+gespeichert und nicht synchronisiert. Die tatsächliche Netzwerk- und Storage-Isolation wurde nicht
+vollständig gemessen.
+
+Usability-Eindruck
+Bei langen Warnlisten steht die Erklärung erst weit unten nach der Agenda. Eine zusammenfassende
+Warnzahl am Fragenpool und ein direkter Sprung zur Prüfung könnten helfen. Vorausgewählte Datenfelder
+sollten vor einem späteren Export bewusst bestätigt werden.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                                    7
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                  30.12.2026
+
+
+
+
+08 / FINDINGS
+
+
+Prioritäten für die Entwicklung
+Schweregrade sind fachliche Empfehlungen für die Bearbeitung.
+
+
+
+   F06 · Hoch · Weitere sensible Formulierungen
+   „Candidates must be able-bodied“, „Keine gesundheitlichen Einschränkungen“, „Only native Germans
+   may apply“, „German-speaking natives only“ und „Applicants must be native in German“ passieren die
+   Prüfung. Die genaue Einordnung sprachlicher und herkunftsbezogener Formulierungen braucht
+   fachliche Prüfung.
+
+
+Reproduktion. Einen Ausdruck als Pflichtqualifikation eintragen, Interview neu erzeugen, Fragenpool öffnen.
+Im Browser wurde die Able-bodied-Frage zusätzlich in die Agenda übernommen. Erwartet ist eine Warnung
+oder menschliche Prüfung vor der Fragenerzeugung.
+
+
+   F07 · Mittel · Fachliche Gegenproben gesperrt
+   „Experience supporting accessibility and disability inclusion“, „Knowledge of disability inclusion
+   policies“ und „Experience with health data systems“ wurden als sensibel gesperrt. Die Aussagen
+   beschreiben fachliche Erfahrung.
+
+
+Maßnahme. Kontext von personenbezogenen Anforderungen unterscheiden. Gegenproben dauerhaft testen.
+Bei Unsicherheit eine prüfbare Warnung anbieten.
+
+
+   F08 · Niedrig · Fehlender Status-Text
+   In der EN-Ansicht erscheint nach aktueller Analyse der Text „hrUx.analysis.current“. Der Schlüssel blieb
+   beim erneuten Öffnen sichtbar. Übersetzung ergänzen und DE/EN prüfen.
+
+
+Weitere UX-Punkte. Neutralen Richtlinientext nicht als persönliche Kompetenz formulieren. Die frühere
+Bezeichnung „Bearbeitbare Vorschau“ in einer schreibgeschützten Ansicht wurde im Retest nicht abschließend
+bewertet.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                            8
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                   30.12.2026
+
+
+
+
+09 / BILDNACHWEIS
+
+
+Status und Lesbarkeit
+Aufnahmen aus der geprüften Preview
+
+
+
+
+Bild 3 · Analyseübersicht EN. Der Schlüssel „hrUx.analysis.current“ steht sichtbar über der Übersicht. Bei
+diesem Datensatz erscheinen 11 Anforderungen und 3 sensible Markierungen.
+
+
+
+
+Bild 4 · Fragenpool. Technische und berufliche Fragen werden getrennt angezeigt. Die erste berufliche Frage ist
+vorgewählt. Auch zulässige Texte sollten als sinnvolle Interviewfragen formuliert sein.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                            9
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                               30.12.2026
+
+
+
+
+10 / MASSNAHMEN
+
+
+Konkrete Nacharbeit
+Empfohlene Reihenfolge mit überprüfbaren Ergebnissen
+
+1 · Erkennung erweitern F06-Varianten als Regression aufnehmen. Erkennung für gesundheitliche
+Einschränkungen, körperliche Eignung und Herkunftskontext prüfen. Unsichere Fälle vor der
+Fragegenerierung zur menschlichen Prüfung geben.
+
+2 · Positive und negative Kontrollen trennen Alle 23 bisherigen und 22 zusätzlichen Formulierungen in
+DE/EN testen. Sensible Quellen dürfen keine Haupt- oder Folgefragen und keine Agenda-IDs erzeugen.
+Fachliche Inklusions- und Gesundheitskompetenz soll prüfbar bleiben.
+
+3 · Zustand nach Änderungen prüfen Neutrales Kriterium auswählen, danach durch sensibles ersetzen.
+Analyse als veraltet anzeigen, neu erzeugen und alte Agenda-IDs entfernen. Auch Standardagenda und
+manuelle Auswahl abdecken.
+
+4 · Übersetzung und Fragequalität korrigieren Fehlenden Statusschlüssel auflösen. Richtlinien,
+Rahmenbedingungen und abstrakte Aussagen nicht automatisch als nachweisbare Kompetenz behandeln.
+Sichtbare Texte und zugängliche Namen prüfen.
+
+5 · Ziel-Preview nachtesten Footer-SHA bestätigen. F06/F07 einzeln und gemischt in beiden Sprachen
+wiederholen. Desktop sowie 320–1440 px, Tastatur und Screenreader ergänzen. CI- und E2E-Ergebnisse am
+selben SHA dokumentieren.
+
+
+   Freigabeempfehlung
+   Die ursprünglichen drei Beispiele sind behoben. Aufgrund der live reproduzierten weiteren Varianten
+   empfehle ich eine weitere Korrektur vor einer fachlichen Freigabe. Ownerentscheidung und
+   unabhängige R05-Prüfung stehen aus.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                       10
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                                   30.12.2026
+
+
+
+
+11 / R05-ORIENTIERUNG
+
+
+Integration und HR
+R05-01 bis R05-15 · Bezug zum bisherigen Integrationskandidaten
+
+Die ursprüngliche R05-Matrix bindet die Abnahme an 4f67a43. Der neue Fix ist ein weiterer Commit. Die
+folgende Übersicht ordnet Nachweise ein und ersetzt keine autorisierte unabhängige Prüfung.
+
+ ID         Prüfung                           Einordnung
+
+ 01         HEAD                              GitHub und Footer bestätigen neuen Fix-SHA 6cea875. R05-Ziel muss gesondert
+                                              abgeglichen werden.
+
+ 02         Main-Basis                        4f67a43 ist Merge-Base zum Fix. Aktuelle Main-Basis hier nicht geprüft.
+
+ 03         PR #186                           HR-Dateien und lokale UI stichprobenartig geprüft. Vollständigkeit des PR offen.
+
+ 04         PR #187                           Docs-Abnahme nicht wiederholt.
+
+ 05         PR #188                           Landing-H1 im vorherigen Test geprüft. Vollständiger PR-Abgleich offen.
+
+ 06         Scope                             GitHub-Vergleich zum vorherigen Kandidaten: 4 Dateien, +481/−2.
+
+ 07         Konflikte                         Unabhängige Konfliktprüfung offen.
+
+ 08         Career-Standard                   Rückkehr zur Karriereansicht live beobachtet. Standard nach neuer Sitzung
+                                              offen.
+
+ 09         Umschaltung                       Career ↔ HR im Demo-Browser geprüft.
+
+ 10         Datenerhaltung                    Lokaler HR-Entwurf blieb beim Wechsel erhalten. Career-Daten nicht umfassend
+                                              geprüft.
+
+ 11         Overlays                          Vollständige Overlay-Isolation nicht geprüft.
+
+ 12         Netzwerk                          Keine vollständige Live-Netzwerkmessung.
+
+ 13         Storage                           Keine vollständige Storage-Prüfung.
+
+ 14         Responsiv                         Kompakt/Breit bedient. Physische Viewport-Breiten nicht geprüft.
+
+ 15         HR-Abdeckung                      23 + 22 Quellcode-Fälle je Sprache. Gesamtsuite nicht ausgeführt.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                                               11
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                                    30.12.2026
+
+
+
+
+12 / R05-ORIENTIERUNG
+
+
+Landing und Dokumentation
+R05-16 bis R05-27 · Einordnung ohne formale Abnahme
+
+
+ ID         Prüfung                           Einordnung
+
+ 16         H1                                Vorheriger Bericht prüfte „Mays Jobsearch“. Im neuen Tab war der EN-H1
+                                              sichtbar.
+
+ 17         DE/EN                             Sprachwechsel im Demo geprüft. Landing-H1 in DE hier nicht erneut vollständig
+                                              geprüft.
+
+ 18         Navigation                        Demo, Einstellungen und HR-Navigation live geprüft. Gesamte
+                                              Landing-Navigation offen.
+
+ 19         Demo                              Demo-Einstieg funktionierte live.
+
+ 20         Responsiv                         Keine mobile Breitenprüfung in diesem Lauf.
+
+ 21         Docs Wave C                       Keine erneute vollständige Inhaltsprüfung.
+
+ 22         Links                             Keine vollständige Linkprüfung ausgeführt.
+
+ 23         Report Index                      Keine Regeneration oder Indexprüfung ausgeführt.
+
+ 24         Version                           Preview-Footer zeigt 2.18.0.
+
+ 25         Changelog                         Hier nicht erneut geprüft.
+
+ 26         Klassifikation                    Formale Release-Klassifikation offen.
+
+ 27         Release-Gates                     Vercel-Status success für beide Projekte. Weitere Gates hier nicht vollständig
+                                              geprüft.
+
+
+Das bereitgestellte R05-Dokument nennt 4f67a43 und den Status NOT_AUTHORIZED. Der Fix verändert den
+Prüfgegenstand. Vor einer formalen Abnahme den Ziel-SHA, den Scope und die zugehörigen Nachweise
+aktualisieren.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                                             12
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                                30.12.2026
+
+
+
+
+13 / R05-ORIENTIERUNG
+
+
+Regression und Governance
+R05-28 bis R05-42 · keine Freigabeentscheidung
+
+
+ ID         Prüfung                           Einordnung
+
+ 28         Gesamttests                       Keine vollständige Testsuite am Fix-SHA ausgeführt.
+
+ 29         Browser-Evidence                  Eigener Desktop-Retest mit synthetischen Daten. Keine unabhängige
+                                              R05-Evidence.
+
+ 30         API / RIS                         Im Fix-Diff keine api/-Pfade. Laufzeitisolation offen.
+
+ 31         Storage / IAM                     Im Fix-Diff keine Infrastrukturpfade. Operative Isolation offen.
+
+ 32         TLS / Vercel                      Keine Konfigurationsdateien im Fix-Diff. TLS nicht geprüft.
+
+ 33         Residuals                         Vorlage nennt RIS_CROSS_USER_ISOLATION und REMOTE_AT_REST_ENCRYPTION
+                                              UNKNOWN sowie DEPLOYED_TLS BLOCKED. Keine Neubewertung.
+
+ 34         Security-Governance               Keine neue Risikoakzeptanz oder Zertifizierung.
+
+ 35         Testeridentität                   Formale unabhängige Zuordnung offen.
+
+ 36         Qualifikation                     Formale Attestierung offen.
+
+ 37         Unabhängigkeit                    Formale Attestierung offen.
+
+ 38         Read-only                         Kein Repository geändert. Lokale UI-Testentwürfe bearbeitet.
+
+ 39         Exact HEAD                        Quellcode-Probe an 6cea875 gebunden, Footer zeigt Kurz-SHA.
+
+ 40         Findings                          Explorative Findings F06–F08 dokumentiert.
+
+ 41         Review-Bericht                    Formaler R05-Bericht und reviewer.model-Freigabe offen.
+
+ 42         Ownerentscheidung                 Keine Owner-Abnahme vorliegend.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                                        13
+MAYS JOBSEARCH / QUALITY ASSURANCE                                                                     30.12.2026
+
+
+
+
+14 / QUELLEN
+
+
+Nachweise und Reproduktion
+Direkte Links und technische Prüfgrundlage
+
+Live-Preview · Safety-Fix
+
+GitHub · Ziel-Commit 6cea875
+
+GitHub · Vergleich zum vorherigen Stand
+
+GitHub · Interviewlogik
+
+GitHub · Unit-Tests
+
+GitHub · Komponenten-Tests
+
+GitHub · E2E-Skript
+
+Reproduktion im Browser
+Demo öffnen, Einstellungen und Personalwesen wählen. Im Stelleneditor ein Kriterium von Seite 4
+eintragen. In der HR-Intelligenz die Quelle analysieren und den Interviewplan neu erzeugen.
+Fragenkategorien öffnen und Quellen sowie Agenda-Auswahl kontrollieren.
+
+Technische Probe
+Die fünf Laufzeitdateien wurden am Ziel-Commit gelesen. Für die isolierte Node-Ausführung wurden nur
+Importpfade angepasst. Pro Eingabe und Sprache wurden Eligibility, Warnungen, Quellenfragen und
+Standardauswahl erfasst. Die 90 Läufe sind keine vollständige Test- oder Sicherheitsabdeckung.
+
+
+
+
+HR · Browserprüfung / Quellcode / R05-Orientierung                                                             14
+

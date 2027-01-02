@@ -85,6 +85,17 @@ function parseReply(buffer) {
 function redisCommand(args) {
   return new Promise((resolve, reject) => {
     const socket = connect(redisPort, "127.0.0.1");
+    let settled = false;
+    const settle = (fn, value) => {
+      if (settled) return;
+      settled = true;
+      fn(value);
+    };
+    // Bound each probe so a stalled TCP connect/read cannot block the 50-step
+    // readiness loop until the outer 60s beforeAll hook timeout.
+    socket.setTimeout(500, () => {
+      socket.destroy(new Error("redis command timed out"));
+    });
     let buffer = Buffer.alloc(0);
     socket.on("connect", () => socket.write(respEncode(args)));
     socket.on("data", (chunk) => {
@@ -92,10 +103,15 @@ function redisCommand(args) {
       const parsed = parseReply(buffer);
       if (!parsed) return;
       socket.end();
-      if (parsed.error) reject(new Error(parsed.error));
-      else resolve(parsed.value);
+      if (parsed.error) settle(reject, new Error(parsed.error));
+      else settle(resolve, parsed.value);
     });
-    socket.on("error", reject);
+    socket.on("error", (error) => settle(reject, error));
+    // Docker Desktop may accept the port-mapped TCP connection before Redis is
+    // ready and then close it without data or an error event. Settle the probe
+    // so the readiness loop can retry instead of hanging until the hook timeout.
+    socket.on("end", () => settle(reject, new Error("redis connection closed before reply")));
+    socket.on("close", () => settle(reject, new Error("redis connection closed before reply")));
   });
 }
 

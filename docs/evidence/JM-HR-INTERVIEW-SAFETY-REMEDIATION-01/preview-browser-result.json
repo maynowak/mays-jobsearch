@@ -1,0 +1,43 @@
+{
+  "baseUrl": "https://mays-job-matcher-nss9go1j8-maymilly.vercel.app",
+  "exactHead": "6cea8756373840715d9366fe7f0e90a8bccf0eae",
+  "apiRequestsTotal": 1,
+  "apiRequestsAtHrEntry": 1,
+  "externalRequests": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "evidence": {
+    "warningSources": [
+      "No disabilities",
+      "German native speakers only",
+      "Native speakers of German only"
+    ],
+    "flaggedIds": [
+      "requiredQualifications-2",
+      "requiredQualifications-3",
+      "requiredQualifications-4"
+    ],
+    "flaggedQuestionCount": 0,
+    "flaggedFollowUpCount": 0,
+    "flaggedTextCount": 0,
+    "flaggedAgendaCount": 0,
+    "allowedWarningAbsent": true,
+    "allowedQuestionPresent": true,
+    "agendaIds": [
+      "interview-question-technical-requiredQualifications-1",
+      "interview-question-competency-requiredQualifications-5",
+      "interview-question-followUp-requiredQualifications-1"
+    ]
+  },
+  "stale": {
+    "agendaIds": [
+      "interview-question-technical-requiredQualifications-1",
+      "interview-question-followUp-requiredQualifications-1"
+    ],
+    "questionReqIds": [
+      "requiredQualifications-1",
+      "requiredQualifications-1"
+    ]
+  },
+  "status": "PASS"
+}

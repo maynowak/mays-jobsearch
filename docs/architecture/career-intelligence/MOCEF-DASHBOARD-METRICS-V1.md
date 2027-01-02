@@ -1,5 +1,7 @@
 # MOCEF Career Dashboard & Metric Definitions v1
 
+> **Implementation status note (Wave B, 2026-12-27):** This document is a retained MOCEF v1 design baseline from the original 2.8.0/2.9.0 architecture work; it does not mean the feature is unimplemented. MOCEF/1 parser, export, preview, session-only atomic import/apply, read-only portfolio comparison, Career Dashboard and Career Context are implemented and verified in production baseline `v2.17.5` / `5ad627e`. **Remote-MOCEF-Apply and all remote writes remain BLOCKED.** Normative rules and limitations below remain the design baseline and require separate review where current behavior differs. See [MOCEF implementation status](README.md).
+
 All metrics are computed only from an explicitly authorized snapshot. A metric must expose its population, time window, timezone, exclusions and source. No metric implies hiring probability or employer intent.
 
 ## 1. Separate time concepts

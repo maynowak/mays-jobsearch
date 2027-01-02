@@ -1,16 +1,16 @@
 # FAQ
 
+> **Stand 2026-12-29 (R-316):** Abgeglichen mit `main` `5ad627ea` / `v2.17.5`; Grenzen zu RIS-Speicherung, Consent und Produktion bleiben wie unten beschrieben. Keine Runtime-/Rechte-Änderung.
+
 **Brauche ich ein Konto?**
 Für die Jobsuche nicht. Für RIS-gespeicherte Bewerbungen, CVs und
 Suchprofile ist Login plus Freigabe/Einwilligung nötig.
 
 **Wird mein CV-PDF hochgeladen?**
-Nein. Die Textextraktion läuft im Browser; nur der extrahierte Text wird für
-die jeweilige Analyse verwendet.
+Bei der lokalen Analyse im Browser nicht als Datei: Die Textextraktion läuft im Browser; für die Profilerstellung wird nur der extrahierte Text verwendet. Eine **optionale dauerhafte Speicherung in RIS** (`/api/ris/cvs`, z. B. „PDF dauerhaft speichern“/„In RIS speichern“) ist ein separater Pfad und nur mit Login, serverseitiger Allowlist/Capability und passender Einwilligung möglich; die Grenze für generierte PDFs bleibt eine offene Datenschutz-/Legal-Entscheidung.
 
 **Was ist der Unterschied zwischen Session und RIS?**
-Session bleibt im Tab und endet mit dem Reload. RIS speichert dauerhaft im
-Konto, sofern die Capability- und Consent-Gates erfüllt sind.
+Session bleibt tab-lokal (tab-lokale Recovery ist identitätsgebunden und begrenzt; sie ist keine dauerhafte Kontospeicherung). RIS speichert dauerhaft im Konto, sofern die Capability-, Allowlist- und Consent-Gates erfüllt sind und die jeweilige Funktion aktiviert ist.
 
 **Erstellt ein eigenes Anschreiben eine neue Version?**
 Nein. Es ändert nur den Entwurf; bestehende Versionen bleiben unverändert.

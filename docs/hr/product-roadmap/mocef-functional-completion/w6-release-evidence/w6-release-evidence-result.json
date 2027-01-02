@@ -1,0 +1,136 @@
+{
+  "taskId": "M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01",
+  "phase": "W6_RELEASE_EVIDENCE",
+  "data": "synthetic-only; W2 UI-generated source and local roundtrip export in real HR shell",
+  "results": {
+    "visualViewportLanguageCells": [
+      {
+        "language": "de",
+        "width": 320,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5,
+        "derivedScreenshot": "w6-de-320-preview-derived.png",
+        "cancelScreenshot": "w6-de-320-cancel-dialog.png",
+        "roundtripScreenshot": "w6-de-320-no-changes-roundtrip.png",
+        "cancelNoMutation": true,
+        "confirmedApply": true,
+        "roundtripNoChanges": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [],
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "de",
+        "width": 1440,
+        "overflow": 0,
+        "newEntries": 8,
+        "notApplicable": 5,
+        "derivedScreenshot": "w6-de-1440-preview-derived.png",
+        "cancelScreenshot": "w6-de-1440-cancel-dialog.png",
+        "roundtripScreenshot": "w6-de-1440-no-changes-roundtrip.png",
+        "cancelNoMutation": true,
+        "confirmedApply": true,
+        "roundtripNoChanges": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [],
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "en",
+        "width": 320,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5,
+        "derivedScreenshot": "w6-en-320-preview-derived.png",
+        "cancelScreenshot": "w6-en-320-cancel-dialog.png",
+        "roundtripScreenshot": "w6-en-320-no-changes-roundtrip.png",
+        "cancelNoMutation": true,
+        "confirmedApply": true,
+        "roundtripNoChanges": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [],
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      {
+        "language": "en",
+        "width": 1440,
+        "overflow": 0,
+        "newEntries": 7,
+        "notApplicable": 5,
+        "derivedScreenshot": "w6-en-1440-preview-derived.png",
+        "cancelScreenshot": "w6-en-1440-cancel-dialog.png",
+        "roundtripScreenshot": "w6-en-1440-no-changes-roundtrip.png",
+        "cancelNoMutation": true,
+        "confirmedApply": true,
+        "roundtripNoChanges": true,
+        "apiRequestsDuringFlow": 0,
+        "externalRequestsDuringFlow": 0,
+        "storageWritesDuringFlow": [],
+        "consoleErrors": 0,
+        "pageErrors": 0
+      }
+    ],
+    "scenarios": [
+      {
+        "language": "de",
+        "width": 320,
+        "scenario": "release-evidence-preview-derived-cancel-dialog-confirmed-apply-no-changes-roundtrip",
+        "result": "PASS"
+      },
+      {
+        "language": "de",
+        "width": 1440,
+        "scenario": "release-evidence-preview-derived-cancel-dialog-confirmed-apply-no-changes-roundtrip",
+        "result": "PASS"
+      },
+      {
+        "language": "en",
+        "width": 320,
+        "scenario": "release-evidence-preview-derived-cancel-dialog-confirmed-apply-no-changes-roundtrip",
+        "result": "PASS"
+      },
+      {
+        "language": "en",
+        "width": 1440,
+        "scenario": "release-evidence-preview-derived-cancel-dialog-confirmed-apply-no-changes-roundtrip",
+        "result": "PASS"
+      }
+    ],
+    "screenshots": [
+      "w6-de-320-preview-derived.png",
+      "w6-de-320-cancel-dialog.png",
+      "w6-de-320-no-changes-roundtrip.png",
+      "w6-de-1440-preview-derived.png",
+      "w6-de-1440-cancel-dialog.png",
+      "w6-de-1440-no-changes-roundtrip.png",
+      "w6-en-320-preview-derived.png",
+      "w6-en-320-cancel-dialog.png",
+      "w6-en-320-no-changes-roundtrip.png",
+      "w6-en-1440-preview-derived.png",
+      "w6-en-1440-cancel-dialog.png",
+      "w6-en-1440-no-changes-roundtrip.png"
+    ],
+    "generatedSourceFiles": [
+      {
+        "language": "de",
+        "fileName": "hr-mocef-export-2027-01-01T13-42-22-897Z.json",
+        "bytes": 5117,
+        "datasets": 9
+      },
+      {
+        "language": "en",
+        "fileName": "hr-mocef-export-2027-01-01T13-42-38-609Z.json",
+        "bytes": 5117,
+        "datasets": 9
+      }
+    ],
+    "errors": []
+  }
+}

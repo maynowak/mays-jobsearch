@@ -908,6 +908,43 @@
       "releaseCommit": "98e7c0791a98cb0b1207b56a063d57679e5816a2",
       "tag": "v2.17.5",
       "githubRelease": "v2.17.5"
+    },
+    {
+      "releaseId": "rel-2026-12-29-2-18-0",
+      "title": "Release 2.18.0 — HR Workspace, Docs Wave C, Landingpage C00-B und MOCEF Import/Export",
+      "date": "2026-12-29",
+      "baseVersion": "2.17.5",
+      "version": "2.18.0",
+      "impact": "MINOR",
+      "sourceCommit": "e8fa526a6e2f745f62db3f15a25e7be41df480fb",
+      "prs": [
+        {
+          "pr": 186,
+          "impact": "MINOR",
+          "note": "HR Workspace und Settings: lokale In-Memory-Module, Career/HR-Isolation, Lazy-Mount HR-Shell, begrenzte Redis-Readiness-Probes; keine Produktionsdaten, API- oder RIS-Änderungen. Head 758b519c ist Ancestor des PR-#189-Heads; im Kandidaten genau einmal gezählt, keine zweite Version."
+        },
+        {
+          "pr": 187,
+          "impact": "NONE",
+          "note": "Dokumentations-Wave-C und Gate-Recovery: technische/Design-System-Reconciliation, API-Inventar, Deployment-/Auth-Dokumentation, Index-/Referenzabgleich; reine Dokumentation. Head 8b4bb7ea ist Ancestor des PR-#189-Heads; im Kandidaten genau einmal gezählt."
+        },
+        {
+          "pr": 188,
+          "impact": "PATCH",
+          "note": "Landingpage-C00-B-Recovery: exakte Marken-H1 Mays Jobsearch getrennt von DE/EN-Tagline; Navigation, Suche und responsives Verhalten erhalten. Head 503e85c3 ist Ancestor des PR-#189-Heads; im Kandidaten genau einmal gezählt."
+        },
+        {
+          "pr": 189,
+          "impact": "MINOR",
+          "note": "MOCEF Import/Export W1–W6 im dokumentierten lokalen HR-Funktionsumfang: lokaler JSON/Markdown-Import mit strikter Datei-/Format-/Vertragsprüfung und Read-only-Vorschau; bestätigte atomare In-Memory-Übernahme für HR-JOB, HR-PROC, HR-DEAD und HR-COM; Export/Re-Import-Roundtrip sowie DE/EN-, Career/HR-Isolations- und Responsive-Evidenz. Abgeleitete Kategorien HR-REQ/HR-NW/HR-INT/HR-APP/HR-REP bleiben NICHT ÜBERNEHMBAR; MOCEF-GAP-05 OPEN; keine HR-Persistenz, kein Backend, keine RIS-/AWS-/Terraform-Änderung; 13 CodeQL-Befunde ausschließlich test-only in E2E-Skripten behoben. PR #189 bleibt Draft; Owner-Final-Release-Freigabe pending. Zusätzlich wurde die Client-Identitätsisolation für unverifizierte authentifizierte Profile gehärtet (ephemere Transition-Keys für HR/Career-In-Memory-Zustand; keine Persistenz-, API-, Consent- oder Security-Gate-Änderung)."
+        }
+      ],
+      "status": "prepared",
+      "releaseApproval": "pending",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md",
+        "auditlog": "2027-01-02 · JM-RELEASE-2.18.0-R05-FINISH — IDENTITÄTSISOLATION FIXIERT, R05-LÜCKEN-ÜBERGABE UND SECURITY-RESIDUALIEN"
+      }
     }
   ]
 }

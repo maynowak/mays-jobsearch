@@ -1,8 +1,9 @@
 # MOCEF — Mays Open Career Exchange Format
 
-**Status:** Architecture / contract design only. No product implementation, no version bump, no deployment.
-**Base:** `994e5881a8eaf722ede41e223346f95bcfcfde44` (2.8.0 production).
-**Mission:** JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.
+**Status:** Retained MOCEF architecture and contract baseline with implemented/released product state below. MOCEF/1 parser, export, preview, read-only portfolio comparison, Career Dashboard, Career Context and session-only atomic import/apply are implemented and production-verified in the verified `v2.17.5` baseline. **All MOCEF remote writes/apply remain blocked.**
+**Original design base (historical):** `994e5881a8eaf722ede41e223346f95bcfcfde44` (2.8.0 production).
+**Verified production baseline (2026-12-27):** `5ad627eaaf4287553759372afe8165bd567e2f36` (`v2.17.5`).
+**Mission:** JM-CAREER-INTELLIGENCE-ARCHITECTURE-01 (original design mission); implementation and release status are recorded below and in release evidence.
 
 ## Purpose
 
@@ -29,8 +30,8 @@ Human / external AI
 Markdown + exactly one MOCEF JSON block
         │  parse / validate / preview
         ▼
-MOCEF Exchange Engine (2.9.0, jobsearch-side)
-        │  session-only atomic apply in 2.9.0; remote writes blocked
+MOCEF Exchange Engine (jobsearch-side; implemented)
+        │  session-only atomic apply; all remote writes blocked
         ▼
 ApplicationV1 projection / explicit operations
         │
@@ -90,10 +91,12 @@ MOCEF v1 keeps them in separate fields and operations. A dashboard must label th
 - `templates/` (evolved drafts)
 - `examples/` (synthetic cases)
 
-## Non-goals
+## Scope boundaries of the original design mission
 
-No parser/import implementation, no dashboard implementation, no RIS/AWS/Terraform/Cognito change, no new AI provider, no extra billing, no automatic AI calls, no production data, no version increase, no main merge and no deployment.
+The following were non-goals of the original 2.8.0 architecture mission and are retained as historical scope boundaries, not as the current implementation status: no parser/import implementation, no dashboard implementation, no RIS/AWS/Terraform/Cognito change, no new AI provider, no extra billing, no automatic AI calls, no production data, no version increase, no main merge and no deployment in that mission.
 
-## Implementation status (2.9.0)
+## Implementation status (verified 2.17.5 baseline)
 
-MOCEF/1 parser, export, preview and session-only atomic apply are implemented; read-only portfolio comparison, Career Dashboard and Career Context are available in 2.17.4. All MOCEF remote writes remain explicitly blocked; authorized RIS export and session import remain available. See `docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.
+MOCEF/1 parser, export, preview and session-only atomic import/apply are implemented; read-only portfolio comparison, Career Dashboard and Career Context are available and verified in production baseline `v2.17.5` (`5ad627e`, 2026-12-27). All MOCEF remote writes and Remote-MOCEF-Apply remain explicitly **blocked**; authorized RIS export and session import remain available. Release QA confirmed Apply is disabled and produces zero writes, but the QA account contained 0 applications, so filled production-data QA remains `NOT_VERIFIED`. The MOCEF technical design documents retain their original design baseline with status notes where reconciled; `MOCEF-PRIVACY-THREAT-MODEL-V1.md`, `MOCEF-API-XREPO-CONTRACT-V1.md` and `MOCEF-DEPENDENCY-AND-ROADMAP-V1.md` are not re-approved by this section.
+
+Evidence: [2.17.5 release report](../../reports/REL-2026-12-24-2-17-5-RELEASE-CANDIDATE.md), `docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md`, and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.

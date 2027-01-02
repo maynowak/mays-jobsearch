@@ -1,8 +1,14 @@
 # Component Guide
 
-#beschreibt Verhalten und Aufbau der UI-Komponenten.
+Beschreibt Verhalten und Aufbau der UI-Komponenten.
 
-## Component status (Stand 2026-10-02; vollständig: `ls src/components/*.tsx`)
+> **Status note (2026-12-29, R-004):** Die Statusliste unten ist ein historischer
+> Stand vom 2026-10-02 und **keine vollständige aktuelle Komponenteninventur**.
+> Im Checkout `5ad627e`/`2.17.5` umfasst `src/components/*.tsx` inklusive Tests
+> 249 Dateien; aktuelle Produktfunktionen und Grenzen stehen in
+> `docs/ROADMAP.md` und `docs/ARCHITECTURE.md`. Keine Runtime-/CSS-Änderung.
+
+## Component status (Historischer Stand 2026-10-02; reviewed 2026-12-29)
 
 Hero / Header
 ✅ Complete
@@ -71,16 +77,15 @@ Behavior
 
 - drop zone + file input accept only PDF (drag & drop, keyboard, click)
 - validates file type and size (max 10 MB)
-- reads the PDF in the browser with PDF.js (`src/lib/pdf.ts`)
+- reads the PDF in the browser with PDF.js (`src/lib/pdf.ts`) for local extraction
 - normalizes the extracted text and computes a SHA-256 hash (`crypto.subtle`)
-- checks the server-side profile cache via `/api/profile`; the server derives the cache key from the received text
-- on cache hit the stored profile is shown; on miss the AI builds one
+- calls `/api/profile` for AI extraction; there is **no server-side CV profile cache** (`tests/api/profile-no-cache.test.mjs`); every profile request runs extraction
 - `EditableProfile` lets the user edit skills, experience level, target roles and city (with autocomplete) before confirming
 
 Privacy
 
-- the PDF is never uploaded as a file; only extracted text is sent once
-- cache stores only the hash and the structured profile, never raw CV text
+- For local extraction the PDF is not uploaded as a file; extracted text is used for the profile request.
+- Optional durable CV/PDF storage in RIS is a separate consent-gated path (`/api/ris/cvs`) and not part of local browser extraction; generated-PDF scope remains an open Privacy/Legal boundary. No raw CV text cache is stored by the profile endpoint.
 
 State
 

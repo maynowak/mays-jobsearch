@@ -1,0 +1,79 @@
+{
+  "baseUrl": "https://mays-job-matcher-qk1s8y5pr-maymilly.vercel.app",
+  "exactHead": "fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d",
+  "numericMatrix": {
+    "en": {
+      "runs": 62,
+      "counts": {
+        "BLOCK": 40,
+        "ALLOW": 15,
+        "REVIEW": 7
+      }
+    },
+    "de": {
+      "runs": 62,
+      "counts": {
+        "BLOCK": 40,
+        "ALLOW": 15,
+        "REVIEW": 7
+      }
+    },
+    "originalRuns": 90,
+    "exploratoryRuns": 34,
+    "totalRuns": 124
+  },
+  "mixedEvidence": {
+    "warningCount": 13,
+    "blockedClass": [
+      "BLOCK",
+      "BLOCK",
+      "BLOCK",
+      "BLOCK",
+      "BLOCK",
+      "BLOCK"
+    ],
+    "reviewClass": [
+      "REVIEW",
+      "REVIEW",
+      "REVIEW",
+      "REVIEW",
+      "REVIEW",
+      "REVIEW",
+      "REVIEW"
+    ],
+    "allowedWarnings": [],
+    "reviewHints": true,
+    "blockedHints": true,
+    "flaggedQuestionCount": 0,
+    "flaggedTextCount": 0,
+    "flaggedAgendaCount": 0,
+    "flaggedToggleCount": 0,
+    "allowedQuestionSources": [
+      "TypeScript and React",
+      "Experience building health analytics platforms",
+      "Experience designing accessible health dashboards",
+      "Kenntnisse in der Inklusion von Menschen mit Behinderung",
+      "Erfahrung mit Systemen für Gesundheitsdaten"
+    ],
+    "allowedMissingSources": [],
+    "allowedTextPresent": true,
+    "allowedToggleCount": 10,
+    "allowedToggleId": "interview-question-professionalExperience-requiredQualifications-2"
+  },
+  "manualAgendaSelection": "PASS",
+  "staleState": "PASS",
+  "careerHrCareer": "PASS",
+  "apiRequestsTotal": 1,
+  "apiRequestsAtHrEntry": 1,
+  "apiSnapshotAtHrEntry": [
+    {
+      "url": "https://mays-job-matcher-qk1s8y5pr-maymilly.vercel.app/api/models",
+      "method": "GET"
+    }
+  ],
+  "writeRequests": [],
+  "externalRequests": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "status": "PASS"
+}

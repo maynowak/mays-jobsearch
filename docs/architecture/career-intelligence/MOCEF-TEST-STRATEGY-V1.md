@@ -1,5 +1,7 @@
 # MOCEF Test Strategy v1
 
+> **Implementation status note (Wave B, 2026-12-27):** This document is a retained MOCEF v1 design baseline from the original 2.8.0/2.9.0 architecture work; it does not mean the feature is unimplemented. MOCEF/1 parser, export, preview, session-only atomic import/apply, read-only portfolio comparison, Career Dashboard and Career Context are implemented and verified in production baseline `v2.17.5` / `5ad627e`. **Remote-MOCEF-Apply and all remote writes remain BLOCKED.** Normative rules and limitations below remain the design baseline and require separate review where current behavior differs. See [MOCEF implementation status](README.md).
+
 This is a test design, not an implementation. No test runner or product code is added in this mission.
 
 ## 1. Layers
@@ -35,7 +37,7 @@ Use `examples/` and `reference/original/` as immutable fixtures. Every evolved t
 - owner IDs, tokens, CV/PDF bytes and secrets injected in every free-text field;
 - conflicting expectedVersion and stale preview hashes.
 
-## 4. Acceptance gates (future implementation)
+## 4. Acceptance gates (design baseline)
 
 1. Schema/parser/fixtures: 100% valid examples; negatives fail closed.
 2. No application write occurs before explicit preview+apply; no AI call in parse/preview.

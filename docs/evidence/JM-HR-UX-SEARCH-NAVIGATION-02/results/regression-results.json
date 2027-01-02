@@ -1,0 +1,103 @@
+{
+  "taskId": "JM-HR-UX-SEARCH-NAVIGATION-02",
+  "phase": "IMPLEMENTATION_AND_LOCAL_ACCEPTANCE",
+  "status": "PASS",
+  "codeHead": "0d52660762b82913a2ac87b567b09d327a0ac3ee",
+  "baseEvidenceHead": "b40f837017577806f015148d603aef64432a9b41",
+  "remoteFeatureHead": "1162a4bd33df7fc713b756357a334887100cabca",
+  "remoteIntegrationHead": "9a72dab7cf1d6d97aa27ae81b2999e137009cbbe",
+  "mainHead": "5ad627eaaf4287553759372afe8165bd567e2f36",
+  "layoutAcceptance": {
+    "status": "PASS",
+    "cases": "18/18",
+    "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/layout-acceptance.json",
+    "compactClosedHeightPx": 182.265625
+  },
+  "existingSearchAcceptance": {
+    "status": "PASS",
+    "cases": "16/16",
+    "extraChecks": [
+      "UX03b",
+      "UX05b"
+    ],
+    "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/ux01-16-rerun.json",
+    "command": "EVIDENCE_DIR=<tmp> RESULT_FILENAME=ux01-16-rerun.json E2E_CODE_HEAD=0d52660762b82913a2ac87b567b09d327a0ac3ee node tests/e2e/jm-hr-ux-search-navigation-01.mjs"
+  },
+  "responsiveMatrix": {
+    "status": "PASS",
+    "runs": "12/12",
+    "widths": [
+      320,
+      390,
+      430,
+      768,
+      1024,
+      1440
+    ],
+    "languages": [
+      "de",
+      "en"
+    ],
+    "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/responsive-matrix.json"
+  },
+  "hrRegression": {
+    "status": "PASS",
+    "command": "npx vitest run --maxWorkers=1 <30 HR/MOCEF test files>",
+    "files": 30,
+    "testsPassed": 404
+  },
+  "safetyRegression": {
+    "status": "PASS",
+    "command": "npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts",
+    "testsPassed": 168,
+    "originalMatrix": "90/90",
+    "exploratoryMatrix": "34/34",
+    "totalMatrix": "124/124"
+  },
+  "mocefValidation": {
+    "status": "PASS",
+    "command": "npx vitest run --maxWorkers=1 src/lib/mocef/hr/validator.test.ts",
+    "testsPassed": 7
+  },
+  "existingHrBrowserAcceptance": {
+    "status": "PASS",
+    "command": "node tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs",
+    "result": "PASS HR workspace isolation/browser matrix: 320, 390, 430, 768, 1024, 1440px; keyboard; DE/EN; no additional API requests"
+  },
+  "build": {
+    "status": "PASS",
+    "command": "npm run build"
+  },
+  "auditCheck": {
+    "status": "PASS",
+    "command": "npm run audit:check",
+    "entries": 967,
+    "newFindings": 0
+  },
+  "reportIndex": {
+    "status": "PASS",
+    "command": "node scripts/release-management/build-report-index.mjs",
+    "reports": "881 top-level / 4 nested",
+    "assets": "1335",
+    "regressions": 0,
+    "drift": "none"
+  },
+  "releaseVerification": {
+    "status": "PASS",
+    "command": "npm run release:verify",
+    "steps": "6/6"
+  },
+  "secretScan": "PASS",
+  "diffCheck": "PASS",
+  "screenshots": [
+    "browser/header-search-desktop.png",
+    "browser/header-search-mobile.png",
+    "browser/navigation-desktop.png",
+    "browser/navigation-mobile.png",
+    "browser/communication-submenu.png",
+    "browser/compact-search.png",
+    "browser/search-results-expanded.png"
+  ],
+  "remotePush": "NOT_AUTHORIZED / NOT_PERFORMED",
+  "r05Status": "UNCHANGED"
+}

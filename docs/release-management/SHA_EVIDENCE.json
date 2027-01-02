@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "39df84f97eedb9c5404f47f142a77996b299940e119d98d26c0571529e516114",
-  "reviewReason": "Close rel-2026-12-24-2-17-5 lifecycle with final release evidence, report, notes and auditlog"
+  "shaTokenEvidenceSha256": "bdb97119dff001ac7b32a07683c62e1eeeebc5e232b2c759aa636fa0843d3e7d",
+  "reviewReason": "OD-W6-02: accept reviewed release-report evidence after OD-W6-01 controlled publication of feature and docs evidence branches"
 }

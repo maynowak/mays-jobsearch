@@ -1,0 +1,33 @@
+BUNDLE_CHECK mays-job-matcher {"scripts":["/assets/main-CRyDJP_w.js","/_next-live/feedback/feedback.js"],"exactSha":true,"exactVersion":true,"layoutMarkers":true}
+PASS L01: Sticky main navbar never covers search card, search label/input or focus target after scroll/focus; scroll-margin-top holds
+PASS L02: All four safety filters are fully visible inside the compact search card and below the main navigation
+PASS L03: Quick-navigation groups, links and sidebar buttons remain fully inside their containers (no scrollWidth/rect overflow)
+PASS L04: Open communication submenu contains the active tile inside its group/card and does not overlap neighboring groups
+PASS L05: Long German navigation labels (HR-Kommunikationsvorlagen, Fristen- und Abhängigkeitsanalyse) wrap within container without clipping
+PASS L06: Compact closed search card is 182px high with visible safety filters and empty state; previous ~388px card was reduced
+PASS L07: Results overview and area filters expand/collapse independently; query and visible count are preserved and content stays in flow
+PASS L08: Überstundenausgleich/Ueberstundenausgleich/Uberstundenausgleich and Änderung/Aenderung/Anderung, Öffentlich/Oeffentlich/Offentlich, Straße/Strasse return identical result sets
+PASS L09: Multiword (änderung offentlich) and partial (berstunden) search still match deterministically
+PASS L10: Highlighting marks original text characters (Überstundenausgleich, Straße, Änderung, Öffentlich) at correct positions without replacing source spellings
+PASS L11: German UI shows German localized explanation, English UI shows English explanation; source texts stay original and no mixed-language analyzer strings remain
+PASS L12: Singular/plural labels verified: 1 Treffer/1 Bereich/2+ Treffer/Bereiche and 1 match/1 area/2+ matches/areas
+PASS L13: Exactly one accessible FieldClear × control is visible; native WebKit duplicate search cancel button is hidden
+PASS L14: Keyboard: ArrowDown/Enter activates a result, focus-visible outline is visible, Escape clears and returns focus, Tab reaches filter toggle
+PASS L17: Direct result navigation focuses/selects the original source term at destination and sets temporary highlight
+PASS L18: BLOCK/REVIEW search results stay read-only; no auto-generated question/agenda entries and source text remains unchanged (matrix regression separately)
+MATRIX_PASS de 320
+MATRIX_PASS de 390
+MATRIX_PASS de 430
+MATRIX_PASS de 768
+MATRIX_PASS de 1024
+MATRIX_PASS de 1440
+MATRIX_PASS en 320
+MATRIX_PASS en 390
+MATRIX_PASS en 430
+MATRIX_PASS en 768
+MATRIX_PASS en 1024
+MATRIX_PASS en 1440
+PASS L15: Mobile 320/390/430 touch targets and communication template selection work; compact search and quick-nav remain usable
+PASS L16: No horizontal document/search/navigation overflow at 320/390/430/768/1024/1440 in DE and EN
+LAYOUT_ACCEPTANCE {"L01":"Sticky main navbar never covers search card, search label/input or focus target after scroll/focus; scroll-margin-top holds","L02":"All four safety filters are fully visible inside the compact search card and below the main navigation","L03":"Quick-navigation groups, links and sidebar buttons remain fully inside their containers (no scrollWidth/rect overflow)","L04":"Open communication submenu contains the active tile inside its group/card and does not overlap neighboring groups","L05":"Long German navigation labels (HR-Kommunikationsvorlagen, Fristen- und Abhängigkeitsanalyse) wrap within container without clipping","L06":"Compact closed search card is 182px high with visible safety filters and empty state; previous ~388px card was reduced","L07":"Results overview and area filters expand/collapse independently; query and visible count are preserved and content stays in flow","L08":"Überstundenausgleich/Ueberstundenausgleich/Uberstundenausgleich and Änderung/Aenderung/Anderung, Öffentlich/Oeffentlich/Offentlich, Straße/Strasse return identical result sets","L09":"Multiword (änderung offentlich) and partial (berstunden) search still match deterministically","L10":"Highlighting marks original text characters (Überstundenausgleich, Straße, Änderung, Öffentlich) at correct positions without replacing source spellings","L11":"German UI shows German localized explanation, English UI shows English explanation; source texts stay original and no mixed-language analyzer strings remain","L12":"Singular/plural labels verified: 1 Treffer/1 Bereich/2+ Treffer/Bereiche and 1 match/1 area/2+ matches/areas","L13":"Exactly one accessible FieldClear × control is visible; native WebKit duplicate search cancel button is hidden","L14":"Keyboard: ArrowDown/Enter activates a result, focus-visible outline is visible, Escape clears and returns focus, Tab reaches filter toggle","L17":"Direct result navigation focuses/selects the original source term at destination and sets temporary highlight","L18":"BLOCK/REVIEW search results stay read-only; no auto-generated question/agenda entries and source text remains unchanged (matrix regression separately)","L15":"Mobile 320/390/430 touch targets and communication template selection work; compact search and quick-nav remain usable","L16":"No horizontal document/search/navigation overflow at 320/390/430/768/1024/1440 in DE and EN"}
+E2E02_STATUS PASS

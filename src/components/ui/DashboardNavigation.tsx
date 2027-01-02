@@ -72,6 +72,7 @@ interface DashboardSectionSwitcherProps {
   title: string;
   currentLabel: string;
   activeLabel: string;
+  idPrefix?: string;
   onSelect: (id: string) => void;
 }
 
@@ -83,32 +84,36 @@ export const DashboardSectionSwitcher = ({
   title,
   currentLabel,
   activeLabel,
+  idPrefix = 'dashboard-section',
   onSelect,
 }: DashboardSectionSwitcherProps) => {
   const activeItem = items.find((item) => item.id === activeId);
+  const titleId = `${idPrefix}-switcher-title`;
+  const currentId = `${idPrefix}-current`;
+  const selectId = `${idPrefix}-select`;
   return (
     <section
       className="dashboard-section-switcher"
-      aria-labelledby="dashboard-section-switcher-title"
+      aria-labelledby={titleId}
       data-active-section={activeId}
     >
-      <h2 id="dashboard-section-switcher-title" className="dashboard-section-switcher__title">
+      <h2 id={titleId} className="dashboard-section-switcher__title">
         {title}
       </h2>
-      <p className="dashboard-section-switcher__current" id="dashboard-section-current" aria-live="polite">
+      <p className="dashboard-section-switcher__current" id={currentId} aria-live="polite">
         <span className="dashboard-section-switcher__current-marker" aria-hidden="true">✓</span>
         <span className="dashboard-section-switcher__current-label">{currentLabel}:</span>{' '}
         <strong className="dashboard-section-switcher__current-value">
           {activeItem?.label ?? activeId}
         </strong>
       </p>
-      <label className="dashboard-section-switcher__label" htmlFor="dashboard-section-select">
+      <label className="dashboard-section-switcher__label" htmlFor={selectId}>
         {ariaLabel}
       </label>
       <select
-        id="dashboard-section-select"
+        id={selectId}
         value={activeId}
-        aria-describedby="dashboard-section-current"
+        aria-describedby={currentId}
         onChange={(event) => onSelect(event.target.value)}
       >
         {items.map((item) => (

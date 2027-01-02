@@ -16,7 +16,7 @@ Die reale Vercel-Strategie unterscheidet drei Umgebungen:
 |---|---|---|---|
 | Development | `vercel dev` | `development` | lokale Runtime, interne Tests |
 | Preview | `vercel deploy` | `preview` | öffentliche Abnahme-Umgebung |
-| Production | `vercel --prod` | `production` | Live-Betrieb |
+| Production | `main`-Merge (Git-Integration); manuelles `vercel --prod` nur Ausnahme mit Freigabe | `production` | Live-Betrieb |
 
 **Development ≠ Preview ≠ Production.** Jede Umgebung hat eine eigene `VERCEL_ENV`-Bezeichnung
 und eigene Deployment-Artefakte.
@@ -48,19 +48,43 @@ Report-/Doku-Commits ohne neues Deployment). Der Footer friert die Identität de
 Artefakts ein und wechselt nicht, wenn Git danach weiterverändert wird. Keine Secrets in
 Build-Informationen aufnehmen.
 
-## Current Production (2026-11-25)
+## Current Production (2026-12-27, Wave B validated)
 
 | Wert | Stand |
 | --- | --- |
-| `origin/main` / Production-SHA | `df1fe01983487b6badcc29653a3f8474f10a5938` |
-| Version | `2.2.0` |
-| `mays-jobsearch` Deployment | `dpl_GXVGsTs1u98y2952bCqGUVuCtBgE` — READY |
-| `mays-job-matcher` Deployment | `dpl_BrrdddUMvZ21YyUTWn8z6RidGVPr` — READY |
+| `origin/main` / Production-SHA | `5ad627eaaf4287553759372afe8165bd567e2f36` |
+| Version | `2.17.5` |
+| `mays-jobsearch` Deployment | READY (Bundle enthält `2.17.5` / `5ad627e`, HTTP 200 beide Domains) |
+| `mays-job-matcher` Deployment | READY (Bundle enthält `2.17.5` / `5ad627e`, HTTP 200 beide Domains) |
 | Domains | `www.mays-job-matcher.app`, `mays-jobsearch.vercel.app` |
-| Footer | `Version 2.2.0 · production · main · df1fe01` |
+| Footer | `Version 2.17.5 · production · main · 5ad627e` |
+
+Wave B validierte Produktion: beide Domains HTTP 200; served Bundles (`main-CbVUbTfJ.js` / `main-D4p3CL0s.js`) enthalten `2.17.5` / `5ad627e`; CodeQL und automatische Production-Deployments PASS; 168/168 Browser-Harness-Checks und 17/17 read-only Production-QA-Checks bestanden; gefüllte Produktionsdaten-QA und frische Consent-Mutations-E2E sind `NOT_VERIFIED`.
 
 Beide Deployments wurden durch die Git-/Vercel-Automatisierung nach dem Merge
-von PR #66 erzeugt. Kein manuelles `vercel --prod` war beteiligt.
+von PR #185 erzeugt. Zusätzlich wurde in Wave B eine begrenzte
+Production-Verfügbarkeit geprüft; keine neuen Terraform-/RIS-/AWS-Aktionen.
+
+### Freigabegrenzen und automatische Produktion
+
+- **Merge nach `main`:** Ein genehmigter Merge/Push nach `main` löst wegen
+  `git.deploymentEnabled.main: true` automatisch die Production-Deployments
+  der verbundenen Projekte aus. Das ist der normale Weg; `main` auf
+  Feature-/PR-Branches ist Preview-only.
+- **Doku-/Release-Notes-Branches:** `git.deploymentEnabled` ist für
+  `docs/**` und `release-notes/**` deaktiviert. Solche Branches erzeugen
+  keine Production-Deployments und sind nicht Teil des Production-Main-Flows.
+- **Merge-Freigabe ist keine Produktionsabnahme:** Ein Merge autorisiert nicht
+  automatisch Release-/Tag-Veröffentlichung oder die Feststellung
+  „Production akzeptiert“. Nach dem automatischen Deployment müssen beide
+  Projekte READY, Deployment-IDs, Footer-SHA und Smoke-/Read-only-Checks
+  getrennt verifiziert werden.
+- **Manuelles `vercel --prod`:** Nur ausdrücklich freigegebene Ausnahme (z. B.
+  Hotfix-/Env-Redeploy oder Rollback), nie der normale Main-Merge-Weg.
+- **Rollback:** Ein Rollback/Promote ist eine eigene freigabepflichtige Aktion;
+  er wird nicht automatisch durch einen Merge ausgelöst und nicht in dieser
+  Dokumentationswelle ausgeführt. Ein Rollback muss die zuvor verifizierte
+  Deployment-ID/Commit-SHA und die Freigabe dokumentieren.
 
 ## Deploy
 
@@ -74,7 +98,9 @@ Projekte. Nach jedem Merge:
 4. Public Smoke und – falls verfügbar – authentifizierte Read-only-E2E
    ausführen.
 
-Manuelles Deployment ist nur mit ausdrücklicher Freigabe zulässig:
+**Ausnahme — manuelles Production-Deployment (nur mit ausdrücklicher Freigabe):**
+Der normale Main-Merge benötigt keine manuellen CLI-Befehle. Nur für eine
+freigegebene Ausnahme (z. B. Hotfix oder Rollback) gilt:
 
 ```bash
 npm i -g vercel
@@ -118,7 +144,7 @@ Live-URLs:
 | `UPSTASH_REDIS_REST_TOKEN` | Upstash REST token (same uses as above) | `api/_lib/cache.mjs`, `api/_lib/alerts.mjs` | Required for caching and alerts | Yes |
 | `RESEND_API_KEY` | Resend authentication for the daily digest emails | `api/cron/digest.mjs` | Required for digest emails | Yes |
 | `DIGEST_FROM` | Sender address (verified Resend domain) | `api/cron/digest.mjs` | Required for digest emails | No |
-| `CRON_SECRET` | Protects `/api/cron/digest` (Bearer auth) | `api/cron/digest.mjs` | Optional (cron also trusts `x-vercel-cron`) | Yes |
+| `CRON_SECRET` | Protects `/api/cron/digest` (Bearer-only, constant-time); missing secret fails closed with 503 | `api/cron/digest.mjs` | Required for digest invocation (`x-vercel-cron` is not a trust boundary) | Yes |
 | `OPENROUTER_MONTHLY_MAX_REQUESTS` | OpenRouter request-count backstop for the cost guard (default `1000`/month) | `api/_lib/config.mjs` / `api/_lib/usage.mjs` | Optional (safe default) | No |
 | `EDENAI_MONTHLY_MAX_REQUESTS` | EdenAI request-count backstop (default `200`/month) | `api/_lib/config.mjs` / `api/_lib/usage.mjs` | Optional (safe default) | No |
 | `APIFY_MONTHLY_MAX_RUNS` | Apify Actor-run backstop for the cost guard (default `100`/month) | `api/_lib/config.mjs` / `api/_lib/usage.mjs` | Optional (safe default) | No |
@@ -143,7 +169,7 @@ The `/api/usage` diagnostics endpoint is **disabled (HTTP 403) until this token 
 # generate a random secret once, e.g.:
 openssl rand -hex 32          # or: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 vercel env add USAGE_DIAGNOSTICS_TOKEN   # select Production
-vercel --prod --scope maymilly            # redeploy so the variable is used
+vercel --prod --scope maymilly            # Ausnahme mit Freigabe: neues Production-Deployment, damit die geänderte Variable wirkt
 ```
 
 Then read the diagnostics with:
@@ -234,7 +260,7 @@ Activation implication: setting `RIS_CONSENT_NOTICE_VERSION=1.0` while RIS keeps
 
 ```bash
 vercel env add OPENROUTER_API_KEY   # then choose production / preview / development
-vercel --prod --scope maymilly      # redeploy so the variable is used
+vercel --prod --scope maymilly      # Ausnahme mit Freigabe: neues Production-Deployment, damit die geänderte Variable wirkt
 ```
 
 ## Cron
@@ -243,7 +269,7 @@ Defined in `vercel.json`:
 
 - path: `/api/cron/digest`
 - schedule: `0 7 * * *` (daily 07:00 UTC)
-- protected via `Authorization: Bearer <CRON_SECRET>` or the `x-vercel-cron` header
+- protected exclusively via `Authorization: Bearer <CRON_SECRET>` (constant-time compare); `x-vercel-cron` is not accepted as a trust boundary; missing secret returns `503 missing_config` (fail-closed); delivery pauses unless `ALERTS_DIGEST_ENABLED=true`
 
 ## Function runtime
 
@@ -319,10 +345,9 @@ The action remains disabled for general users until a separate rollout
 approval. A completed request does not prove physical deletion of S3 versions,
 backups, logs or PITR history.
 
-## CI/CD
+## Historische CI/CD-Altnotiz (überholt)
 
-- Not automated — deployments are performed explicitly via the CLI (see above).
-- Recommended: push to GitHub → import in Vercel → auto-deploy on push.
+> Die frühere Notiz „CI/CD nicht automatisiert; Deployments nur explizit via CLI“ ist **überholt**. Aktuell gilt: automatische Production-Deployments auf `main` sind über `vercel.json` (`git.deploymentEnabled.main: true`) aktiv; `docs/**` und `release-notes/**` sind deaktiviert; manuelles `vercel --prod` bleibt eine Freigabe-Ausnahme. Maßgeblich sind die aktuellen Abschnitte oben und `vercel.json`.
 
 ## Rollback (Guest Model A)
 
@@ -338,10 +363,6 @@ backups, logs or PITR history.
 - A rollback must not silently allow TheirStack, JobsPipe or unknown paid
   providers.
 
-#Domain
+## Historische Domain-/CI-CD-Altnotiz (überholt)
 
-- Custom domain not yet configured.
-
-#CI/CD
-
-- Planned (GitHub + Vercel auto-deploy).
+> Die früheren Stubs „Custom domain not yet configured“ und „CI/CD: Planned“ sind **überholt**. Beide Production-Domains sind in den aktuellen Abschnitten oben dokumentiert; automatische Main-Deployments sind aktiv, `docs/**`/`release-notes/**` bleiben deaktiviert. Dieser Block bleibt nur als historischer Hinweis erhalten.

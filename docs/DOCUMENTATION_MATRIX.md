@@ -1,6 +1,16 @@
 # Documentation Inventory & Matrix
 
-**Stand:** 2026-11-25 · Production `df1fe01`
+> **Historical baseline note (2026-12-29):** This file is the preserved
+> 2026-11-25 consolidation inventory (`df1fe01` / `2.2.0`). It is not the
+> complete current inventory. The canonical inventory baseline for the
+> documentation lifecycle is the immutable 2,549-entry Wave A matrix
+> (`DOCUMENTATION_MATRIX.json` in the Wave package); the current candidate
+> delta and archive classification are recorded in the Wave resume/Owner
+> acceptance package and summarized in
+> [`DOCUMENTATION_ARCHIVE_REGISTER.md`](DOCUMENTATION_ARCHIVE_REGISTER.md).
+> Historical report bodies are not rewritten.
+
+**Historical stand:** 2026-11-25 · Historical production `df1fe01`
 **Zweck:** Nachvollziehbares Inventar der Projektdokumentation vor und nach der
 Konsolidierung. Keine historischen Release-Berichte werden überschrieben.
 

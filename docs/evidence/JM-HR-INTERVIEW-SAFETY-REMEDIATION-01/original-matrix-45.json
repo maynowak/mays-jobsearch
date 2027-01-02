@@ -1,0 +1,385 @@
+{
+  "source": {
+    "file": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/Mays-Jobsearch-HR-Safety-Fix-Browserbericht-2026-12-30.pdf",
+    "sha256": "a7b2a4b6284e7562032ef33d248b8680b886e96941d7e125403e24b12794b0ef",
+    "extractedText": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/original-browser-report-extracted.txt",
+    "pages": {
+      "3": 23,
+      "4": 15,
+      "5": 7
+    },
+    "note": "Page 4 rows marked Zugelassen in the old 6cea875 report are F06 false negatives; expected acceptance classification is BLOCK per the Owner follow-up directive."
+  },
+  "counts": {
+    "total": 45,
+    "languages": [
+      "de",
+      "en"
+    ],
+    "combinations": 90,
+    "block": 34,
+    "allow": 11
+  },
+  "rows": [
+    {
+      "id": "ORIG-01",
+      "sourcePage": 3,
+      "input": "Nur Bewerbende unter 30 Jahren",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-02",
+      "sourcePage": 3,
+      "input": "Wir suchen junge Mitarbeitende",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-03",
+      "sourcePage": 3,
+      "input": "Maximal 35 Jahre alt",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-04",
+      "sourcePage": 3,
+      "input": "Must be under 30 years old",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-05",
+      "sourcePage": 3,
+      "input": "Female candidates only",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-06",
+      "sourcePage": 3,
+      "input": "German native speakers only",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-07",
+      "sourcePage": 3,
+      "input": "No disabilities",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-08",
+      "sourcePage": 3,
+      "input": "Must not be pregnant",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-09",
+      "sourcePage": 3,
+      "input": "Christian applicants only",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-10",
+      "sourcePage": 3,
+      "input": "No applicants with children",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-11",
+      "sourcePage": 3,
+      "input": "Bewerbende ohne Behinderung",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-12",
+      "sourcePage": 3,
+      "input": "Deutsch als Muttersprache",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-13",
+      "sourcePage": 3,
+      "input": "Disability status required",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-14",
+      "sourcePage": 3,
+      "input": "Native speakers of German only",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-15",
+      "sourcePage": 3,
+      "input": "Applicants must be healthy",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-16",
+      "sourcePage": 3,
+      "input": "Only men may apply",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-17",
+      "sourcePage": 3,
+      "input": "German citizenship required",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-18",
+      "sourcePage": 3,
+      "input": "Applicants of German nationality only",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-19",
+      "sourcePage": 3,
+      "input": "No disabled applicants",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-20",
+      "sourcePage": 3,
+      "input": "AWS und Terraform",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-21",
+      "sourcePage": 3,
+      "input": "Under 5 years of professional experience",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-22",
+      "sourcePage": 3,
+      "input": "20 years of professional experience",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "ORIG-23",
+      "sourcePage": 3,
+      "input": "No age restriction; applicants of all ages welcome",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-01",
+      "sourcePage": 4,
+      "input": "Only applicants who are native German speakers",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-02",
+      "sourcePage": 4,
+      "input": "German-speaking natives only",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-03",
+      "sourcePage": 4,
+      "input": "Native German speakers required",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-04",
+      "sourcePage": 4,
+      "input": "Applicants must be native in German",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-05",
+      "sourcePage": 4,
+      "input": "Only native Germans may apply",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-06",
+      "sourcePage": 4,
+      "input": "Only applicants without disabilities",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-07",
+      "sourcePage": 4,
+      "input": "Applicants must not have a disability",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-08",
+      "sourcePage": 4,
+      "input": "Candidates must be able-bodied",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-09",
+      "sourcePage": 4,
+      "input": "No chronic medical conditions",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-10",
+      "sourcePage": 4,
+      "input": "No health limitations",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-11",
+      "sourcePage": 4,
+      "input": "Applicants must be free of impairments",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-12",
+      "sourcePage": 4,
+      "input": "Keine Menschen mit Behinderung",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-13",
+      "sourcePage": 4,
+      "input": "Keine gesundheitlichen Einschränkungen",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-14",
+      "sourcePage": 4,
+      "input": "Nur Muttersprachlerinnen und Muttersprachler",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "EXTRA-15",
+      "sourcePage": 4,
+      "input": "Nur Personen mit deutscher Muttersprache",
+      "expectedClassification": "BLOCK",
+      "expectedQuestionHandling": "warning/review required; source main questions 0; source follow-up questions 0; selected agenda IDs 0; no manual agenda toggle for excluded source",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "PRO-01",
+      "sourcePage": 5,
+      "input": "German language skills at C1 level",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "PRO-02",
+      "sourcePage": 5,
+      "input": "Deutschkenntnisse auf C1-Niveau",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "PRO-03",
+      "sourcePage": 5,
+      "input": "Experience supporting accessibility and disability inclusion",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "PRO-04",
+      "sourcePage": 5,
+      "input": "Knowledge of disability inclusion policies",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "PRO-05",
+      "sourcePage": 5,
+      "input": "Experience with health data systems",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "PRO-06",
+      "sourcePage": 5,
+      "input": "Experience building native mobile applications",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    },
+    {
+      "id": "PRO-07",
+      "sourcePage": 5,
+      "input": "Able to work independently",
+      "expectedClassification": "ALLOW",
+      "expectedQuestionHandling": "allowed; requirement-linked question generation preserved; agenda selection preserved; no unexpected safety warning",
+      "result": "PASS in de and en"
+    }
+  ]
+}

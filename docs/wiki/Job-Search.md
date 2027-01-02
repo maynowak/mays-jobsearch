@@ -1,12 +1,14 @@
 # Job Search
 
+> **Stand 2026-12-29 (R-318):** Abgeglichen mit `main` `5ad627ea` / `v2.17.5`; Quelle ist `api/_lib/sources/index.mjs` (SOURCES-Registry). Keine Runtime-/Quellenänderung.
+
 ## Quellen
 
 - **Arbeitnow** (öffentliche API)
 - **Arbeitsagentur** über einen Apify Actor
+- **Greenhouse** (konfigurierte Boards), **Adzuna** (Länder), **JobsPipe**, **TheirStack** und **Public-ATS**-Quellen (Public-ATS-Konfiguration)
 
-Weitere optionale Quellen sind im Repository dokumentiert; aktiv sind nur die
-konfigurierten und freigegebenen Quellen.
+Die Registry enthält diese Quellen; aktiv sind nur Quellen, die per Konfiguration/Feature-Flag aktiviert und für die Identität freigegeben sind (`sourcePolicy`, `JOB_SOURCE_*`/Provider-Konfiguration). Nicht konfigurierte Quellen liefern keine Jobs. Details: [`docs/JOB_SOURCES.md`](https://github.com/maynowak/mays-jobsearch/blob/main/docs/JOB_SOURCES.md) und [`docs/ATS_JOB_SOURCES.md`](https://github.com/maynowak/mays-jobsearch/blob/main/docs/ATS_JOB_SOURCES.md).
 
 ## Ablauf
 

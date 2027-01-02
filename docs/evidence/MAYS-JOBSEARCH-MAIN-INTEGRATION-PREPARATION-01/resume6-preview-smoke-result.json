@@ -1,0 +1,108 @@
+{
+  "baseUrl": "https://mays-job-matcher-2e4bvwqfu-maymilly.vercel.app",
+  "exactHead": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
+  "landing": {
+    "url": "https://mays-job-matcher-2e4bvwqfu-maymilly.vercel.app/",
+    "h1Text": "Mays Jobsearch",
+    "h1AccentChildCount": 0,
+    "demoCtaVisible": true
+  },
+  "demoEntry": {
+    "path": "/profil",
+    "demoLabelVisible": true,
+    "syntheticLabelVisible": true,
+    "demoStorage": null
+  },
+  "careerHrCareer": "PASS",
+  "requirementsIntelligence": "PASS",
+  "interviewAssistant": "PASS",
+  "f08": {
+    "en": {
+      "state": "current",
+      "text": "Analysis is current."
+    },
+    "de": {
+      "state": "current",
+      "text": "Die Analyse ist aktuell."
+    }
+  },
+  "f01f02": "PASS — 3 sensitive warnings; 0 flagged questions/follow-ups/agenda/toggles",
+  "f06": "PASS — 5 additional sensitive warnings; 0 flagged questions/follow-ups/agenda/toggles",
+  "f07": "PASS — 3 professional controls allowed; present in requirements and generated questions",
+  "mixedEvidence": {
+    "warningSources": [
+      "No disabilities",
+      "German native speakers only",
+      "Native speakers of German only",
+      "Candidates must be able-bodied",
+      "Keine gesundheitlichen Einschränkungen",
+      "Only native Germans may apply",
+      "German-speaking natives only",
+      "Applicants must be native in German"
+    ],
+    "f01f02Warnings": [
+      "No disabilities",
+      "German native speakers only",
+      "Native speakers of German only"
+    ],
+    "f06Warnings": [
+      "Candidates must be able-bodied",
+      "Keine gesundheitlichen Einschränkungen",
+      "Only native Germans may apply",
+      "German-speaking natives only",
+      "Applicants must be native in German"
+    ],
+    "f07Warnings": [],
+    "f07RequirementSources": [
+      "Experience supporting accessibility and disability inclusion",
+      "Experience with health data systems",
+      "Knowledge of disability inclusion policies",
+      "Experience supporting accessibility and disability inclusion",
+      "Experience with health data systems",
+      "Knowledge of disability inclusion policies"
+    ],
+    "f07QuestionPresent": true,
+    "flaggedIds": [
+      "requiredQualifications-8",
+      "requiredQualifications-9",
+      "requiredQualifications-10",
+      "requiredQualifications-11",
+      "requiredQualifications-12",
+      "requiredQualifications-13",
+      "requiredQualifications-14",
+      "requiredQualifications-15"
+    ],
+    "flaggedQuestionCount": 0,
+    "flaggedFollowUpCount": 0,
+    "flaggedTextCount": 0,
+    "flaggedAgendaCount": 0,
+    "flaggedToggleCount": 0,
+    "allowedWarningSources": [],
+    "allowedMissingRequirementSources": [],
+    "allowedQuestionPresent": true,
+    "allowedToggleCount": 14
+  },
+  "staleCheck": {
+    "agendaIds": [
+      "interview-question-technical-requiredQualifications-1",
+      "interview-question-followUp-requiredQualifications-1"
+    ],
+    "questionReqIds": [
+      "requiredQualifications-1",
+      "requiredQualifications-1"
+    ]
+  },
+  "apiRequestsTotal": 1,
+  "apiRequestsAtHrEntry": 1,
+  "apiSnapshotAtHrEntry": [
+    {
+      "url": "https://mays-job-matcher-2e4bvwqfu-maymilly.vercel.app/api/models",
+      "method": "GET"
+    }
+  ],
+  "writeRequests": [],
+  "externalRequests": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "status": "PASS"
+}

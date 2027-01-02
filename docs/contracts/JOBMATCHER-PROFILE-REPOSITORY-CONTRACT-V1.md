@@ -1,7 +1,8 @@
 # Job Matcher Profile Repository Contract v1
 
-**Status:** SPECIFIED / PROPOSED — interfaces only; no production code added
-**Date:** 2026-10-31
+**Historical Status (2026-10-31):** SPECIFIED / PROPOSED — interfaces target at that date
+**Current implementation status (2026-12-29, R-020):** Repository/session/remote interfaces are now present in production code paths: `src/lib/applications/repositoryTypes.ts`, `sessionRepository.ts`, `risRemoteRepository.ts`, `remoteCapability.ts`, plus session/RIS CV and search-profile stores. Remote capability, flags and consent gates apply; exact contract conformance, authenticated production verification and retention/erasure boundaries remain subject to current docs and Owner/Privacy/Legal decisions. This file remains a target interface contract, not proof of every interface rule. No runtime change by this update.
+**Date:** 2026-10-31 (historical); status reconciled 2026-12-29
 
 ## 1. Purpose
 

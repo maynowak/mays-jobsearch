@@ -59,6 +59,7 @@ import {
   type CvBuilderWorkspaceReturnPayload,
   type CvBuilderWorkspaceReturnStatus,
 } from "./lib/cvBuilder/workspaceHandoff";
+import type { WorkspaceMode } from "./lib/workspaceMode";
 import CvConsentGate from "./components/CvConsentGate";
 import CvProcessingStatus from "./components/CvProcessingStatus";
 import CvProcessingSteps from "./components/CvProcessingSteps";
@@ -177,7 +178,12 @@ import { isLogoutInProgress } from "./lib/authFlow";
 import { clearDemoMode, isDemoMode } from "./lib/demoMode";
 import { createDemoDashboardApplications } from "./lib/demoData";
 import { CROSS_TAB_CONSENT_EVENT, CROSS_TAB_DATA_EVENT } from "./lib/tabSession";
-import { deriveAuthProfileKey, isVerifiedAuthProfileKey, UNVERIFIED_AUTH_KEY } from "./lib/authIdentity";
+import {
+  deriveAuthProfileKey,
+  deriveAuthTransitionKey,
+  isVerifiedAuthProfileKey,
+  UNVERIFIED_AUTH_KEY,
+} from "./lib/authIdentity";
 import type { ProfileStatusRowId, ProfileStatusSignals } from "./lib/profileStatus";
 
 
@@ -343,6 +349,14 @@ const isSearch = window.location.pathname === "/search";
   // `iss` + `sub` is the stable identity combination. Email is not used as an
   // identity fallback because identical addresses must not merge users.
   const authProfileKey = deriveAuthProfileKey(isAuth, auth.user?.profile);
+  // Ephemeral key for in-memory resets/component isolation. It never replaces
+  // the verified persistence key above and must not be passed to remote/session
+  // storage adapters (which treat `auth:unverified` as non-persistable).
+  const authTransitionKey = deriveAuthTransitionKey(
+    isAuth,
+    auth.user?.profile,
+    auth.user
+  );
 
   // JM-MOBILE-SESSION-CONTINUITY-01: recovery bootstrap/identity guards.
   const recoveryBootstrapDoneRef = useRef(false);
@@ -422,7 +436,7 @@ const isSearch = window.location.pathname === "/search";
     resolve: (result: "created" | "updated") => void;
     reject: (error: unknown) => void;
   } | null>(null);
-  const applicationStatusScope = authProfileKey ?? "guest";
+  const applicationStatusScope = authTransitionKey ?? "guest";
   const applicationStatusScopeRef = useRef(applicationStatusScope);
   applicationStatusScopeRef.current = applicationStatusScope;
   const applicationRepositoryRef = useRef(applicationRepository);
@@ -645,8 +659,8 @@ const isSearch = window.location.pathname === "/search";
 
   // Handoff callbacks are created when a tab is opened. The ref always reflects
   // the identity at the moment a return is written to the repository.
-  const authProfileKeyRef = useRef(authProfileKey);
-  authProfileKeyRef.current = authProfileKey;
+  const authTransitionKeyRef = useRef(authTransitionKey);
+  authTransitionKeyRef.current = authTransitionKey;
   const [applicationStorageMode, setApplicationStorageMode] = useState<"session" | "remote">("session");
   // Remote application lists are server-authoritative. Re-read them when a
   // background tab becomes visible or another tab announces a change; never
@@ -810,6 +824,12 @@ const isSearch = window.location.pathname === "/search";
     }
   }, [cvStorageEnabled, persistentCvStorage.consent?.consent?.status]);
   const previousAuthProfileKeyRef = useRef<string | null | undefined>(undefined);
+  // JM-HR-WORKSPACE-SETTINGS-01: lokaler Arbeitsbereichs-Modus als reine
+  // UI-Präferenz pro Tab. CAREER ist der Standard; es gibt keine Speicherung
+  // (kein localStorage/sessionStorage/Cookie/DB/Remote) und keine Wirkung auf
+  // Login, Rolle, Berechtigung oder Mandant. Beim Schließen des Tabs fällt
+  // der Zustand automatisch wieder auf CAREER zurück.
+  const [workspaceMode, setWorkspaceMode] = useState<WorkspaceMode>("CAREER");
   // JM-PROFILE-UI-HARDENING-05: async operations capture this epoch and must not
   // apply late results after a user switch/logout.
   const sessionEpochRef = useRef(0);
@@ -827,14 +847,15 @@ const isSearch = window.location.pathname === "/search";
   };
   useEffect(() => {
     const previous = previousAuthProfileKeyRef.current;
-    if (previous !== undefined && previous !== authProfileKey) {
+    if (previous !== undefined && previous !== authTransitionKey) {
       // JM-MOBILE-SESSION-CONTINUITY-01: tab-local recovery belongs strictly to
       // one identity. The initial OIDC loading -> resolved transition is a
       // bootstrap (restore the resolved identity's own record in the restore
       // effect); every later identity change and logout drops all recovery.
       // F5: an unverified -> verified transition is verification completion,
       // not an identity switch, and re-arms the bootstrap restore.
-      const wasUnverified = previous === UNVERIFIED_AUTH_KEY;
+      const wasUnverified =
+        previous !== null && !isVerifiedAuthProfileKey(previous);
       const isBootstrapTransition =
         !recoveryBootstrapDoneRef.current &&
         (wasUnverified
@@ -920,11 +941,15 @@ const isSearch = window.location.pathname === "/search";
       setFoundJobs([]);
       setWatchlist([]);
       setPhase("idle");
+      // JM-HR-WORKSPACE-SETTINGS-01: der Arbeitsbereichs-Modus gehört zur
+      // Identität dieser Sitzung. Kontowechsel/Logout kehren ohne das
+      // bestehende Reset anzutasten zum sicheren Standard CAREER zurück.
+      setWorkspaceMode("CAREER");
     }
-    previousAuthProfileKeyRef.current = authProfileKey;
+    previousAuthProfileKeyRef.current = authTransitionKey;
     // JM-PROFILE-LOADING-UX-01: Statusdaten gehören erst ab hier zum neuen Konto.
-    profileStatusOwnerRef.current = authProfileKey;
-  }, [authProfileKey]);
+    profileStatusOwnerRef.current = authTransitionKey;
+  }, [authProfileKey, authTransitionKey]);
 
   // JM-MOBILE-SESSION-CONTINUITY-01: restore approved derived session data
   // from this tab's sessionStorage once identity AND any required server
@@ -2164,11 +2189,11 @@ const isSearch = window.location.pathname === "/search";
     const searchStatus = persistentSearchProfiles.consent?.consent?.status ?? null;
     const previous = previousConsentStatusRef.current;
     previousConsentStatusRef.current = {
-      identity: authProfileKey,
+      identity: authTransitionKey,
       cv: cvStatus,
       search: searchStatus,
     };
-    const sameIdentity = previous?.identity === authProfileKey;
+    const sameIdentity = previous?.identity === authTransitionKey;
     if (cvStatus === "WITHDRAWN" && (!sameIdentity || previous?.cv !== "WITHDRAWN")) {
       clearSessionRecoveryForPurpose("cv-storage");
       consentWithdrawnHandlersRef.current.cv();
@@ -2178,7 +2203,7 @@ const isSearch = window.location.pathname === "/search";
       consentWithdrawnHandlersRef.current.search();
     }
   }, [
-    authProfileKey,
+    authTransitionKey,
     persistentCvStorage.consent?.consent?.status,
     persistentSearchProfiles.consent?.consent?.status,
   ]);
@@ -2210,7 +2235,7 @@ const isSearch = window.location.pathname === "/search";
   };
 
   const workspaceExpectation = (): CvBuilderWorkspaceOwnership => ({
-    identityKey: authProfileKeyRef.current,
+    identityKey: authTransitionKeyRef.current,
     epoch: sessionEpochRef.current,
     cvGeneration: currentCvBuilderSessionGeneration(),
   });
@@ -2278,7 +2303,7 @@ const isSearch = window.location.pathname === "/search";
       payload.identityKey,
       expected,
       {
-        identityKey: authProfileKeyRef.current,
+        identityKey: authTransitionKeyRef.current,
         epoch: sessionEpochRef.current,
         cvGeneration: currentCvBuilderSessionGeneration(),
       }
@@ -5381,8 +5406,8 @@ const isSearch = window.location.pathname === "/search";
 
   const dashboardApplicationsSection = (
     <ApplicationsSection
-                  authProfileKey={authProfileKey ?? undefined}
-      key={authProfileKey ?? "guest"}
+      authProfileKey={authProfileKey ?? undefined}
+      key={authTransitionKey ?? "guest"}
       repository={applicationRepository}
       storageMode={applicationStorageMode}
       migration={applicationMigration ?? undefined}
@@ -5540,12 +5565,14 @@ const isSearch = window.location.pathname === "/search";
             careerSummarySynthetic={false}
             onOpenApplicationsStatus={handleOpenApplicationsStatus}
             onOpenApplicationsCareer={handleOpenApplicationsCareer}
+            workspaceMode={workspaceMode}
+            onWorkspaceModeChange={setWorkspaceMode}
           />
         </main>
-        {cvProcessingUI}
-        {cvBuilderUi}
-        {letterModalNode}
-        {applicationHandoffNode}
+        {workspaceMode === 'CAREER' && cvProcessingUI}
+        {workspaceMode === 'CAREER' && cvBuilderUi}
+        {workspaceMode === 'CAREER' && letterModalNode}
+        {workspaceMode === 'CAREER' && applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );
@@ -5573,12 +5600,14 @@ const isSearch = window.location.pathname === "/search";
             careerSummarySynthetic={false}
             onOpenApplicationsStatus={handleOpenApplicationsStatus}
             onOpenApplicationsCareer={handleOpenApplicationsCareer}
+            workspaceMode={workspaceMode}
+            onWorkspaceModeChange={setWorkspaceMode}
           />
         </main>
-        {cvProcessingUI}
-        {cvBuilderUi}
-        {letterModalNode}
-        {applicationHandoffNode}
+        {workspaceMode === 'CAREER' && cvProcessingUI}
+        {workspaceMode === 'CAREER' && cvBuilderUi}
+        {workspaceMode === 'CAREER' && letterModalNode}
+        {workspaceMode === 'CAREER' && applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );
@@ -5609,7 +5638,7 @@ const isSearch = window.location.pathname === "/search";
     // anderen Kontos (ownerKey gegen activeOwnerKey).
     const profileStatusSignals: ProfileStatusSignals = {
       ownerKey: profileStatusOwnerRef.current,
-      activeOwnerKey: authProfileKey,
+      activeOwnerKey: authTransitionKey,
       auth: {
         loading: false,
         error: false,
@@ -5707,6 +5736,8 @@ const isSearch = window.location.pathname === "/search";
         careerSummarySynthetic
         onOpenApplicationsStatus={handleOpenApplicationsStatus}
         onOpenApplicationsCareer={handleOpenApplicationsCareer}
+        workspaceMode={workspaceMode}
+        onWorkspaceModeChange={setWorkspaceMode}
       />
     ) : (
       // Authentifizierter Benutzer oder anonymer Benutzer ohne Demo-Modus
@@ -5746,6 +5777,8 @@ const isSearch = window.location.pathname === "/search";
           onSearchWithdraw: persistentSearchProfiles.withdrawConsent,
           onSearchReload: persistentSearchProfiles.refresh,
         }}
+        workspaceMode={workspaceMode}
+        onWorkspaceModeChange={setWorkspaceMode}
       />
     );
 
@@ -5764,10 +5797,10 @@ const isSearch = window.location.pathname === "/search";
           <DemoBanner />
           {profileDashboard}
         </main>
-        {cvProcessingUI}
-        {cvBuilderUi}
-        {letterModalNode}
-        {applicationHandoffNode}
+        {workspaceMode === 'CAREER' && cvProcessingUI}
+        {workspaceMode === 'CAREER' && cvBuilderUi}
+        {workspaceMode === 'CAREER' && letterModalNode}
+        {workspaceMode === 'CAREER' && applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );

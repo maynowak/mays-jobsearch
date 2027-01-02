@@ -9,11 +9,89 @@ This document defines the project phases and the sprint backlog aligned with the
 
 ---
 
-## Current release status (2026-12-09)
+## Current release status (2026-12-29) — reconciled
 
-**Aktueller Release:** `2.12.5` — Production, vollständig (vollständige Stellenbeschreibungen, Lifecycle geschlossen)
-**Production-Basis:** `Version 2.12.5 · production · main`
-**Nächste Roadmap (unverbindliche Planung):** 2.13.0 SEO-Pilot, 2.14.0 Sequential
+- **Verified production baseline:** `Version 2.17.5 · production · main · 5ad627e`
+- **Main:** `5ad627eaaf4287553759372afe8165bd567e2f36` (unchanged; merge PR #185)
+- **Release:** signed tag `v2.17.5` → release commit `98e7c0791a98cb0b1207b56a063d57679e5816a2`; ledger entry `rel-2026-12-24-2-17-5` status `released`/`releaseApproval: approved`
+- **Evidence boundary:** production identity is the Wave B verified `2.17.5` / `5ad627e` bundle on both production hosts (2026-12-27); no fresh production check or deployment was performed for this documentation reconciliation.
+
+### Completed and production-verified
+
+| Area | Status | Verified scope / boundary |
+| --- | --- | --- |
+| Job search, job details, matching display, responsive search & session watchlist | `PRODUCTION_VERIFIED` | Released line; live bundle identity `2.17.5` / `5ad627e`; no fresh runtime E2E in this docs pass. |
+| ATS matching quality / requirements coverage | `PRODUCTION_VERIFIED` | PR #19 merged; current production bundle includes the ATS labels; historical report status remains dated evidence. |
+| CV workspace — core CV builder/editor, PDF import/parser/mapping, PDF export, session save | `PRODUCTION_VERIFIED` | Released CV workflow; session-first browser processing and PDF export. |
+| Application management — overview/filtering, MOCEF application import/export, Career summary | `PRODUCTION_VERIFIED` | Released application workflow and Career/MOCEF surfaces. |
+| MOCEF Career Intelligence / Career Dashboard / Exchange Engine | `PRODUCTION_VERIFIED` | Released Career/MOCEF functionality; filled-production-data QA remains `NOT_VERIFIED` (see Career/MOCEF docs); local/preview boundaries remain documented separately. |
+| Consent & privacy center, public legal pages, consent gates | `PRODUCTION_VERIFIED` | Released surfaces; fresh production grant/withdraw/regrant E2E remains `NOT_VERIFIED`. |
+| SEO public contract, targeted keyword content (D02), public pages & legal pages | `PRODUCTION_VERIFIED` | 2.17.0 D02 content on existing public URLs; automated SEO phases B–G are not active. |
+
+### Merged, awaiting production verification / boundaries
+
+| Area | Status | Boundary |
+| --- | --- | --- |
+| CV builder generated PDF → RIS storage (`/api/ris/cvs`) | `MERGED_NOT_PRODUCTION_VERIFIED` | Merge labels are on main/production; real RIS live E2E and formal generated-PDF privacy confirmation remain open. |
+| Application remote RIS writes / cover-letter attachment on remote applications | `MERGED_NOT_PRODUCTION_VERIFIED` | Remote/session repositories are on main; remote mutation boundaries and live verification limits apply. |
+| Account management / "Mein Konto" self-service UI | `MERGED_NOT_PRODUCTION_VERIFIED` | UI exists on main/production; authenticated production password/account flows remain unverified. |
+| Account erasure — opt-in UI + BFF `/api/ris/erasure` | `MERGED_NOT_PRODUCTION_VERIFIED` | Default-off/allowlist-gated; do not present as generally active or as complete physical erasure. |
+| Tab-local session continuity / logout & identity reset | `MERGED_NOT_PRODUCTION_VERIFIED` | Code is on main; production identity flows remain subject to documented evidence boundaries. |
+
+### Active implementation / review
+
+| Area | Status | Evidence / next boundary |
+| --- | --- | --- |
+| HR workspace / HR Intelligence | `IMPLEMENTED_LOCAL` | Branch `feature/agent-jm-hr-workspace-settings-01` at `758b519c` (PR #186 Draft, not merged); local HR worktree/report state preserved; no HR runtime/API/storage activation or production claim. |
+| Documentation Lifecycle Wave A–F resume | `IMPLEMENTED_LOCAL` / `REVIEW_BLOCKED` | PR #187 Draft at `cb8a32c9` plus local reconciliation edits; independent review remains blocked; publication and Owner acceptance pending. |
+| Structured CV durable profiles (03C UI + BFF + RIS backend) | `PREVIEW_VERIFIED` | Preview release-gate branch evidence; not merged into `main`; production activation blocked by consent/legal gates. |
+| Remote-MOCEF target contract | `PLANNED` | Target contract only; no remote endpoint enabled. |
+| Marketing / SEO phases B–G | `PLANNED` | Planning/measurement documents only; no automated monitoring or indexing claims verified here. |
+| Design-system living specification | `PARTIAL` / `NOT_VERIFIED` debt | 19/19 historical items reconciled in `MAYS-JM-DOC-DESIGN-SYSTEM-RECONCILIATION.md`; unresolved debt stays in `MAYS-JM-DOC-DESIGN-DEBT-REGISTER.md`; no CSS/runtime changes. |
+
+### MOCEF Selective Apply — target scope (`PLANNED`)
+
+**TARGET_SCOPE — `PLANNED`:** user-controlled selective data processing for
+MOCEF: import analysis and preview, categorization and conflict identification,
+individual change proposals, individual user acceptance/modification/rejection,
+and authorized individual persistence of confirmed changes through existing
+authorized data-processing and persistence functions; no automatic mass
+persistence into RIS. This is a product target only; no implementation
+commitment, version or delivery date is promised.
+
+**CURRENT_IMPLEMENTATION_STATUS:** Remote MOCEF Apply `BLOCKED`; Remote MOCEF
+Writes `BLOCKED`; selective MOCEF persistence into RIS `NOT_VERIFIED` /
+`PLANNED`; existing authorized individual BFF/RIS operations unchanged; no
+general RIS write restriction introduced. See `docs/ARCHITECTURE.md`
+`MOCEF Selective Apply — target scope (PLANNED)`.
+
+### Blocked / unresolved dependencies
+
+| Area | Status | Blocker / decision |
+| --- | --- | --- |
+| Remote-MOCEF-Apply enablement | `BLOCKED` | Policy-blocked; remote mass-import/apply remains disabled by design. |
+| Account erasure — full physical deletion / export / retention & server contract | `BLOCKED` | Server/contract/legal boundary open; no physical purge or universal deletion guarantee. |
+| Fresh production consent mutation E2E | `NOT_VERIFIED` | No authenticated production test identity in existing evidence; access/owner decision required. |
+| Independent combined review | `REVIEW_BLOCKED` | No qualified independent reviewer available without a separate Owner decision; see PR/mission report. |
+| Licensing wording conflict (`README.md` / Legal review) | Owner + Legal decision | Prepared wording is non-binding and unapplied; AGPL-3.0-only rights and legal files preserved unchanged. |
+| Security/privacy residuals | `UNKNOWN` / legal review | Remote at-rest encryption, deployed TLS and cross-user isolation remain `UNKNOWN`; Security-and-Privacy claims and legal decisions remain open. |
+
+### Superseded / historical
+
+The 2.17.5 and earlier release line is historical evidence; old release reports, design reports, screenshots, audit logs and governance-dependent artifacts stay at their existing paths as logical archive material. No historical report is rewritten, relocated or deleted. The 2.17.5 verified release supersedes the stale `2.12.5` and `2.2.0` "current" claims in this roadmap's historical sections.
+
+### Documentation maintenance and design debt
+
+- Canonical documentation governance: [`docs/DOCUMENTATION_LIFECYCLE.md`](DOCUMENTATION_LIFECYCLE.md).
+- Logical archive navigation/register: [`docs/DOCUMENTATION_ARCHIVE_REGISTER.md`](DOCUMENTATION_ARCHIVE_REGISTER.md).
+- Design-system living specification: [`docs/DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md); reconciliation and debt register: `MAYS-JM-DOC-DESIGN-SYSTEM-RECONCILIATION.md`, `MAYS-JM-DOC-DESIGN-DEBT-REGISTER.md`.
+- Planned roadmap items remain planned; no release date or version number is promised beyond verified evidence.
+
+## Historical release status (2026-12-09)
+
+**Aktueller Release (damals):** `2.12.5` — Production, vollständig (vollständige Stellenbeschreibungen, Lifecycle geschlossen)
+**Production-Basis (damals):** `Version 2.12.5 · production · main`
+**Historische nächste Planung:** 2.13.0 SEO-Pilot, 2.14.0 Sequential
 Application Workflow, 2.15.0 Career Dashboard Intelligence, 2.16.0 Personal
 Career Knowledge; danach Career XRepo Intelligence ohne Versionsnummer.
 

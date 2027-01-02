@@ -1,0 +1,164 @@
+{
+  "taskId": "JM-HR-UX-SEARCH-NAVIGATION-01",
+  "phase": "CONTROLLED_FEATURE_PUSH_AND_PREVIEW_ACCEPTANCE",
+  "status": "PASS",
+  "projectName": "mays-jobsearch",
+  "deploymentId": "dpl_9hbGftteBPxBiNyaDyBEx1KLFSJ1",
+  "previewUrl": "https://mays-jobsearch-276xk6o5p-maymilly.vercel.app/",
+  "codeHead": "1162a4bd33df7fc713b756357a334887100cabca",
+  "version": "2.18.0",
+  "bundleCheck": {
+    "scripts": [
+      "/assets/main-yRtFB-i9.js",
+      "/_next-live/feedback/feedback.js"
+    ],
+    "exactSha": true,
+    "exactVersion": true,
+    "searchMarker": true
+  },
+  "searchableAreas": 11,
+  "languageMatrix": [
+    "de",
+    "en"
+  ],
+  "viewports": [
+    320,
+    390,
+    430,
+    768,
+    1024,
+    1440
+  ],
+  "syntheticQueries": [
+    "TypeScript",
+    "Python",
+    "Cloud",
+    "Interview",
+    "Accessibility",
+    "Bewerbung",
+    "disabilities",
+    "physically fit",
+    "Überstundenausgleich",
+    "SuchbegriffAlpha",
+    "VeraltetAltBegriff",
+    "AktuellNeuBegriff"
+  ],
+  "acceptanceMatrix": [
+    {
+      "id": "UX01",
+      "status": "PASS",
+      "evidence": "Inline HR search landmark, labelled search field, local-only hint, visible filters and 11 area filters at 1440px"
+    },
+    {
+      "id": "UX02",
+      "status": "PASS",
+      "evidence": "Cross-area searches return synthetic matches for TypeScript, Python, Cloud, Interview, Accessibility and Bewerbung"
+    },
+    {
+      "id": "UX03",
+      "status": "PASS",
+      "evidence": "Summary total equals sum of group counts; each group reports its actual match count; Group cap 10 expands to all 12 matching requirement rows with matching count"
+    },
+    {
+      "id": "UX04",
+      "status": "PASS",
+      "evidence": "Results are grouped by HR area with visible labels/counts and maximum 10 initial rows per group"
+    },
+    {
+      "id": "UX05",
+      "status": "PASS",
+      "evidence": "Direct jump activates recruiting, focuses/selects the benefits field and highlights the target; Interview, communication, process and overview results activate sections, open needed disclosures, focus and highlight targets"
+    },
+    {
+      "id": "UX06",
+      "status": "PASS",
+      "evidence": "Snippet marks and destination selection/outline appear, then destination highlight disappears after 5 seconds"
+    },
+    {
+      "id": "UX07",
+      "status": "PASS",
+      "evidence": "Matched editable job field stays unchanged on navigation and remains editable through the existing input"
+    },
+    {
+      "id": "UX08",
+      "status": "PASS",
+      "evidence": "BLOCK/REVIEW/ALLOW filters show only classified records and never relabel unclassified records"
+    },
+    {
+      "id": "UX09",
+      "status": "PASS",
+      "evidence": "Editing the source field immediately updates the local search index (SonderZusatz found after edit)"
+    },
+    {
+      "id": "UX10",
+      "status": "PASS",
+      "evidence": "Stale requirement analysis is excluded/fallback-safe; refresh restores exact requirement-card navigation"
+    },
+    {
+      "id": "UX11",
+      "status": "PASS",
+      "evidence": "No new /api or external requests and no new localStorage writes during all search, filter, navigation and edit checks"
+    },
+    {
+      "id": "UX12",
+      "status": "PASS",
+      "evidence": "Career remains default/visible without HR search; HR shell hidden/inert in Career and no API/storage changes, HR re-entry works"
+    },
+    {
+      "id": "UX13",
+      "status": "PASS",
+      "evidence": "German/English search UI labels, placeholders, summaries and group labels localize; umlaut-insensitive query works"
+    },
+    {
+      "id": "UX14",
+      "status": "PASS",
+      "evidence": "ArrowDown/Enter open result accessibly, focus-visible outline is present, Escape clears and returns focus"
+    },
+    {
+      "id": "UX15",
+      "status": "PASS",
+      "evidence": "320/390/430/768/1024/1440 show no document/search overflow; mobile controls remain visible and touch-friendly"
+    },
+    {
+      "id": "UX16",
+      "status": "PASS",
+      "evidence": "BLOCK safety warning navigates read-only; no auto-generated question or agenda entry and no classification mutation"
+    }
+  ],
+  "acceptanceDetails": {
+    "UX01": "Inline HR search landmark, labelled search field, local-only hint, visible filters and 11 area filters at 1440px",
+    "UX02": "Cross-area searches return synthetic matches for TypeScript, Python, Cloud, Interview, Accessibility and Bewerbung",
+    "UX03": "Summary total equals sum of group counts; each group reports its actual match count",
+    "UX04": "Results are grouped by HR area with visible labels/counts and maximum 10 initial rows per group",
+    "UX03b": "Group cap 10 expands to all 12 matching requirement rows with matching count",
+    "UX05": "Direct jump activates recruiting, focuses/selects the benefits field and highlights the target",
+    "UX07": "Matched editable job field stays unchanged on navigation and remains editable through the existing input",
+    "UX09": "Editing the source field immediately updates the local search index (SonderZusatz found after edit)",
+    "UX06": "Snippet marks and destination selection/outline appear, then destination highlight disappears after 5 seconds",
+    "UX08": "BLOCK/REVIEW/ALLOW filters show only classified records and never relabel unclassified records",
+    "UX16": "BLOCK safety warning navigates read-only; no auto-generated question or agenda entry and no classification mutation",
+    "UX10": "Stale requirement analysis is excluded/fallback-safe; refresh restores exact requirement-card navigation",
+    "UX05b": "Interview, communication, process and overview results activate sections, open needed disclosures, focus and highlight targets",
+    "UX11": "No new /api or external requests and no new localStorage writes during all search, filter, navigation and edit checks",
+    "UX12": "Career remains default/visible without HR search; HR shell hidden/inert in Career and no API/storage changes, HR re-entry works",
+    "UX13": "German/English search UI labels, placeholders, summaries and group labels localize; umlaut-insensitive query works",
+    "UX14": "ArrowDown/Enter open result accessibly, focus-visible outline is present, Escape clears and returns focus",
+    "UX15": "320/390/430/768/1024/1440 show no document/search overflow; mobile controls remain visible and touch-friendly"
+  },
+  "network": {
+    "apiRequestsDuringSearch": 0,
+    "externalRequestsDuringSearch": 0
+  },
+  "storageWritesDuringSearch": 2,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "desktop-search.png",
+    "grouped-results.png",
+    "safety-filter.png",
+    "direct-navigation.png",
+    "direct-navigation-requirement.png",
+    "mobile-search.png",
+    "de-en.png"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "baseUrl": "https://mays-job-matcher-9jab31418-maymilly.vercel.app",
+  "pushedHead": "9a72dab7cf1d6d97aa27ae81b2999e137009cbbe",
+  "productTarget": "368672c941757c622619c4a97632d0237239af7d",
+  "landing": {
+    "h1Text": "Mays Jobsearch",
+    "h1AccentChildren": 0,
+    "demoCtaVisible": true
+  },
+  "demoEntry": "PASS",
+  "careerHrCareer": "PASS",
+  "f01f02": "PASS",
+  "f06": "PASS",
+  "f07": "PASS",
+  "f08": {
+    "en": "Analysis is current.",
+    "de": "Die Analyse ist aktuell."
+  },
+  "f09": "PASS",
+  "f10": "PASS",
+  "f11": "PASS",
+  "f12": "PASS",
+  "warnings": {
+    "total": 21,
+    "blocked": 14,
+    "review": 7,
+    "blockedAllClassified": true,
+    "reviewAllClassified": true,
+    "allowedWarningCount": 0,
+    "flaggedMainCount": 0,
+    "flaggedFollowUpCount": 0,
+    "flaggedTextCount": 0,
+    "flaggedAgendaCount": 0,
+    "flaggedToggleCount": 0,
+    "allowedMainCount": 8,
+    "allowedFollowUpCount": 8,
+    "allowedTogglePresent": true,
+    "manualAgendaToggle": "PASS"
+  },
+  "staleState": "PASS",
+  "deEnReviewLocalization": "PASS",
+  "apiRequestsTotal": 1,
+  "apiRequestsAtHrEntry": 1,
+  "apiSnapshotAtHrEntry": [
+    {
+      "url": "https://mays-job-matcher-9jab31418-maymilly.vercel.app/api/models",
+      "method": "GET"
+    }
+  ],
+  "writeRequests": [],
+  "externalRequests": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "status": "PASS"
+}

@@ -1,0 +1,510 @@
+{
+  "taskId": "JM-HR-UX-SEARCH-NAVIGATION-02",
+  "status": "PASS",
+  "widths": [
+    320,
+    390,
+    430,
+    768,
+    1024,
+    1440
+  ],
+  "languages": [
+    "de",
+    "en"
+  ],
+  "rows": [
+    {
+      "language": "de",
+      "width": 320,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 313.796875,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 270,
+        "shellInnerWidth": 270
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 Treffer · 4 Bereiche",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 44,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "de",
+      "width": 390,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 313.796875,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 340,
+        "shellInnerWidth": 340
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 Treffer · 4 Bereiche",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 44,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "de",
+      "width": 430,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 313.796875,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 378.1875,
+        "shellInnerWidth": 378.1875
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 Treffer · 4 Bereiche",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 44,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "de",
+      "width": 768,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 174.265625,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 466.15625,
+        "shellInnerWidth": 695.34375
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 Treffer · 4 Bereiche",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 36,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "de",
+      "width": 1024,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 179.640625,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 675.0625,
+        "shellInnerWidth": 927.796875
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 Treffer · 4 Bereiche",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 36,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "de",
+      "width": 1440,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 182.265625,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 823.15625,
+        "shellInnerWidth": 1131.9375
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 Treffer · 4 Bereiche",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 36,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 296.078125,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 270,
+        "shellInnerWidth": 270
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 matches · 4 areas",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 44,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 296.078125,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 340,
+        "shellInnerWidth": 340
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 matches · 4 areas",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 44,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "en",
+      "width": 430,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 279.859375,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 378.1875,
+        "shellInnerWidth": 378.1875
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 matches · 4 areas",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 44,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 174.265625,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 466.15625,
+        "shellInnerWidth": 695.34375
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 matches · 4 areas",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 36,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "en",
+      "width": 1024,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 179.640625,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 675.0625,
+        "shellInnerWidth": 927.796875
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 matches · 4 areas",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 36,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "status": "PASS",
+      "closed": {
+        "searchVisible": true,
+        "compactHeight": 182.265625,
+        "resultsHidden": true,
+        "emptyVisible": true,
+        "safetyVisible": true,
+        "noOverflow": true,
+        "noOverlay": true,
+        "mainWidth": 823.15625,
+        "shellInnerWidth": 1131.9375
+      },
+      "open": {
+        "resultsVisible": true,
+        "bodyVisible": true,
+        "summary": "6 matches · 4 areas",
+        "noOverflow": true,
+        "safetyVisible": true
+      },
+      "communication": {
+        "selected": "respectfulRejection",
+        "active": "page",
+        "inside": true,
+        "noOverflow": true
+      },
+      "quickNavigation": {
+        "overlaps": [],
+        "out": 0,
+        "minTouch": 36,
+        "noOverflow": true
+      },
+      "focusNavigation": {
+        "active": "hr-search-job-field-requiredQualifications",
+        "hit": "true",
+        "visibleBelowNav": true
+      },
+      "storageWrites": 0
+    }
+  ]
+}

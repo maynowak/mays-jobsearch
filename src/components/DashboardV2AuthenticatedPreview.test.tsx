@@ -99,6 +99,49 @@ describe('MAYS-UI-S3: authenticated dashboard preview', () => {
     expect(screen.queryByText('DEV-MODUS: Demo-Daten')).toBeNull();
   });
 
+  it('does not carry local HR drafts across a live authenticated identity change or logout', () => {
+    authState.value = {
+      isLoading: false,
+      isAuthenticated: true,
+      error: undefined,
+      user: { profile: { iss: 'https://issuer.example.invalid', sub: 'hr-user-a', email: 'a@example.invalid' } },
+      signinRedirect: vi.fn(),
+      signoutRedirect: vi.fn(),
+    };
+    const view = render(
+      <LangProvider>
+        <DashboardV2AuthenticatedPreview workspaceMode="HR" />
+      </LangProvider>
+    );
+    const sectionSelect = document.querySelector<HTMLSelectElement>('#hr-dashboard-section-select');
+    expect(sectionSelect).not.toBeNull();
+    fireEvent.change(sectionSelect!, { target: { value: 'recruiting' } });
+    fireEvent.change(document.querySelector('[data-hr-module="recruiting"] input')!, {
+      target: { value: 'Synthetic private draft for account A' },
+    });
+    expect(screen.getByDisplayValue('Synthetic private draft for account A')).toBeTruthy();
+
+    authState.value = {
+      ...authState.value,
+      user: { profile: { iss: 'https://issuer.example.invalid', sub: 'hr-user-b', email: 'b@example.invalid' } },
+    };
+    view.rerender(
+      <LangProvider>
+        <DashboardV2AuthenticatedPreview workspaceMode="HR" />
+      </LangProvider>
+    );
+    expect(screen.queryByDisplayValue('Synthetic private draft for account A')).toBeNull();
+
+    authState.value = { ...authState.value, isAuthenticated: false, user: undefined };
+    view.rerender(
+      <LangProvider>
+        <DashboardV2AuthenticatedPreview workspaceMode="HR" />
+      </LangProvider>
+    );
+    expect(screen.queryByDisplayValue('Synthetic private draft for account A')).toBeNull();
+    expect(screen.getByText('Du bist nicht angemeldet.')).toBeTruthy();
+  });
+
   it('covers loading and auth-error states', () => {
     authState.value = { ...authState.value, isLoading: true };
     renderPreview();

@@ -436,7 +436,7 @@
 .lp2-title-accent {
   animation: none;
 }
-.lp2-title:has(.mp.is-pulsing) .lp2-title-accent {
+.lp2-hero-content:has(.mp.is-pulsing) .lp2-title-accent {
   animation: mp-glow 1.2s ease-out forwards;
 }
 
@@ -760,9 +760,13 @@
 }
 
 .lp2-title-accent {
+  margin: 0;
   font-size: clamp(26px, 3.6vw, 48px);
   font-weight: 650;
+  line-height: 1.05;
   color: var(--accent);
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.38);
 }
 
 .lp2-subtitle {

@@ -1,0 +1,289 @@
+{
+  "taskId": "JM-HR-UX-SEARCH-NAVIGATION-02",
+  "phase": "CONTROLLED_PUSH_AND_PREVIEW_ACCEPTANCE",
+  "status": "PASS",
+  "projectName": "mays-jobsearch",
+  "deploymentId": "dpl_GMg5Ws3cwEEMZS6ktV1WbLVcw4wi",
+  "previewUrl": "https://mays-jobsearch-iiauu9t5j-maymilly.vercel.app/",
+  "codeHead": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+  "version": "2.18.0",
+  "bundleCheck": {
+    "scripts": [
+      "/assets/main-rm7IfoOf.js",
+      "/_next-live/feedback/feedback.js"
+    ],
+    "exactSha": true,
+    "exactVersion": true,
+    "layoutMarkers": true
+  },
+  "layoutAcceptance": {
+    "L01": {
+      "status": "PASS",
+      "evidence": "Sticky main navbar never covers search card, search label/input or focus target after scroll/focus; scroll-margin-top holds"
+    },
+    "L02": {
+      "status": "PASS",
+      "evidence": "All four safety filters are fully visible inside the compact search card and below the main navigation"
+    },
+    "L03": {
+      "status": "PASS",
+      "evidence": "Quick-navigation groups, links and sidebar buttons remain fully inside their containers (no scrollWidth/rect overflow)"
+    },
+    "L04": {
+      "status": "PASS",
+      "evidence": "Open communication submenu contains the active tile inside its group/card and does not overlap neighboring groups"
+    },
+    "L05": {
+      "status": "PASS",
+      "evidence": "Long German navigation labels (HR-Kommunikationsvorlagen, Fristen- und Abhängigkeitsanalyse) wrap within container without clipping"
+    },
+    "L06": {
+      "status": "PASS",
+      "evidence": "Compact closed search card is 182px high with visible safety filters and empty state; previous ~388px card was reduced"
+    },
+    "L07": {
+      "status": "PASS",
+      "evidence": "Results overview and area filters expand/collapse independently; query and visible count are preserved and content stays in flow"
+    },
+    "L08": {
+      "status": "PASS",
+      "evidence": "Überstundenausgleich/Ueberstundenausgleich/Uberstundenausgleich and Änderung/Aenderung/Anderung, Öffentlich/Oeffentlich/Offentlich, Straße/Strasse return identical result sets"
+    },
+    "L09": {
+      "status": "PASS",
+      "evidence": "Multiword (änderung offentlich) and partial (berstunden) search still match deterministically"
+    },
+    "L10": {
+      "status": "PASS",
+      "evidence": "Highlighting marks original text characters (Überstundenausgleich, Straße, Änderung, Öffentlich) at correct positions without replacing source spellings"
+    },
+    "L11": {
+      "status": "PASS",
+      "evidence": "German UI shows German localized explanation, English UI shows English explanation; source texts stay original and no mixed-language analyzer strings remain"
+    },
+    "L12": {
+      "status": "PASS",
+      "evidence": "Singular/plural labels verified: 1 Treffer/1 Bereich/2+ Treffer/Bereiche and 1 match/1 area/2+ matches/areas"
+    },
+    "L13": {
+      "status": "PASS",
+      "evidence": "Exactly one accessible FieldClear × control is visible; native WebKit duplicate search cancel button is hidden"
+    },
+    "L14": {
+      "status": "PASS",
+      "evidence": "Keyboard: ArrowDown/Enter activates a result, focus-visible outline is visible, Escape clears and returns focus, Tab reaches filter toggle"
+    },
+    "L15": {
+      "status": "PASS",
+      "evidence": "Mobile 320/390/430 touch targets and communication template selection work; compact search and quick-nav remain usable"
+    },
+    "L16": {
+      "status": "PASS",
+      "evidence": "No horizontal document/search/navigation overflow at 320/390/430/768/1024/1440 in DE and EN"
+    },
+    "L17": {
+      "status": "PASS",
+      "evidence": "Direct result navigation focuses/selects the original source term at destination and sets temporary highlight"
+    },
+    "L18": {
+      "status": "PASS",
+      "evidence": "BLOCK/REVIEW search results stay read-only; no auto-generated question/agenda entries and source text remains unchanged (matrix regression separately)"
+    }
+  },
+  "acceptanceDetails": {
+    "L01": "Sticky main navbar never covers search card, search label/input or focus target after scroll/focus; scroll-margin-top holds",
+    "L02": "All four safety filters are fully visible inside the compact search card and below the main navigation",
+    "L03": "Quick-navigation groups, links and sidebar buttons remain fully inside their containers (no scrollWidth/rect overflow)",
+    "L04": "Open communication submenu contains the active tile inside its group/card and does not overlap neighboring groups",
+    "L05": "Long German navigation labels (HR-Kommunikationsvorlagen, Fristen- und Abhängigkeitsanalyse) wrap within container without clipping",
+    "L06": "Compact closed search card is 182px high with visible safety filters and empty state; previous ~388px card was reduced",
+    "L07": "Results overview and area filters expand/collapse independently; query and visible count are preserved and content stays in flow",
+    "L08": "Überstundenausgleich/Ueberstundenausgleich/Uberstundenausgleich and Änderung/Aenderung/Anderung, Öffentlich/Oeffentlich/Offentlich, Straße/Strasse return identical result sets",
+    "L09": "Multiword (änderung offentlich) and partial (berstunden) search still match deterministically",
+    "L10": "Highlighting marks original text characters (Überstundenausgleich, Straße, Änderung, Öffentlich) at correct positions without replacing source spellings",
+    "L11": "German UI shows German localized explanation, English UI shows English explanation; source texts stay original and no mixed-language analyzer strings remain",
+    "L12": "Singular/plural labels verified: 1 Treffer/1 Bereich/2+ Treffer/Bereiche and 1 match/1 area/2+ matches/areas",
+    "L13": "Exactly one accessible FieldClear × control is visible; native WebKit duplicate search cancel button is hidden",
+    "L14": "Keyboard: ArrowDown/Enter activates a result, focus-visible outline is visible, Escape clears and returns focus, Tab reaches filter toggle",
+    "L17": "Direct result navigation focuses/selects the original source term at destination and sets temporary highlight",
+    "L18": "BLOCK/REVIEW search results stay read-only; no auto-generated question/agenda entries and source text remains unchanged (matrix regression separately)",
+    "L15": "Mobile 320/390/430 touch targets and communication template selection work; compact search and quick-nav remain usable",
+    "L16": "No horizontal document/search/navigation overflow at 320/390/430/768/1024/1440 in DE and EN"
+  },
+  "compactMetrics": {
+    "closedHeight": 182.265625,
+    "desktopThreshold": 285
+  },
+  "headerGeometry": {
+    "nav": {
+      "top": -25.8125,
+      "bottom": 48.1875,
+      "left": 0,
+      "right": 1440,
+      "width": 1440,
+      "height": 74
+    },
+    "searchBox": {
+      "top": 171.8125,
+      "bottom": 354.078125,
+      "left": 154.03125,
+      "right": 1285.96875,
+      "width": 1131.9375,
+      "height": 182.265625
+    },
+    "label": {
+      "top": 186.40625,
+      "bottom": 204.796875,
+      "left": 170.21875,
+      "right": 1269.78125,
+      "width": 1099.5625,
+      "height": 18.390625
+    },
+    "input": {
+      "top": 207.984375,
+      "bottom": 251.984375,
+      "left": 170.21875,
+      "right": 1269.78125,
+      "width": 1099.5625,
+      "height": 44
+    },
+    "safety": {
+      "top": 278.578125,
+      "bottom": 314.578125,
+      "left": 356.375,
+      "right": 1269.78125,
+      "width": 913.40625,
+      "height": 36
+    },
+    "safetyButtons": [
+      {
+        "text": "Alle Safety",
+        "top": 278.578125,
+        "bottom": 314.578125,
+        "left": 437.984375,
+        "right": 525.25
+      },
+      {
+        "text": "BLOCK",
+        "top": 278.578125,
+        "bottom": 314.578125,
+        "left": 530.84375,
+        "right": 591.21875
+      },
+      {
+        "text": "REVIEW",
+        "top": 278.578125,
+        "bottom": 314.578125,
+        "left": 596.8125,
+        "right": 662.515625
+      },
+      {
+        "text": "ALLOW",
+        "top": 278.578125,
+        "bottom": 314.578125,
+        "left": 668.109375,
+        "right": 730.8125
+      }
+    ],
+    "safe": true,
+    "documentOverflow": false,
+    "safetyButtonsCount": 4
+  },
+  "navigationCheck": {
+    "groupCount": 4,
+    "overlaps": [],
+    "quickNavOverflow": false,
+    "quickChildrenOut": [],
+    "navButtonsOut": [],
+    "navButtonsOverflow": [],
+    "longLabels": [
+      {
+        "text": "Fristen- und Abhängigkeitsanalyse",
+        "scrollWidth": 341,
+        "clientWidth": 341,
+        "whiteSpace": "normal",
+        "overflowWrap": "anywhere"
+      },
+      {
+        "text": "HR-Kommunikationsvorlagen",
+        "scrollWidth": 341,
+        "clientWidth": 341,
+        "whiteSpace": "normal",
+        "overflowWrap": "anywhere"
+      }
+    ],
+    "documentOverflow": false
+  },
+  "communicationNav": {
+    "text": "HR-Kommunikationsvorlagen",
+    "active": "page",
+    "insideGroup": true,
+    "insideCard": true,
+    "scrollOk": true
+  },
+  "normalizedIds": [
+    {
+      "variants": [
+        "Überstundenausgleich",
+        "Ueberstundenausgleich",
+        "Uberstundenausgleich"
+      ],
+      "ids": "jobDescription:field:benefits"
+    },
+    {
+      "variants": [
+        "Änderung",
+        "Aenderung",
+        "Anderung"
+      ],
+      "ids": "communication:interviewRescheduling:subject,jobDescription:field:benefits"
+    },
+    {
+      "variants": [
+        "Öffentlich",
+        "Oeffentlich",
+        "Offentlich"
+      ],
+      "ids": "jobDescription:field:benefits"
+    },
+    {
+      "variants": [
+        "Straße",
+        "Strasse"
+      ],
+      "ids": "jobDescription:field:benefits"
+    }
+  ],
+  "safety": {
+    "blockFilterVerified": true,
+    "noAutoQuestionOrAgenda": true
+  },
+  "network": {
+    "apiRequestsDuringSearch": 0,
+    "externalRequestsDuringSearch": 0
+  },
+  "storage": {
+    "storageBaselineAfterSetup": 5,
+    "storageWritesDuringL01ToL10": 0,
+    "languageSwitchStorageWrites": [
+      "mj-lang",
+      "mj-lang",
+      "mj-lang",
+      "mj-lang",
+      "mj-lang"
+    ],
+    "matrixRowStorageWrites": 0,
+    "searchAndNavigationStorageWrites": 0
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "header-search-desktop.png",
+    "header-search-mobile.png",
+    "navigation-desktop.png",
+    "navigation-mobile.png",
+    "communication-submenu.png",
+    "compact-search.png",
+    "search-results-expanded.png"
+  ]
+}

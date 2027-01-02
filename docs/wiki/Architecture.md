@@ -1,5 +1,7 @@
 # Architecture
 
+> **Stand 2026-12-29 (R-313):** Diese Wiki-Seite ist eine schematische Übersicht, abgeglichen mit `main` `5ad627ea` / `v2.17.5`. Kanonische Architektur und vollständige BFF-Routen: [`docs/ARCHITECTURE.md`](https://github.com/maynowak/mays-jobsearch/blob/main/docs/ARCHITECTURE.md) und [`docs/API_INVENTORY.md`](https://github.com/maynowak/mays-jobsearch/blob/main/docs/API_INVENTORY.md). Die RIS-BFF umfasst Applications, CVs, Search-Profiles, Consents und Erasure (jeweils default-off/consent-gated); keine Runtime-Änderung.
+
 ## Schichten
 
 ```text

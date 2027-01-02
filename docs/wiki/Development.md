@@ -1,5 +1,7 @@
 # Development
 
+> **Stand 2026-12-29 (R-315):** Abgeglichen mit `main` `5ad627ea` / `v2.17.5`. Aktuelle CI-Regeln: erforderliche Checks `CodeQL`, `CodeQL Analysis`, `PR release classification`, `Consent regression gate` plus signierter Commit; `docs/**`- und `release-notes/**`-Branches haben deaktivierte Vercel-Git-Deployments, ein `main`-Merge löst automatische Production-Deployments aus. Details in [`docs/DEVELOPMENT_WORKFLOW.md`](https://github.com/maynowak/mays-jobsearch/blob/main/docs/DEVELOPMENT_WORKFLOW.md).
+
 ## Kommandos
 
 ```bash

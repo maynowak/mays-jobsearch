@@ -1,5 +1,7 @@
 # User Guide
 
+> **Stand 2026-12-29 (R-321):** Abgeglichen mit `main` `5ad627ea` / `v2.17.5`; kanonisch ist das [Benutzerhandbuch](../USER_GUIDE.md). Remote-MOCEF-Apply bleibt blockiert; optionale RIS-Speicherung erfordert Login/Allowlist/Consent; Account-Erasure bleibt opt-in/default-off und keine physische Löschgarantie. Keine Runtime-/Rechte-Änderung.
+
 Die vollständige Anleitung steht im Repository:
 [Benutzerhandbuch](../USER_GUIDE.md).
 

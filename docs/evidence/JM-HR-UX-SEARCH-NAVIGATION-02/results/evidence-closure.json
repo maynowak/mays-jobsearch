@@ -1,0 +1,176 @@
+{
+  "taskIds": [
+    "JM-HR-UX-SEARCH-NAVIGATION-01",
+    "JM-HR-UX-SEARCH-NAVIGATION-02"
+  ],
+  "phase": "EVIDENCE_CLOSURE_AND_INTEGRATION_READINESS",
+  "status": "EVIDENCE_CLOSURE_COMPLETE / READY_FOR_OWNER_INTEGRATION_DECISION",
+  "date": "2026-12-30",
+  "heads": {
+    "testedProductCodeHead": "0d52660762b82913a2ac87b567b09d327a0ac3ee",
+    "testedPreviewHead": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+    "preflightLocalEvidenceHead": "67b03a32f1c673a78537f8e383265f8493b6aa96",
+    "preflightRemoteFeatureHead": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+    "finalEvidenceHead": "signed docs-only closure checkpoint created by this workpackage (SHA in Commander final handoff)",
+    "remoteIntegrationHead": "9a72dab7cf1d6d97aa27ae81b2999e137009cbbe",
+    "mainHead": "5ad627eaaf4287553759372afe8165bd567e2f36",
+    "r05ProductTarget": "368672c941757c622619c4a97632d0237239af7d"
+  },
+  "evidenceConsolidation": {
+    "method": "Existing machine-readable evidence validated read-only; no new test execution claimed for closure.",
+    "layoutAcceptance": {
+      "expected": "18/18 per preview",
+      "verified": "18/18 mays-jobsearch + 18/18 mays-job-matcher",
+      "status": "PASS",
+      "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/{jobsearch,jobmatcher}/layout-acceptance.json"
+    },
+    "searchAcceptance": {
+      "expected": "16/16 per preview",
+      "verified": "16/16 mays-jobsearch + 16/16 mays-job-matcher (+UX03b/UX05b)",
+      "status": "PASS",
+      "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/{jobsearch,jobmatcher}/ux-result.json"
+    },
+    "responsiveDeEn": {
+      "expected": "12/12 per preview",
+      "verified": "12/12 mays-jobsearch + 12/12 mays-job-matcher (320/390/430/768/1024/1440 x DE/EN)",
+      "status": "PASS",
+      "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/{jobsearch,jobmatcher}/responsive-matrix.json"
+    },
+    "safetyRegression": {
+      "expected": "124/124",
+      "verified": "124/124 (90 original + 34 exploratory; 168 tests)",
+      "status": "PASS",
+      "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/regression-results.json"
+    },
+    "hrRegression": {
+      "expected": "404/404",
+      "verified": "30 files / 404 tests",
+      "status": "PASS",
+      "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/regression-results.json"
+    },
+    "mocef": {
+      "expected": "7/7",
+      "verified": "7/7",
+      "status": "PASS",
+      "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/regression-results.json"
+    },
+    "build": {
+      "expected": "PASS",
+      "verified": "PASS",
+      "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/regression-results.json"
+    },
+    "releaseVerification": {
+      "expected": "6/6",
+      "verified": "6/6",
+      "source": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/regression-results.json"
+    },
+    "browserErrors": {
+      "expected": 0,
+      "verified": 0,
+      "source": "preview layout/ux result JSONs"
+    },
+    "additionalRequests": {
+      "expected": 0,
+      "verified": "0 API / 0 external per preview",
+      "source": "preview layout/ux result JSONs"
+    },
+    "searchStorageWrites": {
+      "expected": 0,
+      "verified": 0,
+      "note": "Only existing mj-lang preference writes occur on deliberate DE/EN language switch; no search/navigation storage writes.",
+      "source": "preview layout/ux result JSONs"
+    }
+  },
+  "mobileQa": {
+    "classification": "supplementary provided measurements validated against existing responsive-matrix.json raw data; no new test execution claimed",
+    "criteria": {
+      "horizontalOverflow": {
+        "320": "none",
+        "390": "none"
+      },
+      "menuOverlap": {
+        "320": "none",
+        "390": "none"
+      },
+      "touchTarget": {
+        "320": "44 px",
+        "390": "44 px"
+      },
+      "searchFilters": {
+        "320": "visible",
+        "390": "visible"
+      },
+      "focusBelowHeader": {
+        "320": "visible",
+        "390": "visible"
+      },
+      "mainArea": {
+        "320": "270 px",
+        "390": "340 px"
+      }
+    },
+    "rawEvidence": [
+      "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobsearch/responsive-matrix.json",
+      "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobmatcher/responsive-matrix.json"
+    ]
+  },
+  "previewDeployments": [
+    {
+      "project": "mays-jobsearch",
+      "deploymentId": "dpl_GMg5Ws3cwEEMZS6ktV1WbLVcw4wi",
+      "previewUrl": "https://mays-jobsearch-iiauu9t5j-maymilly.vercel.app/",
+      "state": "READY",
+      "fullGitSha": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+      "version": "2.18.0",
+      "bundleShaVerified": true
+    },
+    {
+      "project": "mays-job-matcher",
+      "deploymentId": "dpl_HGGVrw5Fjm9YuK2i2QGbyZKEVKQb",
+      "previewUrl": "https://mays-job-matcher-yluz6b7ck-maymilly.vercel.app/",
+      "state": "READY",
+      "fullGitSha": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+      "version": "2.18.0",
+      "bundleShaVerified": true
+    }
+  ],
+  "integrationReadiness": {
+    "integrationRemote": "9a72dab7cf1d6d97aa27ae81b2999e137009cbbe",
+    "mergeBaseFeatureIntegration": "9a72dab7cf1d6d97aa27ae81b2999e137009cbbe",
+    "featureDivergenceBeforeClosure": "17 ahead / 0 behind integration remote",
+    "mergeType": "fast-forward possible; not authorized",
+    "overlappingChangedFiles": [],
+    "mergeSimulation": "clean (merge-tree produced no conflict markers)",
+    "mainRelation": "main 5ad627ea\u2026 is ancestor of integration remote and feature branch; feature is 119 commits ahead of main, 0 behind; main merge not authorized",
+    "productDiffAfterTestedHead": "none (0d526607\u2026 -> 67b03a32\u2026 is docs/evidence/test-script only)"
+  },
+  "versionAssessment": {
+    "previewVersion": "2.18.0",
+    "releaseCandidateInclusionApproved": false,
+    "decision": "OWNER_DECISION_REQUIRED \u2014 previews show 2.18.0 but this is not approval to include in the existing 2.18.0 release candidate or any release."
+  },
+  "r05Governance": {
+    "r05ProductTarget": "368672c941757c622619c4a97632d0237239af7d",
+    "r05Status": "WAITING_FOR_OWNER",
+    "r05Acceptance": "0/42",
+    "r05Reviewer": "UNASSIGNED",
+    "featureTestsAreR05Acceptance": false,
+    "r05ModificationOrExecution": false
+  },
+  "openOwnerDecisions": [
+    "Integration decision after R05 / acceptance of feature branches",
+    "Version/release target decision: OWNER_DECISION_REQUIRED (2.18.0 previews do not approve existing release candidate)",
+    "Main merge / production deployment / release / tag authorization (all NOT_AUTHORIZED)",
+    "R05 reviewer assignment and execution authorization (R05 WAITING_FOR_OWNER, 0/42)"
+  ],
+  "governance": {
+    "integrationMerge": "NOT_AUTHORIZED",
+    "mainMerge": "NOT_AUTHORIZED",
+    "productionDeployment": "NOT_AUTHORIZED",
+    "release": "NOT_AUTHORIZED",
+    "tag": "NOT_AUTHORIZED",
+    "productCodeChangesAuthorized": false,
+    "docsOnlyClosureCommitAllowed": true,
+    "controlledFeaturePushAllowed": true
+  }
+}
