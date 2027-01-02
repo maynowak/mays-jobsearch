@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -21,8 +22,12 @@ const port = await new Promise((resolve, reject) => {
   });
 });
 const baseUrl = `http://127.0.0.1:${port}`;
-const evidenceDir = process.env.MOCEF_W5_EVIDENCE_DIR || '/tmp/opencode/hr-mocef-w5-integrated';
-await mkdir(evidenceDir, { recursive: true });
+const configuredEvidenceDir = process.env.MOCEF_W5_EVIDENCE_DIR
+  ? path.resolve(process.env.MOCEF_W5_EVIDENCE_DIR)
+  : '';
+const evidenceDir = configuredEvidenceDir || await mkdtemp(path.join(tmpdir(), 'mocef-w5-integrated-evidence-'));
+await mkdir(evidenceDir, { recursive: true, mode: 0o700 });
+const evidencePath = (fileName) => path.resolve(evidenceDir, fileName);
 const server = spawn(process.execPath, [path.join(WT, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
   cwd: WT,
   stdio: 'ignore',
@@ -289,7 +294,7 @@ try {
         await waitForAppliedState(page, expectedState);
 
         if (width === 320 || width === 1440) {
-          const screenshotPath = path.join(evidenceDir, `w5-${language}-${width}-integrated-applied.png`);
+          const screenshotPath = evidencePath(`w5-${language}-${width}-integrated-applied.png`);
           await workspace.locator('[data-hr-import-status="applied"]').scrollIntoViewIfNeeded();
           await page.screenshot({ path: screenshotPath, fullPage: false });
           results.screenshots.push(path.relative(evidenceDir, screenshotPath));
@@ -388,12 +393,12 @@ try {
     data: 'synthetic-only; W2 UI-generated source and local roundtrip export in real HR shell',
     results,
   };
-  await writeFile(path.join(evidenceDir, 'w5-integrated-result.json'), `${JSON.stringify(report, null, 2)}\n`);
+  await writeFile(evidencePath('w5-integrated-result.json'), `${JSON.stringify(report, null, 2)}\n`, { mode: 0o600 });
   console.log(`W5 INTEGRATED BROWSER: PASS — ${results.integratedViewportLanguageCells.length} DE/EN×viewport cells, keyboard apply/cancel, roundtrip and language preservation`);
-  console.log(`W5 INTEGRATED EVIDENCE: ${path.join(evidenceDir, 'w5-integrated-result.json')}`);
+  console.log(`W5 INTEGRATED EVIDENCE: ${evidencePath('w5-integrated-result.json')}`);
 } catch (error) {
   results.errors.push(error instanceof Error ? error.message : String(error));
-  await writeFile(path.join(evidenceDir, 'w5-integrated-failure.json'), `${JSON.stringify(results, null, 2)}\n`).catch(() => undefined);
+  await writeFile(evidencePath('w5-integrated-failure.json'), `${JSON.stringify(results, null, 2)}\n`, { mode: 0o600 }).catch(() => undefined);
   throw error;
 } finally {
   server.kill('SIGTERM');

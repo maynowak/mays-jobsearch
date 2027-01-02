@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -21,8 +22,12 @@ const port = await new Promise((resolve, reject) => {
   });
 });
 const baseUrl = `http://127.0.0.1:${port}`;
-const evidenceDir = process.env.MOCEF_W4_EVIDENCE_DIR || '/tmp/opencode/hr-mocef-w4-apply';
-await mkdir(evidenceDir, { recursive: true });
+const configuredEvidenceDir = process.env.MOCEF_W4_EVIDENCE_DIR
+  ? path.resolve(process.env.MOCEF_W4_EVIDENCE_DIR)
+  : '';
+const evidenceDir = configuredEvidenceDir || await mkdtemp(path.join(tmpdir(), 'mocef-w4-apply-evidence-'));
+await mkdir(evidenceDir, { recursive: true, mode: 0o700 });
+const evidencePath = (fileName) => path.resolve(evidenceDir, fileName);
 const server = spawn(process.execPath, [path.join(WT, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
   cwd: WT,
   stdio: 'ignore',
@@ -185,7 +190,6 @@ try {
       const sourceCommunication = source.datasets.find((dataset) => dataset.category === 'HR-COM');
       assert.ok(sourceJob && sourceProc && sourceDeadline && sourceCommunication, 'source fixture contains all safe apply categories');
       const expectedJobTitle = sourceJob.content.title;
-      const expectedJobRequired = sourceJob.content.requiredQualifications;
       const expectedStepTitle = sourceProc.content.steps[0].title;
       const expectedDueDate = sourceDeadline.content.activities.find((activity) => activity.id === 'deadline-intake')?.dueDate
         ?? sourceDeadline.content.activities[0].dueDate;
@@ -260,7 +264,7 @@ try {
         assert.deepEqual(unchangedDraft, initialDraft, `${language}/${width}: preview alone leaves every local draft unchanged`);
         results.viewportLanguageCells.push({ language, width, overflow: state.overflow, newEntries: state.newEntries, notApplicable: state.notApplicable });
         if (width === 320 || width === 1440) {
-          const screenshotPath = path.join(evidenceDir, `w4-${language}-${width}-apply-preview.png`);
+          const screenshotPath = evidencePath(`w4-${language}-${width}-apply-preview.png`);
           await workspace.locator('[data-hr-import-apply-plan]').scrollIntoViewIfNeeded();
           await page.screenshot({ path: screenshotPath, fullPage: false });
           results.screenshots.push(path.relative(evidenceDir, screenshotPath));
@@ -397,12 +401,12 @@ try {
     data: 'synthetic-only; W2 UI-generated source file and local roundtrip export',
     results,
   };
-  await writeFile(path.join(evidenceDir, 'w4-apply-result.json'), `${JSON.stringify(report, null, 2)}\n`);
+  await writeFile(evidencePath('w4-apply-result.json'), `${JSON.stringify(report, null, 2)}\n`, { mode: 0o600 });
   console.log(`W4 APPLY BROWSER: PASS — ${results.viewportLanguageCells.length} viewport/language cells, ${results.scenarios.length} scenarios, no API/external/storage writes`);
-  console.log(`W4 APPLY EVIDENCE: ${path.join(evidenceDir, 'w4-apply-result.json')}`);
+  console.log(`W4 APPLY EVIDENCE: ${evidencePath('w4-apply-result.json')}`);
 } catch (error) {
   results.errors.push(error instanceof Error ? error.message : String(error));
-  await writeFile(path.join(evidenceDir, 'w4-apply-failure.json'), `${JSON.stringify(results, null, 2)}\n`).catch(() => undefined);
+  await writeFile(evidencePath('w4-apply-failure.json'), `${JSON.stringify(results, null, 2)}\n`, { mode: 0o600 }).catch(() => undefined);
   throw error;
 } finally {
   server.kill('SIGTERM');

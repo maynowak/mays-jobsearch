@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -21,8 +22,12 @@ const port = await new Promise((resolve, reject) => {
   });
 });
 const baseUrl = `http://127.0.0.1:${port}`;
-const evidenceDir = process.env.W2_TC_EVIDENCE_DIR || '/tmp/opencode/mocef-w2-tc-evidence';
-await mkdir(evidenceDir, { recursive: true });
+const configuredEvidenceDir = process.env.W2_TC_EVIDENCE_DIR
+  ? path.resolve(process.env.W2_TC_EVIDENCE_DIR)
+  : '';
+const evidenceDir = configuredEvidenceDir || await mkdtemp(path.join(tmpdir(), 'mocef-w2-targeted-correction-evidence-'));
+await mkdir(evidenceDir, { recursive: true, mode: 0o700 });
+const evidencePath = (fileName) => path.resolve(evidenceDir, fileName);
 const server = spawn(process.execPath, [path.join(WT, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
   cwd: WT,
   stdio: 'ignore',
@@ -185,7 +190,7 @@ try {
       assert.equal((await ws.locator('[data-hr-export-format-value]').textContent())?.trim(), labels.formatMarkdown, `${lang} ${width}: Markdown extension visible in preview`);
       results.matrix.push({ lang, width, overflow, formatJson: labels.formatJson, formatMarkdown: labels.formatMarkdown });
       if (width === 320 && lang === 'de') {
-        await page.screenshot({ path: path.join(evidenceDir, 'tc-de-320-format-preview.png'), fullPage: true });
+        await page.screenshot({ path: evidencePath('tc-de-320-format-preview.png'), fullPage: true });
       }
       await ws.locator('[data-hr-export-format="json"]').check();
     }
@@ -257,7 +262,7 @@ try {
     assert.equal(blobReview.created[blobReview.created.length - 1]?.type, 'application/json;charset=utf-8', `${lang}: JSON blob MIME`);
     assert.equal(blobReview.revoked.includes(blobReview.created[blobReview.created.length - 1]?.url), true, `${lang}: object URL revoked`);
     assert.equal(blobReview.anchors, 0, `${lang}: temporary anchor removed`);
-    await ws.screenshot({ path: path.join(evidenceDir, `tc-${lang}-${detailWidth}-privacy-preview.png`) });
+    await ws.screenshot({ path: evidencePath(`tc-${lang}-${detailWidth}-privacy-preview.png`) });
 
     // TC-02 reference warning details in the regular HR shell.
     await clearSelection();
@@ -280,7 +285,7 @@ try {
     }
     assert.equal(warningText?.includes('placeholderValues'), false, `${lang}: warning contains no sensitive content`);
     assert.equal(await ws.locator('[data-hr-export-download]').isEnabled(), true, `${lang}: OPTION_A keeps download enabled with warning`);
-    await page.screenshot({ path: path.join(evidenceDir, `tc-${lang}-${detailWidth}-reference-warning.png`), fullPage: true });
+    await page.screenshot({ path: evidencePath(`tc-${lang}-${detailWidth}-reference-warning.png`), fullPage: true });
 
     // TC-03 stale prune status in the regular HR shell.
     await clearSelection();
@@ -303,7 +308,7 @@ try {
     await page.waitForFunction(() => document.querySelectorAll('[data-hr-data-preview-dataset]').length === 0);
     assert.equal(await ws.locator('[data-hr-export-selection-notice]').textContent(), labels.selectionUpdated, `${lang}: exact stale status after prune`);
     assert.equal(await ws.locator('[data-hr-export-download]').isDisabled(), true, `${lang}: stale selection blocks download`);
-    await page.screenshot({ path: path.join(evidenceDir, `tc-${lang}-${detailWidth}-stale-status.png`), fullPage: true });
+    await page.screenshot({ path: evidencePath(`tc-${lang}-${detailWidth}-stale-status.png`), fullPage: true });
 
     // Relevant data change updates preview and resets opt-in without a prune notice.
     await clearSelection();
@@ -359,7 +364,7 @@ try {
     await context.close();
   }
 
-  await writeFile(path.join(evidenceDir, 'browser-results.json'), JSON.stringify(results, null, 2));
+  await writeFile(evidencePath('browser-results.json'), JSON.stringify(results, null, 2), { mode: 0o600 });
   console.log(`W2 TARGETED CORRECTION BROWSER ACCEPTANCE: PASS — ${results.matrix.length} viewport/language cells, ${results.scenarios.length} real-shell scenario runs, ${results.downloads.length} downloads`);
 } finally {
   await browser?.close();

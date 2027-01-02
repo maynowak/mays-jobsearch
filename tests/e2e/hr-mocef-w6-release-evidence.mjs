@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -21,8 +22,12 @@ const port = await new Promise((resolve, reject) => {
   });
 });
 const baseUrl = `http://127.0.0.1:${port}`;
-const evidenceDir = process.env.MOCEF_W6_EVIDENCE_DIR || '/tmp/opencode/hr-mocef-w6-release-evidence';
-await mkdir(evidenceDir, { recursive: true });
+const configuredEvidenceDir = process.env.MOCEF_W6_EVIDENCE_DIR
+  ? path.resolve(process.env.MOCEF_W6_EVIDENCE_DIR)
+  : '';
+const evidenceDir = configuredEvidenceDir || await mkdtemp(path.join(tmpdir(), 'mocef-w6-release-evidence-'));
+await mkdir(evidenceDir, { recursive: true, mode: 0o700 });
+const evidencePath = (fileName) => path.resolve(evidenceDir, fileName);
 const server = spawn(process.execPath, [path.join(WT, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
   cwd: WT,
   stdio: 'ignore',
@@ -227,7 +232,7 @@ try {
 
         const derivedEntry = workspace.locator('[data-hr-import-apply-entry="NICHT_UEBERNEHMBAR"]').first();
         await derivedEntry.scrollIntoViewIfNeeded();
-        const derivedScreenshot = path.join(evidenceDir, `w6-${language}-${width}-preview-derived.png`);
+        const derivedScreenshot = evidencePath(`w6-${language}-${width}-preview-derived.png`);
         await page.screenshot({ path: derivedScreenshot, fullPage: false });
         results.screenshots.push(path.relative(evidenceDir, derivedScreenshot));
 
@@ -237,7 +242,7 @@ try {
         const dialog = workspace.locator('[data-hr-import-apply-dialog]');
         await dialog.waitFor({ state: 'visible' });
         assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute('data-hr-import-apply-cancel')), true, `${language}/${width}: dialog initial focus is Cancel`);
-        const cancelScreenshot = path.join(evidenceDir, `w6-${language}-${width}-cancel-dialog.png`);
+        const cancelScreenshot = evidencePath(`w6-${language}-${width}-cancel-dialog.png`);
         await page.screenshot({ path: cancelScreenshot, fullPage: false });
         results.screenshots.push(path.relative(evidenceDir, cancelScreenshot));
         await page.keyboard.press('Escape');
@@ -289,7 +294,7 @@ try {
         assert.equal(await workspace.locator('[data-hr-import-apply-entry="KONFLIKT"]').count(), 0, `${language}/${width}: roundtrip has zero conflicts`);
         assert.equal(await workspace.locator('[data-hr-import-apply-button]').isDisabled(), true, `${language}/${width}: roundtrip Apply remains disabled`);
         await noChanges.scrollIntoViewIfNeeded();
-        const roundtripScreenshot = path.join(evidenceDir, `w6-${language}-${width}-no-changes-roundtrip.png`);
+        const roundtripScreenshot = evidencePath(`w6-${language}-${width}-no-changes-roundtrip.png`);
         await page.screenshot({ path: roundtripScreenshot, fullPage: false });
         results.screenshots.push(path.relative(evidenceDir, roundtripScreenshot));
 
@@ -342,12 +347,12 @@ try {
     data: 'synthetic-only; W2 UI-generated source and local roundtrip export in real HR shell',
     results,
   };
-  await writeFile(path.join(evidenceDir, 'w6-release-evidence-result.json'), `${JSON.stringify(report, null, 2)}\n`);
+  await writeFile(evidencePath('w6-release-evidence-result.json'), `${JSON.stringify(report, null, 2)}\n`, { mode: 0o600 });
   console.log(`W6 RELEASE EVIDENCE BROWSER: PASS — ${results.visualViewportLanguageCells.length} DE/EN×320/1440 cells, preview/derived, cancel dialog, confirmed apply, NO_CHANGES roundtrip`);
-  console.log(`W6 RELEASE EVIDENCE: ${path.join(evidenceDir, 'w6-release-evidence-result.json')}`);
+  console.log(`W6 RELEASE EVIDENCE: ${evidencePath('w6-release-evidence-result.json')}`);
 } catch (error) {
   results.errors.push(error instanceof Error ? error.message : String(error));
-  await writeFile(path.join(evidenceDir, 'w6-release-evidence-failure.json'), `${JSON.stringify(results, null, 2)}\n`).catch(() => undefined);
+  await writeFile(evidencePath('w6-release-evidence-failure.json'), `${JSON.stringify(results, null, 2)}\n`, { mode: 0o600 }).catch(() => undefined);
   throw error;
 } finally {
   server.kill('SIGTERM');

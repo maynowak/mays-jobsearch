@@ -37,7 +37,7 @@ try {
       }
     } catch {
     }
-    if (!ready) await delay(250);
+    await delay(250);
   }
   assert.equal(ready, true, 'Vite development server should become ready');
   browser = await chromium.launch({ headless: true });

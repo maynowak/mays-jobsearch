@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -20,8 +21,12 @@ const port = await new Promise((resolve, reject) => {
   });
 });
 const baseUrl = `http://127.0.0.1:${port}`;
-const evidenceDir = process.env.W2_EVIDENCE_DIR || '/tmp/opencode/mocef-w2-browser-evidence';
-await mkdir(evidenceDir, { recursive: true });
+const configuredEvidenceDir = process.env.W2_EVIDENCE_DIR
+  ? path.resolve(process.env.W2_EVIDENCE_DIR)
+  : '';
+const evidenceDir = configuredEvidenceDir || await mkdtemp(path.join(tmpdir(), 'mocef-w2-browser-evidence-'));
+await mkdir(evidenceDir, { recursive: true, mode: 0o700 });
+const evidencePath = (fileName) => path.resolve(evidenceDir, fileName);
 const server = spawn(process.execPath, [path.join(process.cwd(), 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
   cwd: process.cwd(),
   stdio: 'ignore',
@@ -61,7 +66,7 @@ try {
     } catch {
       // Vite is starting.
     }
-    if (!ready) await delay(250);
+    await delay(250);
   }
   assert.equal(ready, true, 'Vite development server should become ready');
   browser = await chromium.launch({ headless: true });
@@ -121,7 +126,7 @@ try {
       assert.equal(metrics.downloadVisible, true, `${lang} ${width}: download button visible`);
       assert.equal(metrics.validation, 'valid', `${lang} ${width}: validation valid`);
       results.cells.push({ lang, width, overflow: metrics.overflow, validation: metrics.validation });
-      await page.screenshot({ path: path.join(evidenceDir, `w2-${lang}-${width}-job-preview.png`), fullPage: true });
+      await page.screenshot({ path: evidencePath(`w2-${lang}-${width}-job-preview.png`), fullPage: true });
     }
 
     // Reset selection to a known state for interaction tests.
@@ -170,7 +175,7 @@ try {
     assert.equal(await page.locator('[data-hr-export-download]').isEnabled(), true, `${lang}: OPTION_A download remains enabled after warning`);
     if (lang === 'de') {
       await page.setViewportSize({ width: 768, height: 1000 });
-      await page.screenshot({ path: path.join(evidenceDir, 'w2-de-768-reference-warning.png'), fullPage: true });
+      await page.screenshot({ path: evidencePath('w2-de-768-reference-warning.png'), fullPage: true });
       await page.setViewportSize({ width: 1440, height: 1000 });
     }
     results.checks.push(`${lang}: reference warning visible for HR-REP partial package`);
@@ -207,7 +212,7 @@ try {
     assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute('data-hr-export-dialog-cancel')), true, `${lang}: dialog initial focus is cancel`);
     if (lang === 'en') {
       await page.setViewportSize({ width: 390, height: 1000 });
-      await page.screenshot({ path: path.join(evidenceDir, 'w2-en-390-privacy-dialog.png'), fullPage: true });
+      await page.screenshot({ path: evidencePath('w2-en-390-privacy-dialog.png'), fullPage: true });
       await page.setViewportSize({ width: 1440, height: 1000 });
     }
     await page.keyboard.press('Escape');
@@ -278,11 +283,11 @@ try {
 
     // Selected evidence screenshots for the language.
     await page.setViewportSize({ width: lang === 'de' ? 320 : 1440, height: 1000 });
-    await page.screenshot({ path: path.join(evidenceDir, `w2-${lang}-${lang === 'de' ? 320 : 1440}-selected-preview.png`), fullPage: true });
+    await page.screenshot({ path: evidencePath(`w2-${lang}-${lang === 'de' ? 320 : 1440}-selected-preview.png`), fullPage: true });
     await context.close();
   }
 
-  await writeFile(path.join(evidenceDir, 'browser-results.json'), JSON.stringify(results, null, 2));
+  await writeFile(evidencePath('browser-results.json'), JSON.stringify(results, null, 2), { mode: 0o600 });
   console.log(`W2 BROWSER ACCEPTANCE: PASS — ${results.cells.length} viewport/language cells, ${results.checks.length} interaction checks, ${results.downloads.length} downloads`);
 } finally {
   if (browser) await browser.close();
